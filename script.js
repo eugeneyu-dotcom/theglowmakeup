@@ -538,7 +538,7 @@ async function renderDrugstore() {
     }
     // 評分摘要載入失敗不影響列表（只是不顯示分數）
     try {
-        const sres = await fetch('drugstore-score-summary.json?v=2');
+        const sres = await fetch('drugstore-score-summary.json?v=3');
         if (sres.ok) dsScores = await sres.json();
     } catch (err) {
         console.warn('drugstore-score-summary.json 載入失敗', err);

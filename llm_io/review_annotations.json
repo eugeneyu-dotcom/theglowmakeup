@@ -23856,19 +23856,19 @@
    "sub_variant": ""
   },
   "https://tw.news.yahoo.com/%E5%8C%96%E5%A6%9D%E5%B8%AB%E5%82%B3%E6%8E%88%E7%A7%8B%E5%86%AC%E6%B0%A3%E5%A2%8A%E6%AD%A3%E7%A2%BA%E7%94%A8%E6%B3%95%E4%B8%8A%E8%87%89%E6%9B%B4%E5%B9%B3%E5%9D%87%E8%96%84%E9%80%8F%E6%8C%81%E5%A6%9D%E5%BA%A6%E9%AB%98%E5%AE%8C%E5%A6%9D%E6%98%AF%E7%84%A1%E7%91%95%E9%9F%93%E5%BC%8F%E5%A5%B6%E6%B2%B9%E8%82%8C-024735892.html": {
-   "product_match": "mismatch",
+   "product_match": "uncertain",
    "is_ad": false,
-   "credibility": "mid",
+   "credibility": "low",
    "sub_variant": ""
   },
   "https://www.reddit.com/r/AsianBeauty/comments/1j862ni/cushion_deep_dive/?tl=zh-hant": {
-   "product_match": "mismatch",
+   "product_match": "match",
    "is_ad": false,
    "credibility": "mid",
    "sub_variant": ""
   },
   "https://www.1point3acres.com/bbs/thread-981234-1-1.html": {
-   "product_match": "mismatch",
+   "product_match": "match",
    "is_ad": false,
    "credibility": "mid",
    "sub_variant": ""
@@ -23876,7 +23876,7 @@
   "https://www.cosme.net.tw/brands/4974/reviews": {
    "product_match": "match",
    "is_ad": false,
-   "credibility": "low",
+   "credibility": "mid",
    "sub_variant": ""
   },
   "https://www.threads.com/@minemine_3878/post/DVih0YpFEth/jung-saem-mool%E9%84%AD%E7%91%84%E8%8C%89%E7%9A%84%E6%B0%A3%E5%A2%8A%E4%B8%8D%E7%9F%A5%E9%81%93%E6%80%8E%E9%BA%BC%E8%B2%B7%E5%97%8E%E6%88%91%E5%B9%AB%E4%BD%A0%E5%80%91%E6%95%B4%E7%90%86%E5%A5%BD%E5%95%A6%E8%A6%81%E4%B8%80%E8%B5%B7%E8%B2%B7%E5%97%8E?hl=zh-tw": {
@@ -23888,7 +23888,7 @@
   "https://www.dcard.tw/f/makeup/p/253164314": {
    "product_match": "mismatch",
    "is_ad": false,
-   "credibility": "mid",
+   "credibility": "low",
    "sub_variant": ""
   },
   "https://www.ptt.cc/bbs/MakeUp/M.1586530251.A.929.html": {
@@ -23898,21 +23898,21 @@
    "sub_variant": ""
   },
   "https://www.popdaily.com.tw/forum/beauty/745382": {
-   "product_match": "mismatch",
+   "product_match": "match",
    "is_ad": false,
    "credibility": "mid",
    "sub_variant": ""
   },
   "https://moptt.tw/p/MakeUp.M.1593599652.A.746": {
-   "product_match": "mismatch",
+   "product_match": "match",
    "is_ad": false,
-   "credibility": "mid",
+   "credibility": "low",
    "sub_variant": ""
   },
   "https://www.talyah.com.tw/products/jung-saem-mool-essential-skin-nuder-cushion-14g?srsltid=AYCX9vL1zCQm86FYvpQIClMZT5fyGqC8lwUn3Fph8scXtUSip77N_ZbY": {
-   "product_match": "mismatch",
-   "is_ad": false,
-   "credibility": "mid",
+   "product_match": "match",
+   "is_ad": true,
+   "credibility": "low",
    "sub_variant": ""
   },
   "https://www.youtube.com/watch?v=y9xjxVlZLBk": {
@@ -23922,27 +23922,33 @@
    "sub_variant": ""
   },
   "https://hk.cosme.net/products/142398": {
-   "product_match": "mismatch",
+   "product_match": "match",
    "is_ad": false,
    "credibility": "mid",
    "sub_variant": ""
   },
   "https://www.reddit.com/r/kbeauty/comments/1g3p4uu/anyone_tried_jungsaemmool_official_essential_skin/?tl=zh-hant": {
-   "product_match": "match",
+   "product_match": "uncertain",
    "is_ad": false,
    "credibility": "low",
    "sub_variant": ""
   },
   "https://www.reddit.com/r/AsianBeauty/comments/1g3a4a7/is_there_a_cushion_foundation_better_than/?tl=zh-hant": {
-   "product_match": "mismatch",
+   "product_match": "uncertain",
    "is_ad": false,
-   "credibility": "mid",
+   "credibility": "low",
    "sub_variant": ""
   },
   "https://www.cosmenet.in.th/reviews/40065/87836": {
-   "product_match": "mismatch",
+   "product_match": "uncertain",
    "is_ad": false,
-   "credibility": "mid",
+   "credibility": "low",
+   "sub_variant": ""
+  },
+  "https://www.threads.com/@imteacherkyla/post/DgZFKGJGDK8#item458": {
+   "product_match": "match",
+   "is_ad": false,
+   "credibility": "high",
    "sub_variant": ""
   }
  },
@@ -25478,149 +25484,149 @@
   "https://www.threads.com/@kingyo_hsieh/post/DgK9N-nGGcj": {
    "product_match": "mismatch",
    "is_ad": false,
-   "credibility": "mid",
+   "credibility": "low",
    "sub_variant": ""
   },
   "https://www.threads.com/@p_07.14/post/DVViC0EkxCC": {
    "product_match": "mismatch",
    "is_ad": false,
-   "credibility": "mid",
+   "credibility": "low",
    "sub_variant": ""
   },
   "https://www.threads.com/@momonga_991/post/DT4-ja_kuBV": {
    "product_match": "mismatch",
    "is_ad": false,
-   "credibility": "mid",
+   "credibility": "low",
    "sub_variant": ""
   },
   "https://www.threads.com/@wieoops/post/DSe8pGukfQO": {
    "product_match": "mismatch",
    "is_ad": false,
-   "credibility": "mid",
+   "credibility": "low",
    "sub_variant": ""
   },
   "https://www.threads.com/@v1cky_bowl/post/DavinmREzdV": {
    "product_match": "mismatch",
    "is_ad": false,
-   "credibility": "mid",
+   "credibility": "low",
    "sub_variant": ""
   },
   "https://www.threads.com/@wieoops/post/DSZwQiuEYfW": {
-   "product_match": "mismatch",
+   "product_match": "uncertain",
    "is_ad": false,
-   "credibility": "mid",
+   "credibility": "low",
    "sub_variant": ""
   },
   "https://www.threads.com/@y.zheen/post/DfFDmmNlAge": {
-   "product_match": "mismatch",
+   "product_match": "uncertain",
    "is_ad": false,
-   "credibility": "mid",
+   "credibility": "low",
    "sub_variant": ""
   },
   "https://www.threads.com/@shwang131419/post/DgFUcKMILzm": {
    "product_match": "mismatch",
    "is_ad": false,
-   "credibility": "mid",
+   "credibility": "low",
    "sub_variant": ""
   },
   "https://www.threads.com/@1440mm_up/post/DOf8HD4kki0": {
    "product_match": "mismatch",
    "is_ad": false,
-   "credibility": "mid",
+   "credibility": "low",
    "sub_variant": ""
   },
   "https://www.threads.com/@kr.suho/post/DTkni5UgUx1": {
    "product_match": "mismatch",
    "is_ad": false,
-   "credibility": "mid",
+   "credibility": "low",
    "sub_variant": ""
   },
   "https://www.threads.com/@heyitsmindyy/post/DgH8yJ1oIdT": {
    "product_match": "mismatch",
    "is_ad": false,
-   "credibility": "mid",
+   "credibility": "low",
    "sub_variant": ""
   },
   "https://www.threads.com/@xin920_/post/DWWM7wRiUen": {
    "product_match": "mismatch",
    "is_ad": false,
-   "credibility": "mid",
+   "credibility": "low",
    "sub_variant": ""
   },
   "https://www.threads.com/@2bao_/post/DfcifzGkl2m": {
    "product_match": "mismatch",
    "is_ad": false,
-   "credibility": "mid",
+   "credibility": "low",
    "sub_variant": ""
   },
   "https://www.threads.com/@peiannaling/post/DYcUSF1EzzF": {
-   "product_match": "mismatch",
+   "product_match": "uncertain",
    "is_ad": false,
-   "credibility": "mid",
+   "credibility": "low",
    "sub_variant": ""
   },
   "https://www.threads.com/@kr.suho/post/DVGhB5bATzg": {
    "product_match": "mismatch",
    "is_ad": false,
-   "credibility": "mid",
+   "credibility": "low",
    "sub_variant": ""
   },
   "https://www.threads.com/@mengyu0405/post/DVYk9iLDdMD": {
-   "product_match": "mismatch",
+   "product_match": "uncertain",
    "is_ad": false,
-   "credibility": "mid",
+   "credibility": "low",
    "sub_variant": ""
   },
   "https://www.threads.com/@naomi.901016/post/DXHgYDhFGAD": {
    "product_match": "mismatch",
    "is_ad": false,
-   "credibility": "mid",
+   "credibility": "low",
    "sub_variant": ""
   },
   "https://www.threads.com/@oceansprayinc/post/DgMA_AZm_mt": {
    "product_match": "mismatch",
    "is_ad": false,
-   "credibility": "mid",
+   "credibility": "low",
    "sub_variant": ""
   },
   "https://www.threads.com/@___h__y_/post/DQbl04zEsN4": {
-   "product_match": "mismatch",
+   "product_match": "uncertain",
    "is_ad": false,
-   "credibility": "mid",
+   "credibility": "low",
    "sub_variant": ""
   },
   "https://www.threads.com/@pdhhsbkdi1/post/DfMv5gOEmfM": {
-   "product_match": "mismatch",
+   "product_match": "match",
    "is_ad": false,
-   "credibility": "mid",
+   "credibility": "low",
    "sub_variant": ""
   },
   "https://www.threads.com/@eriiiiiidesu/post/DcDz86fEagr": {
    "product_match": "mismatch",
    "is_ad": false,
-   "credibility": "mid",
+   "credibility": "low",
    "sub_variant": ""
   },
   "https://www.threads.com/@wonyishere_/post/DVGEPSikm_g": {
    "product_match": "mismatch",
    "is_ad": false,
-   "credibility": "mid",
+   "credibility": "low",
    "sub_variant": ""
   },
   "https://www.threads.com/@zsx.03/post/DXbo71OFFNx": {
-   "product_match": "mismatch",
+   "product_match": "uncertain",
    "is_ad": false,
-   "credibility": "mid",
+   "credibility": "low",
    "sub_variant": ""
   },
   "https://www.threads.com/@lzayyuzai.01/post/DdoGVHOiP5K": {
    "product_match": "mismatch",
    "is_ad": false,
-   "credibility": "mid",
+   "credibility": "low",
    "sub_variant": ""
   },
   "https://www.threads.com/@7chi_o4/post/DHsxH1XzLRS": {
-   "product_match": "uncertain",
+   "product_match": "match",
    "is_ad": false,
    "credibility": "low",
    "sub_variant": ""
@@ -25628,25 +25634,25 @@
   "https://www.threads.com/@_1nnuou/post/Del9xknj-Jd": {
    "product_match": "mismatch",
    "is_ad": false,
-   "credibility": "mid",
+   "credibility": "low",
    "sub_variant": ""
   },
   "https://www.threads.com/@secretlyloveyou11/post/DYI-vS4E3JY": {
    "product_match": "mismatch",
    "is_ad": false,
-   "credibility": "mid",
+   "credibility": "low",
    "sub_variant": ""
   },
   "https://www.threads.com/@melznhyz/post/DZr34d4AVP4": {
-   "product_match": "mismatch",
+   "product_match": "uncertain",
    "is_ad": false,
-   "credibility": "mid",
+   "credibility": "low",
    "sub_variant": ""
   },
   "https://www.threads.com/@beauty._.72/post/DSwBwuGky-n": {
    "product_match": "mismatch",
    "is_ad": false,
-   "credibility": "mid",
+   "credibility": "low",
    "sub_variant": ""
   },
   "https://www.threads.com/@1ne6ixpiwy/post/DZCuotIml8i": {
@@ -25851,6 +25857,12 @@
    "product_match": "match",
    "is_ad": false,
    "credibility": "mid",
+   "sub_variant": ""
+  },
+  "https://www.threads.com/@imteacherkyla/post/DgZFKGJGDK8#item471": {
+   "product_match": "match",
+   "is_ad": false,
+   "credibility": "high",
    "sub_variant": ""
   }
  },

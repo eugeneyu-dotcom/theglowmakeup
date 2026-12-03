@@ -287,6 +287,9 @@ def pick_testimonials(reviews, n=3, keep_non_xhs=2):
             text = clean_xhs_text(text)
         elif "Google" in plat_raw:
             text = clean_google_text(text)
+        credit = bool(r.get("credit_author"))  # 使用者指定要完整標注來源帳號的心得（如 @imteacherkyla 圖上心得轉錄）
+        if credit:
+            text = re.sub(r"^【[^】]*】", "", text).strip()
         prefix = text[:40]
         if prefix in seen_prefix:
             return False
@@ -297,7 +300,7 @@ def pick_testimonials(reviews, n=3, keep_non_xhs=2):
             text = text[:TESTIMONIAL_MAX_CHARS - 2] + "…"
         out.append({
             "platform": platform_label(r.get("platform")),
-            "author": mask_author(r.get("author")),
+            "author": r.get("author", "").lstrip("@") if credit else mask_author(r.get("author")),
             "likes": _clean_likes(r.get("likes")),
             "text": text,
         })
