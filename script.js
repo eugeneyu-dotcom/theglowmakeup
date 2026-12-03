@@ -531,7 +531,7 @@ async function renderDrugstore() {
     let products = [];
     let dsScores = {};
     try {
-        const res = await fetch('drugstore-products.json?v=30');
+        const res = await fetch('drugstore-products.json?v=31');
         products = (await res.json()).products || [];
     } catch (err) {
         console.error('drugstore-products.json 載入失敗', err);
@@ -1901,7 +1901,7 @@ async function initNav() {
         // 開架美妝大選單需要各分區的品牌清單（來自 drugstore-products.json），在這裡先載入
         const drugstoreBrandsBySection = {};
         try {
-            const dres = await fetch('drugstore-products.json?v=30');
+            const dres = await fetch('drugstore-products.json?v=31');
             const ddata = await dres.json();
             (ddata.products || []).forEach(p => {
                 const k = `${p.group}|${p.section}`;

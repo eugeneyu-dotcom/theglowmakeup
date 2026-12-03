@@ -360,6 +360,24 @@
    "name": "Melting Fit Shine Balm",
    "type": "彩妝",
    "subcat": "唇膏"
+  },
+  "2an-dual-cheek": {
+   "brand": "2aN",
+   "name": "Dual Cheek",
+   "type": "彩妝",
+   "subcat": "腮紅"
+  },
+  "2an-better-me-eye-palette": {
+   "brand": "2aN",
+   "name": "Better Me Eye Palette",
+   "type": "彩妝",
+   "subcat": "眼影/眼影盤"
+  },
+  "2an-melting-on-my-lip-gloss": {
+   "brand": "2aN",
+   "name": "Melting On My Lip Gloss",
+   "type": "彩妝",
+   "subcat": "唇蜜"
   }
  },
  "_unmapped": []
