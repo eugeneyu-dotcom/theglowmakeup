@@ -2447,6 +2447,9 @@ function initSearch() {
 //   latest_article_click                                                 首頁最新文章輪播（單篇卡片；參數 block／position／label／destination／page）
 //   card_click                                                           內容頁卡片（最新情報／活動快訊／文章專欄／專櫃美妝／開架美妝／精選評比；單張卡片，參數 block／page／item_type／label／position／destination）
 //   quiz_result_click                                                    首頁問卷結果裡被點的商品／文章連結（問卷是引導式連結，不是表單）
+//   outbound_click                                                       其他未被上面事件處理的站外連結（兜底；參數 link_domain／destination／label／page／position）
+// 站外連結（product_outbound_click／article_link_click 外連／card_click／quiz_result_click／outbound_click）一律多帶
+//   is_affiliate／affiliate_network／merchant，聯盟網域在 AFFILIATE_RULES 設定（聯盟連結上線前為空，不會誤判）。
 function trackEvent(name, params) {
     try {
         if (typeof gtag !== 'function') return;
@@ -2486,6 +2489,37 @@ function trackDestType(href) {
 
 function trackLinkDomain(href) {
     try { return new URL(href, location.href).hostname; } catch (e) { return ''; }
+}
+
+// 聯盟連結判斷表：申請通過、取得實際追蹤連結格式後再填入。
+// host：連結網域（正規表示式）；network：聯盟名稱；merchant：可選，從網址判斷品牌（回傳字串或 ''）。
+// 例：{ host: /(^|\.)example-tracking\.com$/, network: 'affiliates_one', merchant: (u) => u.searchParams.get('offer_id') === '6822' ? 'olive_young' : '' }
+const AFFILIATE_RULES = [];
+
+function trackIsExternal(href) {
+    try {
+        const u = new URL(href, location.href);
+        return /^https?:$/.test(u.protocol) && u.hostname !== location.hostname && !/(^|\.)theglowmakeup\.org$/.test(u.hostname);
+    } catch (e) { return false; }
+}
+
+// 站外連結共用參數：網域＋聯盟判斷。非站外連結回傳空物件。
+function trackOutboundParams(href) {
+    try {
+        if (!trackIsExternal(href)) return {};
+        const u = new URL(href, location.href);
+        const out = { link_domain: u.hostname, is_affiliate: 'false', affiliate_network: 'none' };
+        for (const r of AFFILIATE_RULES) {
+            if (r.host.test(u.hostname)) {
+                out.is_affiliate = 'true';
+                out.affiliate_network = r.network;
+                const m = typeof r.merchant === 'function' ? r.merchant(u) : '';
+                if (m) out.merchant = m;
+                break;
+            }
+        }
+        return out;
+    } catch (e) { return {}; }
 }
 
 document.addEventListener('click', (ev) => {
@@ -2535,7 +2569,7 @@ document.addEventListener('click', (ev) => {
         }
         // 問卷是引導式連結（不收集表單）：結果區塊裡被點的商品／文章連結，才是這個互動區塊真正的成果
         if ((el = t.closest('#result-text a[href]'))) {
-            trackEvent('quiz_result_click', { destination: el.getAttribute('href'), label: trackText(el), link_type: trackDestType(el.getAttribute('href')) });
+            trackEvent('quiz_result_click', Object.assign({ destination: el.getAttribute('href'), label: trackText(el), link_type: trackDestType(el.getAttribute('href')) }, trackOutboundParams(el.getAttribute('href'))));
             return;
         }
     }
@@ -2627,7 +2661,7 @@ document.addEventListener('click', (ev) => {
                 const titleEl = card.querySelector('h1,h2,h3,h4') || (clickable.matches('h1,h2,h3,h4') ? clickable : null);
                 const cat = new URLSearchParams(location.search).get('category');
                 const pageName = (page === 'skincare-blog' && cat === '活動') ? 'events' : page;
-                trackEvent('card_click', { block: BLOCKS[host.id] || host.id, page: pageName, item_type: trackDestType(dest), label: titleEl ? titleEl.innerText : trackText(clickable), position: dests.indexOf(dest) + 1, destination: dest });
+                trackEvent('card_click', Object.assign({ block: BLOCKS[host.id] || host.id, page: pageName, item_type: trackDestType(dest), label: titleEl ? titleEl.innerText : trackText(clickable), position: dests.indexOf(dest) + 1, destination: dest }, trackOutboundParams(dest)));
                 return;
             }
         }
@@ -2644,7 +2678,7 @@ document.addEventListener('click', (ev) => {
     if (/^(drugstore-detail|item-detail)$/.test(page) || /\/(drugstore-detail|item-detail)/.test(location.pathname)) {
         if ((el = t.closest('main a[target="_blank"], main a[href^="http"]'))) {
             const titleEl = document.querySelector('main h1');
-            trackEvent('product_outbound_click', { page: page.replace(/\.html$/, ''), product: titleEl ? titleEl.innerText : '', label: trackText(el), link_domain: trackLinkDomain(el.href), destination: el.href });
+            trackEvent('product_outbound_click', Object.assign({ page: page.replace(/\.html$/, ''), product: titleEl ? titleEl.innerText : '', label: trackText(el), link_domain: trackLinkDomain(el.href), destination: el.href }, trackOutboundParams(el.href)));
             return;
         }
     }
@@ -2662,8 +2696,13 @@ document.addEventListener('click', (ev) => {
         }
         if ((el = t.closest('.article-body a[href]'))) {
             const domain = trackLinkDomain(el.href);
-            trackEvent('article_link_click', { link_type: domain === location.hostname ? 'internal' : 'external', link_domain: domain, label: trackText(el), destination: el.href, from_article: location.search || location.pathname });
+            trackEvent('article_link_click', Object.assign({ link_type: domain === location.hostname ? 'internal' : 'external', link_domain: domain, label: trackText(el), destination: el.href, from_article: location.search || location.pathname }, trackOutboundParams(el.href)));
             return;
         }
+    }
+    // ---- 兜底：其他站外連結（頁尾、首頁區塊、列表頁等未被上面事件處理的）----
+    if ((el = t.closest('a[href]')) && trackIsExternal(el.href)) {
+        const sec = el.closest('section[id], footer, header, nav, [id]');
+        trackEvent('outbound_click', Object.assign({ destination: el.href, label: trackText(el), page: page, position: sec ? (sec.id || sec.tagName.toLowerCase()) : '' }, trackOutboundParams(el.href)));
     }
 }, true);
