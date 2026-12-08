@@ -140,6 +140,13 @@ def main():
     print(f"✅ sitemap.xml 已產生，共 {len(urls)} 個網址（網域：{SITE_URL}）")
     print(f"   其中 {with_date} 個帶 lastmod，{len(urls) - with_date} 個查不到日期（略過不寫）")
 
+    # 新增／修改文章後順手更新列表頁的預先輸出內容（美妝文章專欄、最新情報等，見 prerender_lists.js）
+    import subprocess
+    try:
+        subprocess.run(["node", os.path.join(BASE, "prerender_lists.js")], check=True)
+    except (OSError, subprocess.CalledProcessError) as e:
+        print(f"⚠️ 列表頁預先輸出沒有更新成功，請手動執行 node prerender_lists.js（{e}）")
+
 
 if __name__ == "__main__":
     main()

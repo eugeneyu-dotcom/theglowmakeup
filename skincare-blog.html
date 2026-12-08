@@ -69,15 +69,782 @@
         <div class="mb-16">
             <h1 class="text-4xl font-black mb-4 italic" id="blog-page-heading">Beauty Column / <span class="text-[#f2a7b5] text-2xl not-italic">美妝文章專欄</span></h1>
             <!-- 分類頁籤（保養/清潔/化妝），依 articles.json 的 category 欄位動態產生，與 Menu bar 下拉選單同步 -->
-            <div class="flex gap-3 mt-6 flex-wrap" id="category-tabs"></div>
+            <div class="flex gap-3 mt-6 flex-wrap" id="category-tabs"><!--prerender:category-tabs-->
+<button onclick="setBlogCategory(null)" class="bg-[#f2a7b5] text-white px-5 py-1.5 rounded-full text-sm font-bold transition-colors">全部文章</button><button onclick="setBlogCategory('保養')" class="bg-white border border-gray-100 text-gray-600 hover:bg-[#f2a7b5] hover:text-white px-5 py-1.5 rounded-full text-sm font-bold transition-colors">保養</button><button onclick="setBlogCategory('化妝')" class="bg-white border border-gray-100 text-gray-600 hover:bg-[#f2a7b5] hover:text-white px-5 py-1.5 rounded-full text-sm font-bold transition-colors">化妝</button><button onclick="setBlogCategory('活動')" class="bg-white border border-gray-100 text-gray-600 hover:bg-[#f2a7b5] hover:text-white px-5 py-1.5 rounded-full text-sm font-bold transition-colors">活動</button><button onclick="setBlogCategory('清潔')" class="bg-white border border-gray-100 text-gray-600 hover:bg-[#f2a7b5] hover:text-white px-5 py-1.5 rounded-full text-sm font-bold transition-colors">清潔</button><button onclick="setBlogCategory('香氛')" class="bg-white border border-gray-100 text-gray-600 hover:bg-[#f2a7b5] hover:text-white px-5 py-1.5 rounded-full text-sm font-bold transition-colors">香氛</button>
+<!--/prerender:category-tabs--></div>
             <!-- 標籤篩選（更明顯、可點擊），依目前分類下的文章動態產生 tag 清單 -->
-            <div class="flex gap-2 mt-4 flex-wrap" id="tag-filters"></div>
+            <div class="flex gap-2 mt-4 flex-wrap" id="tag-filters"><!--prerender:tag-filters-->
+<button onclick="setBlogTag('保養')" class="bg-[#fdeef1] text-[#e6a0ad] hover:bg-[#2d2d2d] hover:text-white px-4 py-1.5 rounded-full text-sm font-black transition-colors">#保養</button><button onclick="setBlogTag('腮紅')" class="bg-[#fdeef1] text-[#e6a0ad] hover:bg-[#2d2d2d] hover:text-white px-4 py-1.5 rounded-full text-sm font-black transition-colors">#腮紅</button><button onclick="setBlogTag('護唇膏')" class="bg-[#fdeef1] text-[#e6a0ad] hover:bg-[#2d2d2d] hover:text-white px-4 py-1.5 rounded-full text-sm font-black transition-colors">#護唇膏</button><button onclick="setBlogTag('唇妝')" class="bg-[#fdeef1] text-[#e6a0ad] hover:bg-[#2d2d2d] hover:text-white px-4 py-1.5 rounded-full text-sm font-black transition-colors">#唇妝</button><button onclick="setBlogTag('Olive Young')" class="bg-[#fdeef1] text-[#e6a0ad] hover:bg-[#2d2d2d] hover:text-white px-4 py-1.5 rounded-full text-sm font-black transition-colors">#Olive Young</button><button onclick="setBlogTag('眉妝')" class="bg-[#fdeef1] text-[#e6a0ad] hover:bg-[#2d2d2d] hover:text-white px-4 py-1.5 rounded-full text-sm font-black transition-colors">#眉妝</button><button onclick="setBlogTag('眼妝')" class="bg-[#fdeef1] text-[#e6a0ad] hover:bg-[#2d2d2d] hover:text-white px-4 py-1.5 rounded-full text-sm font-black transition-colors">#眼妝</button><button onclick="setBlogTag('定妝噴霧')" class="bg-[#fdeef1] text-[#e6a0ad] hover:bg-[#2d2d2d] hover:text-white px-4 py-1.5 rounded-full text-sm font-black transition-colors">#定妝噴霧</button><button onclick="setBlogTag('遮瑕')" class="bg-[#fdeef1] text-[#e6a0ad] hover:bg-[#2d2d2d] hover:text-white px-4 py-1.5 rounded-full text-sm font-black transition-colors">#遮瑕</button><button onclick="setBlogTag('卸妝')" class="bg-[#fdeef1] text-[#e6a0ad] hover:bg-[#2d2d2d] hover:text-white px-4 py-1.5 rounded-full text-sm font-black transition-colors">#卸妝</button><button onclick="setBlogTag('打亮')" class="bg-[#fdeef1] text-[#e6a0ad] hover:bg-[#2d2d2d] hover:text-white px-4 py-1.5 rounded-full text-sm font-black transition-colors">#打亮</button><button onclick="setBlogTag('底妝')" class="bg-[#fdeef1] text-[#e6a0ad] hover:bg-[#2d2d2d] hover:text-white px-4 py-1.5 rounded-full text-sm font-black transition-colors">#底妝</button><button onclick="setBlogTag('乳液')" class="bg-[#fdeef1] text-[#e6a0ad] hover:bg-[#2d2d2d] hover:text-white px-4 py-1.5 rounded-full text-sm font-black transition-colors">#乳液</button><button onclick="setBlogTag('精華液')" class="bg-[#fdeef1] text-[#e6a0ad] hover:bg-[#2d2d2d] hover:text-white px-4 py-1.5 rounded-full text-sm font-black transition-colors">#精華液</button><button onclick="setBlogTag('去角質')" class="bg-[#fdeef1] text-[#e6a0ad] hover:bg-[#2d2d2d] hover:text-white px-4 py-1.5 rounded-full text-sm font-black transition-colors">#去角質</button><button onclick="setBlogTag('週年慶')" class="bg-[#fdeef1] text-[#e6a0ad] hover:bg-[#2d2d2d] hover:text-white px-4 py-1.5 rounded-full text-sm font-black transition-colors">#週年慶</button><button onclick="setBlogTag('混合肌保養')" class="bg-[#fdeef1] text-[#e6a0ad] hover:bg-[#2d2d2d] hover:text-white px-4 py-1.5 rounded-full text-sm font-black transition-colors">#混合肌保養</button><button onclick="setBlogTag('化妝水')" class="bg-[#fdeef1] text-[#e6a0ad] hover:bg-[#2d2d2d] hover:text-white px-4 py-1.5 rounded-full text-sm font-black transition-colors">#化妝水</button><button onclick="setBlogTag('蜜粉')" class="bg-[#fdeef1] text-[#e6a0ad] hover:bg-[#2d2d2d] hover:text-white px-4 py-1.5 rounded-full text-sm font-black transition-colors">#蜜粉</button><button onclick="setBlogTag('粉底液')" class="bg-[#fdeef1] text-[#e6a0ad] hover:bg-[#2d2d2d] hover:text-white px-4 py-1.5 rounded-full text-sm font-black transition-colors">#粉底液</button><button onclick="setBlogTag('面膜')" class="bg-[#fdeef1] text-[#e6a0ad] hover:bg-[#2d2d2d] hover:text-white px-4 py-1.5 rounded-full text-sm font-black transition-colors">#面膜</button><button onclick="setBlogTag('眼霜')" class="bg-[#fdeef1] text-[#e6a0ad] hover:bg-[#2d2d2d] hover:text-white px-4 py-1.5 rounded-full text-sm font-black transition-colors">#眼霜</button><button onclick="setBlogTag('面霜')" class="bg-[#fdeef1] text-[#e6a0ad] hover:bg-[#2d2d2d] hover:text-white px-4 py-1.5 rounded-full text-sm font-black transition-colors">#面霜</button><button onclick="setBlogTag('香水')" class="bg-[#fdeef1] text-[#e6a0ad] hover:bg-[#2d2d2d] hover:text-white px-4 py-1.5 rounded-full text-sm font-black transition-colors">#香水</button><button onclick="setBlogTag('唇膏')" class="bg-[#fdeef1] text-[#e6a0ad] hover:bg-[#2d2d2d] hover:text-white px-4 py-1.5 rounded-full text-sm font-black transition-colors">#唇膏</button><button onclick="setBlogTag('卸妝膏')" class="bg-[#fdeef1] text-[#e6a0ad] hover:bg-[#2d2d2d] hover:text-white px-4 py-1.5 rounded-full text-sm font-black transition-colors">#卸妝膏</button><button onclick="setBlogTag('洗面乳')" class="bg-[#fdeef1] text-[#e6a0ad] hover:bg-[#2d2d2d] hover:text-white px-4 py-1.5 rounded-full text-sm font-black transition-colors">#洗面乳</button><button onclick="setBlogTag('眼唇卸妝液')" class="bg-[#fdeef1] text-[#e6a0ad] hover:bg-[#2d2d2d] hover:text-white px-4 py-1.5 rounded-full text-sm font-black transition-colors">#眼唇卸妝液</button><button onclick="setBlogTag('清潔')" class="bg-[#fdeef1] text-[#e6a0ad] hover:bg-[#2d2d2d] hover:text-white px-4 py-1.5 rounded-full text-sm font-black transition-colors">#清潔</button><button onclick="setBlogTag('妝容趨勢')" class="bg-[#fdeef1] text-[#e6a0ad] hover:bg-[#2d2d2d] hover:text-white px-4 py-1.5 rounded-full text-sm font-black transition-colors">#妝容趨勢</button><button onclick="setBlogTag('防曬')" class="bg-[#fdeef1] text-[#e6a0ad] hover:bg-[#2d2d2d] hover:text-white px-4 py-1.5 rounded-full text-sm font-black transition-colors">#防曬</button>
+<!--/prerender:tag-filters--></div>
         </div>
 
         <!-- 文章由 script.js renderSkincareArticles() 依 articles.json + 分類/標籤篩選產生 -->
-        <div class="space-y-4" id="skincare-article-list">
-            <div class="text-gray-400 text-sm">載入中...</div>
-        </div>
+        <div class="space-y-4" id="skincare-article-list"><!--prerender:skincare-article-list-->
+<a href="article.html?id=cosmetics-shelf-life-guide" class="article-list-item cursor-pointer">
+            <img src="assets/articles/cosmetics-shelf-life-guide.webp" class="article-list-img" alt="化妝品保存期限怎麼看？開封後多久該丟、過期徵兆，以及睫毛膏、蜜粉等彩妝品的判斷方法">
+            <div>
+                <span class="text-xs font-black text-gray-400">2026.12.08 · #保養</span>
+                <h2 class="text-2xl font-black mt-2 mb-4">化妝品保存期限怎麼看？開封後多久該丟、過期徵兆，以及睫毛膏、蜜粉等彩妝品的判斷方法</h2>
+                <p class="text-gray-500 line-clamp-2">化妝品保存期限怎麼看？拆解未開封期限與開封後使用期限的差別，整理睫毛膏、粉底液、蜜粉的判斷方式與過期徵兆，年底整理化妝包照著檢查就好。</p>
+            </div>
+        </a>
+    
+        <a href="article.html?id=blush-review-2026" class="article-list-item cursor-pointer">
+            <img src="assets/articles/blush-review-2026.webp" class="article-list-img" alt="專櫃腮紅推薦怎麼選？7款比顯色度、粉質與色號雷點，黃皮、橄欖皮先看這幾款">
+            <div>
+                <span class="text-xs font-black text-gray-400">2026.12.04 · #腮紅</span>
+                <h2 class="text-2xl font-black mt-2 mb-4">專櫃腮紅推薦怎麼選？7款比顯色度、粉質與色號雷點，黃皮、橄欖皮先看這幾款</h2>
+                <p class="text-gray-500 line-clamp-2">專櫃腮紅推薦怎麼選？整理站上 7 款專櫃腮紅的網友評價，比較顯色度、粉質與色號適合度，並針對黃皮、橄欖皮（橄欖膚色）列出該先試哪些色號、哪些要小心，附各款首選與限制。</p>
+            </div>
+        </a>
+    
+        <a href="article.html?id=lip-dryness-care-2026" class="article-list-item cursor-pointer">
+            <img src="assets/articles/lip-dryness-care-2026.webp" class="article-list-img" alt="嘴唇乾裂怎麼辦？越舔越乾的原因、護唇膏怎麼選與睡前擦法，一次講清楚">
+            <div>
+                <span class="text-xs font-black text-gray-400">2026.12.02 · #護唇膏</span>
+                <h2 class="text-2xl font-black mt-2 mb-4">嘴唇乾裂怎麼辦？越舔越乾的原因、護唇膏怎麼選與睡前擦法，一次講清楚</h2>
+                <p class="text-gray-500 line-clamp-2">嘴唇乾裂怎麼辦？整理嘴唇乾裂的常見原因、為什麼越舔越乾，以及護唇膏怎麼選、睡前怎麼擦、冬天要留意哪些習慣，並說明超過兩週沒好轉時該怎麼處理。</p>
+            </div>
+        </a>
+    
+        <a href="article.html?id=lipstick-review-2026" class="article-list-item cursor-pointer">
+            <img src="assets/articles/lipstick-review-2026.webp" class="article-list-img" alt="專櫃口紅推薦清單一次看：5款顯色度、保濕度比較，淡裸色與飽和色派怎麼選？">
+            <div>
+                <span class="text-xs font-black text-gray-400">2026.12.01 · #唇妝</span>
+                <h2 class="text-2xl font-black mt-2 mb-4">專櫃口紅推薦清單一次看：5款顯色度、保濕度比較，淡裸色與飽和色派怎麼選？</h2>
+                <p class="text-gray-500 line-clamp-2">專櫃口紅推薦清單一次看：整理站上 5 款專櫃口紅的網友評價，比較顯色度與保濕度，依淡裸色、飽和色與怕卡唇紋的需求挑出首選，並說明各款的限制。</p>
+            </div>
+        </a>
+    
+        <a href="article.html?id=olive-young-product-guide-2026" class="article-list-item cursor-pointer">
+            <img src="assets/articles/olive-young-product-guide-2026.webp" class="article-list-img" alt="Olive Young 大促買什麼：保養、面膜、防曬、彩妝 7 大品類，國際官網常見品項一次逛">
+            <div>
+                <span class="text-xs font-black text-gray-400">2026.11.27 · #Olive Young</span>
+                <h2 class="text-2xl font-black mt-2 mb-4">Olive Young 大促買什麼：保養、面膜、防曬、彩妝 7 大品類，國際官網常見品項一次逛</h2>
+                <p class="text-gray-500 line-clamp-2">Olive Young 大促買什麼？依保養、面膜、防曬、彩妝、清潔、護髮與身體保養 7 大品類，整理國際官網上常見的熱門品項，只列品牌與品名，不含價格與折扣，大促前先逛一輪。</p>
+            </div>
+        </a>
+    
+        <a href="article.html?id=eyebrow-pencil-review-2026" class="article-list-item cursor-pointer">
+            <img src="assets/articles/eyebrow-pencil-review-2026.webp" class="article-list-img" alt="專櫃眉筆推薦：6 款網友評價，持妝、斷芯與容量縮水怎麼挑才不後悔">
+            <div>
+                <span class="text-xs font-black text-gray-400">2026.11.25 · #眉妝</span>
+                <h2 class="text-2xl font-black mt-2 mb-4">專櫃眉筆推薦：6 款網友評價，持妝、斷芯與容量縮水怎麼挑才不後悔</h2>
+                <p class="text-gray-500 line-clamp-2">專櫃眉筆推薦怎麼挑？整理站上 6 款專櫃眉筆的網友評價，依新手毛流、持妝與免削需求挑出相對較穩的款式，並說明筆芯易斷、容量縮水，以及評論偏少與版本混雜的限制。</p>
+            </div>
+        </a>
+    
+        <a href="article.html?id=eyeliner-review-2026" class="article-list-item cursor-pointer">
+            <img src="assets/articles/eyeliner-review-2026.webp" class="article-list-img" alt="專櫃眼線筆推薦：9 款真實網友評價，暈成熊貓眼與筆芯斷裂是最大地雷，先看哪幾款相對穩">
+            <div>
+                <span class="text-xs font-black text-gray-400">2026.11.24 · #眼妝</span>
+                <h2 class="text-2xl font-black mt-2 mb-4">專櫃眼線筆推薦：9 款真實網友評價，暈成熊貓眼與筆芯斷裂是最大地雷，先看哪幾款相對穩</h2>
+                <p class="text-gray-500 line-clamp-2">專櫃眼線筆推薦怎麼挑？整理站上 9 款專櫃眼線筆的網友評價，依內眼線、油皮、顯色與暈染需求挑出相對較穩的款式，並說明暈妝、筆芯易斷，以及評論不足與版本混雜的限制。</p>
+            </div>
+        </a>
+    
+        <a href="article.html?id=olive-young-sale-calendar-2026" class="article-list-item cursor-pointer">
+            <img src="assets/articles/olive-young-sale-calendar-2026-v2.webp" class="article-list-img" alt="2026 Olive Young優惠時間整理：7大促銷檔期、韓國站與Global購物及退稅攻略">
+            <div>
+                <span class="text-xs font-black text-gray-400">2026.11.20 · #Olive Young</span>
+                <h2 class="text-2xl font-black mt-2 mb-4">2026 Olive Young優惠時間整理：7大促銷檔期、韓國站與Global購物及退稅攻略</h2>
+                <p class="text-gray-500 line-clamp-2">2026 年 Olive Young 優惠時間整理：Olive Young Sale、Olive Young Day、3 Days Deal、Olive Young Picks、黑色星期五等 7 種促銷檔期各自的時間與適合情境，並說明韓國站與 Global 站怎麼分，以及在韓國門市購物的免稅、退稅與即時退稅注意事項。</p>
+            </div>
+        </a>
+    
+        <a href="article.html?id=setting-spray-review-2026" class="article-list-item cursor-pointer">
+            <img src="assets/articles/setting-spray-review-2026.webp" class="article-list-img" alt="專櫃定妝噴霧推薦：6 款真實網友評價比較，噴頭細緻度、成膜與持妝差在哪一次看">
+            <div>
+                <span class="text-xs font-black text-gray-400">2026.11.19 · #定妝噴霧</span>
+                <h2 class="text-2xl font-black mt-2 mb-4">專櫃定妝噴霧推薦：6 款真實網友評價比較，噴頭細緻度、成膜與持妝差在哪一次看</h2>
+                <p class="text-gray-500 line-clamp-2">專櫃定妝噴霧怎麼比？整理站上 6 款專櫃定妝噴霧的網友評價，不排名，並排比較噴頭細緻度、成膜與持久度、保濕與氣味的差異，說明噴得細不等於定得住，以及版本與評論混款的限制。</p>
+            </div>
+        </a>
+    
+        <a href="article.html?id=lip-glaze-review-2026" class="article-list-item cursor-pointer">
+            <img src="assets/articles/lip-glaze-review-2026.webp" class="article-list-img" alt="專櫃唇釉推薦：6 款真實網友評價比較，沾杯、抹不勻、卡唇紋差在哪一次看">
+            <div>
+                <span class="text-xs font-black text-gray-400">2026.11.18 · #唇妝</span>
+                <h2 class="text-2xl font-black mt-2 mb-4">專櫃唇釉推薦：6 款真實網友評價比較，沾杯、抹不勻、卡唇紋差在哪一次看</h2>
+                <p class="text-gray-500 line-clamp-2">專櫃唇釉推薦怎麼比？整理站上 6 款專櫃唇釉的網友評價，不排名，依維度並排比較顯色度、沾杯、塗抹均勻與修飾唇紋，說明顯色度幾乎沒差、落差集中在少數維度，以及版本與評論混款的限制。</p>
+            </div>
+        </a>
+    
+        <a href="article.html?id=concealer-review-2026" class="article-list-item cursor-pointer">
+            <img src="assets/articles/concealer-review-2026.webp" class="article-list-img" alt="專櫃遮瑕膏推薦：8 款不是同一種東西，依遮蓋力、抗卡紋與校色需求挑">
+            <div>
+                <span class="text-xs font-black text-gray-400">2026.11.16 · #遮瑕</span>
+                <h2 class="text-2xl font-black mt-2 mb-4">專櫃遮瑕膏推薦：8 款不是同一種東西，依遮蓋力、抗卡紋與校色需求挑</h2>
+                <p class="text-gray-500 line-clamp-2">專櫃遮瑕膏推薦怎麼挑？整理站上 8 款專櫃遮瑕的網友評價，依遮蓋力、抗卡紋與校色需求挑出相對穩的款式，並說明哪些款不建議當新手主力，以及評論不足與色號版本的限制。</p>
+            </div>
+        </a>
+    
+        <a href="article.html?id=cleansing-oil-review-2026" class="article-list-item cursor-pointer">
+            <img src="assets/articles/cleansing-oil-review-2026.webp" class="article-list-img" alt="專櫃卸妝油推薦：卸妝力差不多，真正拉開差距的是致痘風險、熏眼與乳化">
+            <div>
+                <span class="text-xs font-black text-gray-400">2026.11.13 · #卸妝</span>
+                <h2 class="text-2xl font-black mt-2 mb-4">專櫃卸妝油推薦：卸妝力差不多，真正拉開差距的是致痘風險、熏眼與乳化</h2>
+                <p class="text-gray-500 line-clamp-2">專櫃卸妝油推薦怎麼看？整理站上 5 款專櫃卸妝油的網友評價，卸妝力差距很小，真正拉開差距的是致痘風險、溫和不熏眼與乳化速度，並說明蘭蔻卸妝乳為何不列入與評論混款的限制。</p>
+            </div>
+        </a>
+    
+        <a href="article.html?id=contour-usage-guide-2026" class="article-list-item cursor-pointer">
+            <img src="assets/articles/contour-usage-guide-2026.webp" class="article-list-img" alt="修容怎麼畫才不髒？位置、色號到暈染，新手最容易畫失敗的 4 個地方">
+            <div>
+                <span class="text-xs font-black text-gray-400">2026.11.11 · #打亮</span>
+                <h2 class="text-2xl font-black mt-2 mb-4">修容怎麼畫才不髒？位置、色號到暈染，新手最容易畫失敗的 4 個地方</h2>
+                <p class="text-gray-500 line-clamp-2">修容怎麼畫才不髒？整理修容色、位置、暈染與搭配打亮的 4 個常見失敗點，說明新手先檢查什麼，並補充站上少量刷具心得，資料有限處都標明是整理的共識。</p>
+            </div>
+        </a>
+    
+        <a href="article.html?id=lip-glaze-usage-guide-2026" class="article-list-item cursor-pointer">
+            <img src="assets/articles/lip-glaze-usage-guide-2026.webp" class="article-list-img" alt="唇釉怎麼擦才均勻？從唇部打底、漸層畫法到補妝技巧一次看">
+            <div>
+                <span class="text-xs font-black text-gray-400">2026.11.09 · #唇妝</span>
+                <h2 class="text-2xl font-black mt-2 mb-4">唇釉怎麼擦才均勻？從唇部打底、漸層畫法到補妝技巧一次看</h2>
+                <p class="text-gray-500 line-clamp-2">唇釉怎麼擦才不斑駁、不顯唇紋？從唇部打底、用量控制、漸層唇畫法到補妝技巧，整理6款專櫃唇釉的使用心得，幫你擦出均勻又好看的唇妝。</p>
+            </div>
+        </a>
+    
+        <a href="article.html?id=sunscreen-review-2026" class="article-list-item cursor-pointer">
+            <img src="assets/articles/sunscreen-review-2026-labeled.webp" class="article-list-img" alt="專櫃防曬乳怎麼選？9款防曬力、膚感與底妝表現比較，選對防曬去海邊度假">
+            <div>
+                <span class="text-xs font-black text-gray-400">2026.11.06 · #保養</span>
+                <h2 class="text-2xl font-black mt-2 mb-4">專櫃防曬乳怎麼選？9款防曬力、膚感與底妝表現比較，選對防曬去海邊度假</h2>
+                <p class="text-gray-500 line-clamp-2">專櫃防曬乳怎麼選？整理站上 9 款專櫃防曬乳的網友評價，防曬力評分差距很小，真正的差別在清爽度、版本差異與疊上底妝會不會搓泥，並提醒評論數不足與版本混淆的限制，適合規劃海邊度假的人參考。</p>
+            </div>
+        </a>
+    
+        <a href="article.html?id=makeup-brush-usage-guide-2026" class="article-list-item cursor-pointer">
+            <img src="assets/articles/makeup-brush-usage-guide-2026-v2.webp" class="article-list-img" alt="粉底刷怎麼用？該用戳的還是用刷的？取粉、上妝動作到清洗，一次講清楚">
+            <div>
+                <span class="text-xs font-black text-gray-400">2026.11.04 · #底妝</span>
+                <h2 class="text-2xl font-black mt-2 mb-4">粉底刷怎麼用？該用戳的還是用刷的？取粉、上妝動作到清洗，一次講清楚</h2>
+                <p class="text-gray-500 line-clamp-2">粉底刷怎麼用？整理粉底刷取粉、戳壓與打圈的上妝動作、斜角刷與刷毛偏硬的注意事項，以及粉底刷多久清洗、怎麼洗，並引用站上網友心得與皮膚科醫師的說法。</p>
+            </div>
+        </a>
+    
+        <a href="article.html?id=makeup-sponge-usage-guide-2026" class="article-list-item cursor-pointer">
+            <img src="assets/articles/makeup-sponge-usage-guide-2026.webp" class="article-list-img" alt="美妝蛋怎麼用？第一次要不要洗、乾用還是濕用，答案藏在你的粉底液質地裡">
+            <div>
+                <span class="text-xs font-black text-gray-400">2026.11.02 · #底妝</span>
+                <h2 class="text-2xl font-black mt-2 mb-4">美妝蛋怎麼用？第一次要不要洗、乾用還是濕用，答案藏在你的粉底液質地裡</h2>
+                <p class="text-gray-500 line-clamp-2">美妝蛋怎麼用？整理美妝蛋第一次要不要洗、乾用與濕用怎麼選、不同形狀怎麼分工，以及美妝蛋吃粉、清洗與更換的判斷，並引用站上三款海綿粉撲的網友評論。</p>
+            </div>
+        </a>
+    
+        <a href="article.html?id=salicylic-acid-guide-2026" class="article-list-item cursor-pointer">
+            <img src="assets/articles/salicylic-acid-guide-2026-labeled.webp" class="article-list-img" alt="水楊酸是什麼？跟果酸最大的差別是「油溶性」，濃度、怎麼用、副作用一次講清楚">
+            <div>
+                <span class="text-xs font-black text-gray-400">2026.10.30 · #保養</span>
+                <h2 class="text-2xl font-black mt-2 mb-4">水楊酸是什麼？跟果酸最大的差別是「油溶性」，濃度、怎麼用、副作用一次講清楚</h2>
+                <p class="text-gray-500 line-clamp-2">水楊酸是什麼？整理水楊酸跟果酸的差別（油溶性與水溶性）、常見濃度、適合與不適合的膚況，以及水楊酸怎麼用、副作用怎麼判斷，並看站上兩款含水楊酸商品的網友評論。</p>
+            </div>
+        </a>
+    
+        <a href="article.html?id=concealer-usage-guide-2026" class="article-list-item cursor-pointer">
+            <img src="assets/articles/concealer-usage-guide-2026-v4.webp" class="article-list-img" alt="遮瑕膏怎麼用？眼袋、毛孔最容易越遮越明顯，先搞懂哪裡該蓋、哪裡該提亮">
+            <div>
+                <span class="text-xs font-black text-gray-400">2026.10.29 · #遮瑕</span>
+                <h2 class="text-2xl font-black mt-2 mb-4">遮瑕膏怎麼用？眼袋、毛孔最容易越遮越明顯，先搞懂哪裡該蓋、哪裡該提亮</h2>
+                <p class="text-gray-500 line-clamp-2">遮瑕膏怎麼用才不會越遮越明顯？整理遮瑕膏用法裡最容易遮錯的眼袋與毛孔，以及先分清楚要「蓋」還是要「提亮」、刷子手指美妝蛋怎麼搭配，附 4 個常見地雷與 FAQ。</p>
+            </div>
+        </a>
+    
+        <a href="article.html?id=eyeshadow-smudged-autumn-2026" class="article-list-item cursor-pointer">
+            <img src="assets/articles/eyeshadow-smudged-autumn-2026-v2.webp" class="article-list-img" alt="2026秋冬眼妝怎麼畫？掌握「殘妝感」3步驟，眼影暈開不顯髒">
+            <div>
+                <span class="text-xs font-black text-gray-400">2026.10.28 · #眼妝</span>
+                <h2 class="text-2xl font-black mt-2 mb-4">2026秋冬眼妝怎麼畫？掌握「殘妝感」3步驟，眼影暈開不顯髒</h2>
+                <p class="text-gray-500 line-clamp-2">2026秋冬眼妝流行把黑色眼影、眼線糊開的殘妝眼神，眼影怎麼畫才不顯髒？整理秋冬後台妝容報導提到的畫法，並用 8 款專櫃眼影盤的網友評論，看哪些色號與質地在糊開時容易顯髒、飛粉。</p>
+            </div>
+        </a>
+    
+        <a href="article.html?id=lotion-review-2026" class="article-list-item cursor-pointer">
+            <img src="assets/articles/lotion-review-2026-labeled.webp" class="article-list-img" alt="專櫃乳液推薦怎麼挑？8款評比結果：多數不是功效強就是保濕好，兩項兼顧的只有 2 款">
+            <div>
+                <span class="text-xs font-black text-gray-400">2026.10.27 · #乳液</span>
+                <h2 class="text-2xl font-black mt-2 mb-4">專櫃乳液推薦怎麼挑？8款評比結果：多數不是功效強就是保濕好，兩項兼顧的只有 2 款</h2>
+                <p class="text-gray-500 line-clamp-2">專櫃乳液推薦該怎麼挑？8 款專櫃乳液的網友評分顯示，功效顯著度與保濕鎖水度兩項都在前段的只有資生堂與 YSL，其餘不是功效強但保濕偏弱，就是保濕好但功效偏弱。附逐款強弱項、資料限制，以及依你要的結果怎麼挑。</p>
+            </div>
+        </a>
+    
+        <a href="article.html?id=serum-order" class="article-list-item cursor-pointer">
+            <img src="assets/articles/serum-order.webp" class="article-list-img" alt="精華液順序怎麼排？由稀到稠不一定對，3個判斷原則一次看懂">
+            <div>
+                <span class="text-xs font-black text-gray-400">2026.10.23 · #精華液</span>
+                <h2 class="text-2xl font-black mt-2 mb-4">精華液順序怎麼排？由稀到稠不一定對，3個判斷原則一次看懂</h2>
+                <p class="text-gray-500 line-clamp-2">精華液順序不是只看質地稀或稠。從吸收感、活性成分、使用時間到保濕與抗老搭配，整理多瓶精華液的正確使用順序，幫你排出適合自己的保養流程。</p>
+            </div>
+        </a>
+    
+        <a href="article.html?id=mascara-review-2026" class="article-list-item cursor-pointer">
+            <img src="assets/articles/mascara-review-2026-v3.webp" class="article-list-img" alt="睫毛膏推薦怎麼挑？8款專櫃睫毛膏評比：抗暈染差異不大，根根分明才是關鍵">
+            <div>
+                <span class="text-xs font-black text-gray-400">2026.10.21 · #眼妝</span>
+                <h2 class="text-2xl font-black mt-2 mb-4">睫毛膏推薦怎麼挑？8款專櫃睫毛膏評比：抗暈染差異不大，根根分明才是關鍵</h2>
+                <p class="text-gray-500 line-clamp-2">睫毛膏推薦該怎麼挑？8 款專櫃睫毛膏的網友評分顯示，抗暈染最高只有 3.99、彼此差距不大，換產品解決不了暈染；根根分明度從 2.36 到 4.82，才是真正選得出差異的地方。附逐款強弱項比較、依清晰感／捲度／濃密感的挑選方式，以及暈染該從哪裡改善。</p>
+            </div>
+        </a>
+    
+        <a href="article.html?id=primer-isolation-review-2026" class="article-list-item cursor-pointer">
+            <img src="assets/articles/primer-isolation-review-2026-v3-labeled.webp" class="article-list-img" alt="妝前乳、隔離霜推薦怎麼挑？11款專櫃妝前乳評比：擦起來服貼，不等於跟你的粉底合得來">
+            <div>
+                <span class="text-xs font-black text-gray-400">2026.10.19 · #底妝</span>
+                <h2 class="text-2xl font-black mt-2 mb-4">妝前乳、隔離霜推薦怎麼挑？11款專櫃妝前乳評比：擦起來服貼，不等於跟你的粉底合得來</h2>
+                <p class="text-gray-500 line-clamp-2">妝前乳推薦與隔離霜推薦該怎麼挑？11 款專櫃妝前乳的網友評分顯示，服貼度高不代表跟粉底疊得起來——底妝相容性才是決定評價的關鍵。附各款強弱項比較、依需求挑選方式，以及搓泥時先調整什麼。</p>
+            </div>
+        </a>
+    
+        <a href="article.html?id=foundation-application-guide" class="article-list-item cursor-pointer">
+            <img src="assets/articles/foundation-application-guide-v2-labeled.webp" class="article-list-img" alt="粉底液用法：「少量多次」到底是多少？先看你的工具會吃掉多少粉">
+            <div>
+                <span class="text-xs font-black text-gray-400">2026.10.16 · #底妝</span>
+                <h2 class="text-2xl font-black mt-2 mb-4">粉底液用法：「少量多次」到底是多少？先看你的工具會吃掉多少粉</h2>
+                <p class="text-gray-500 line-clamp-2">粉底液用法的「少量多次」到底是多少？答案取決於工具。從上妝順序、用量、手指海綿刷具抹刀四種工具的差異到膚質調整，並用站上七款專櫃粉底刷的網友評分，說明差的不是順不順手，是刷痕跟吃粉。</p>
+            </div>
+        </a>
+    
+        <a href="article.html?id=exfoliation-gel-myth-guide" class="article-list-item cursor-pointer">
+            <img src="assets/articles/exfoliation-gel-myth-guide-v3-labeled.webp" class="article-list-img" alt="去角質凝膠搓出的屑是角質嗎？食藥署解析成分，破解「搓出越多越乾淨」迷思">
+            <div>
+                <span class="text-xs font-black text-gray-400">2026.10.14 · #去角質</span>
+                <h2 class="text-2xl font-black mt-2 mb-4">去角質凝膠搓出的屑是角質嗎？食藥署解析成分，破解「搓出越多越乾淨」迷思</h2>
+                <p class="text-gray-500 line-clamp-2">去角質凝膠搓出來的白屑，食藥署說明多數並非角質，而是凝膠與界面活性劑作用後的沉澱物。這篇拆解凝膠的成分結構，教你從成分表判斷一罐凝膠到底有沒有在去角質，以及最常見的三個使用錯誤。</p>
+            </div>
+        </a>
+    
+        <a href="article.html?id=eyeshadow-brush-review-2026" class="article-list-item cursor-pointer">
+            <img src="assets/articles/eyeshadow-brush-review-2026.webp" class="article-list-img" alt="專櫃眼影刷推薦評比：7款熱門刷具實際比較，暈染力和耐用度差在哪？">
+            <div>
+                <span class="text-xs font-black text-gray-400">2026.10.12 · #眼妝</span>
+                <h2 class="text-2xl font-black mt-2 mb-4">專櫃眼影刷推薦評比：7款熱門刷具實際比較，暈染力和耐用度差在哪？</h2>
+                <p class="text-gray-500 line-clamp-2">眼影刷推薦怎麼挑？把7款專櫃眼影刷的網友評價拆成暈染均勻度、刷毛觸感、上妝順手度與耐用度來看，討論度最高的 MAC 217 暈染滿分，耐用度卻是有評分的刷子裡最低的一支。</p>
+            </div>
+        </a>
+    
+        <a href="article.html?id=serum-review-2026" class="article-list-item cursor-pointer">
+            <img src="assets/articles/serum-review-2026-v2-labeled.webp" class="article-list-img" alt="精華液推薦怎麼選？8款專櫃精華液用後評價，真正差在成分和膚況穩定度">
+            <div>
+                <span class="text-xs font-black text-gray-400">2026.10.07 · #精華液</span>
+                <h2 class="text-2xl font-black mt-2 mb-4">精華液推薦怎麼選？8款專櫃精華液用後評價，真正差在成分和膚況穩定度</h2>
+                <p class="text-gray-500 line-clamp-2">精華液推薦怎麼選？把8款專櫃精華液的網友評價按功效、吸收感、膚況穩定度、成分配方與致痘風險拆開看，「越有效越刺激」其實不成立，但成分與膚況穩定度才是真正拉開差距的地方。</p>
+            </div>
+        </a>
+    
+        <a href="article.html?id=lip-balm-review-2026" class="article-list-item cursor-pointer">
+            <img src="assets/articles/lip-balm-review-2026-v2-labeled.webp" class="article-list-img" alt="告別唇紋！護唇膏推薦怎麼挑？9款專櫃護唇膏比較，真正差在持久度與滋潤度">
+            <div>
+                <span class="text-xs font-black text-gray-400">2026.10.06 · #護唇膏</span>
+                <h2 class="text-2xl font-black mt-2 mb-4">告別唇紋！護唇膏推薦怎麼挑？9款專櫃護唇膏比較，真正差在持久度與滋潤度</h2>
+                <p class="text-gray-500 line-clamp-2">護唇膏推薦怎麼挑？秋冬嘴唇開始乾裂脫皮，九款專櫃護唇膏的網友評價拆開看，滋潤度其實差距不大，真正拉開使用感的是持久度、撫平唇紋與成分。另附潤色護唇膏的挑選方式。</p>
+            </div>
+        </a>
+    
+        <a href="article.html?id=highlighter-contour-review-2026" class="article-list-item cursor-pointer">
+            <img src="assets/articles/highlighter-contour-review-2026.webp" class="article-list-img" alt="專櫃打亮刷了卻不亮？7款高光修容的顯色力與持久度落差，同品牌新舊版也不一樣">
+            <div>
+                <span class="text-xs font-black text-gray-400">2026.10.05 · #打亮</span>
+                <h2 class="text-2xl font-black mt-2 mb-4">專櫃打亮刷了卻不亮？7款高光修容的顯色力與持久度落差，同品牌新舊版也不一樣</h2>
+                <p class="text-gray-500 line-clamp-2">七款專櫃打亮修容裡有五款綜合分破 4.5，但顯色力最高 4.58、最低只有 2.64。平均分掩蓋掉的，正好是「刷了到底亮不亮」這件最關鍵的事。</p>
+            </div>
+        </a>
+    
+        <a href="article.html?id=anniversary-beauty-set-value-breakdown" class="article-list-item cursor-pointer">
+            <img src="assets/articles/anniversary-beauty-set-value-breakdown-labeled.webp" class="article-list-img" alt="2026 週年慶購物攻略！專櫃特惠組怎麼看才划算？拆解優惠背後的真實價值">
+            <div>
+                <span class="text-xs font-black text-gray-400">2026.10.02 · #週年慶</span>
+                <h2 class="text-2xl font-black mt-2 mb-4">2026 週年慶購物攻略！專櫃特惠組怎麼看才划算？拆解優惠背後的真實價值</h2>
+                <p class="text-gray-500 line-clamp-2">2026 週年慶購物怎麼挑專櫃特惠組？從「價值」、特價、折數與小瓶裝樣品容量拆解優惠算法，幫你判斷組合是否真的划算。</p>
+            </div>
+        </a>
+    
+        <a href="article.html?id=seasonal-skincare-autumn-winter" class="article-list-item cursor-pointer">
+            <img src="assets/articles/seasonal-skincare-autumn-winter-labeled.webp" class="article-list-img" alt="混合肌保養怎麼做？秋冬換季保養別整臉換一套，分區調整才不容易卡粉冒粉刺">
+            <div>
+                <span class="text-xs font-black text-gray-400">2026.09.30 · #混合肌保養</span>
+                <h2 class="text-2xl font-black mt-2 mb-4">混合肌保養怎麼做？秋冬換季保養別整臉換一套，分區調整才不容易卡粉冒粉刺</h2>
+                <p class="text-gray-500 line-clamp-2">混合肌保養遇到秋冬換季，兩頰乾燥、T 字出油和上妝卡粉該怎麼辦？從分區保濕、清潔調整到妝前保養，整理乾肌、油肌與混合肌的換季保養方法。</p>
+            </div>
+        </a>
+    
+        <a href="article.html?id=toner-usage-guide" class="article-list-item cursor-pointer">
+            <img src="assets/articles/toner-usage-guide.webp" class="article-list-img" alt="化妝水怎麼用才對？保養順序、用量與收斂水的差別，皮膚科醫師的說法跟你想的可能不同">
+            <div>
+                <span class="text-xs font-black text-gray-400">2026.09.29 · #化妝水</span>
+                <h2 class="text-2xl font-black mt-2 mb-4">化妝水怎麼用才對？保養順序、用量與收斂水的差別，皮膚科醫師的說法跟你想的可能不同</h2>
+                <p class="text-gray-500 line-clamp-2">化妝水怎麼用？先擦化妝水還是乳液？收斂水跟化妝水差在哪？整理皮膚科醫師說法：化妝水原本的作用是二次清潔、「毛孔變小」多半是醇類揮發的錯覺，並附三種擦法、用量拿捏、濕敷禁忌與依膚質挑選建議。</p>
+            </div>
+        </a>
+    
+        <a href="article.html?id=retinol-beginner-guide" class="article-list-item cursor-pointer">
+            <img src="assets/articles/retinol-beginner-guide-labeled.webp" class="article-list-img" alt="A醇怎麼用才不會越擦越敏感？A酸、A醛、A醇、A酯差在哪，爆痘與脫皮的分界一次看">
+            <div>
+                <span class="text-xs font-black text-gray-400">2026.09.23 · #保養</span>
+                <h2 class="text-2xl font-black mt-2 mb-4">A醇怎麼用才不會越擦越敏感？A酸、A醛、A醇、A酯差在哪，爆痘與脫皮的分界一次看</h2>
+                <p class="text-gray-500 line-clamp-2">A醇是什麼？A酸、A醛、A醇、A酯的刺激性差在哪？整理皮膚科醫師說法：爆痘期多屬正常代謝，但脫皮泛紅要立刻停用。附新手頻率、使用順序、不能一起用的4種成分與禁用族群。</p>
+            </div>
+        </a>
+    
+        <a href="article.html?id=dept-store-anniversary-beauty-south-2026" class="article-list-item cursor-pointer">
+            <img src="assets/articles/dept-store-anniversary-beauty-south-2026-labeled.webp" class="article-list-img" alt="2026高雄、台南百貨週年慶美妝攻略：10/1 新光三越三多、小北門開打，化妝品滿2,000送2,000點">
+            <div>
+                <span class="text-xs font-black text-gray-400">2026.09.23 · #週年慶</span>
+                <h2 class="text-2xl font-black mt-2 mb-4">2026高雄、台南百貨週年慶美妝攻略：10/1 新光三越三多、小北門開打，化妝品滿2,000送2,000點</h2>
+                <p class="text-gray-500 line-clamp-2">高雄、台南百貨週年慶美妝怎麼買？新光三越高雄三多與台南小北門 10/1 開打，化妝品單筆滿 2,000 送 2,000 點；台南中山店「璀璨30」10/1～10/31 滿 3,000 送 1,000 點；漢神巨蛋 10/15 起化妝品滿 3,000 送 300。各館回饋型態差在哪一次看懂。持續更新。</p>
+            </div>
+        </a>
+    
+        <a href="article.html?id=dept-store-anniversary-beauty-central-2026" class="article-list-item cursor-pointer">
+            <img src="assets/articles/dept-store-anniversary-beauty-central-2026-labeled.webp" class="article-list-img" alt="2026台中百貨週年慶美妝攻略：四家檔期接力到10月底，化妝品回饋哪一家門檻最低">
+            <div>
+                <span class="text-xs font-black text-gray-400">2026.09.21 · #週年慶</span>
+                <h2 class="text-2xl font-black mt-2 mb-4">2026台中百貨週年慶美妝攻略：四家檔期接力到10月底，化妝品回饋哪一家門檻最低</h2>
+                <p class="text-gray-500 line-clamp-2">台中百貨週年慶美妝怎麼買？廣三SOGO、台中大遠百、新光三越中港、中友四家檔期從9/17接力到10/28。化妝品回饋門檻一次比，並點出買美妝真正的分水嶺是10/14。</p>
+            </div>
+        </a>
+    
+        <a href="article.html?id=setting-powder-review-2026" class="article-list-item cursor-pointer">
+            <img src="assets/articles/setting-powder-review-2026.webp" class="article-list-img" alt="專櫃蜜粉哪款好用？11款產品粉質、控油力與柔焦妝感評比">
+            <div>
+                <span class="text-xs font-black text-gray-400">2026.09.17 · #蜜粉</span>
+                <h2 class="text-2xl font-black mt-2 mb-4">專櫃蜜粉哪款好用？11款產品粉質、控油力與柔焦妝感評比</h2>
+                <p class="text-gray-500 line-clamp-2">蜜粉推薦怎麼選？我把站上11款專櫃蜜粉的網友評價橫向比較，從粉質細緻度、控油持妝到保濕度整理出各自強項，也點出所有款式共通的取粉設計問題。</p>
+            </div>
+        </a>
+    
+        <a href="article.html?id=exfoliation-scrub-review-2026" class="article-list-item cursor-pointer">
+            <img src="assets/articles/exfoliation-scrub-review-2026-v2-labeled.webp" class="article-list-img" alt="臉部去角質推薦：3款專櫃＋3款開架怎麼挑？顆粒粗細和沖洗難度才是關鍵">
+            <div>
+                <span class="text-xs font-black text-gray-400">2026.09.16 · #去角質</span>
+                <h2 class="text-2xl font-black mt-2 mb-4">臉部去角質推薦：3款專櫃＋3款開架怎麼挑？顆粒粗細和沖洗難度才是關鍵</h2>
+                <p class="text-gray-500 line-clamp-2">臉部去角質推薦怎麼挑？比較蘭蔻、迪奧、香奈兒3款專櫃去角質產品的顆粒感與沖洗難度，再整理3款開架常見類型的差異，並說明乾肌、油肌、混合肌、敏感肌各自的使用頻率。</p>
+            </div>
+        </a>
+    
+        <a href="article.html?id=dept-store-anniversary-beauty-north-2026" class="article-list-item cursor-pointer">
+            <img src="assets/articles/dept-store-anniversary-beauty-north-2026-labeled.webp" class="article-list-img" alt="2026北部百貨週年慶怎麼買最划算？檔期時間與美妝購物攻略完整整理">
+            <div>
+                <span class="text-xs font-black text-gray-400">2026.09.15 · #週年慶</span>
+                <h2 class="text-2xl font-black mt-2 mb-4">2026北部百貨週年慶怎麼買最划算？檔期時間與美妝購物攻略完整整理</h2>
+                <p class="text-gray-500 line-clamp-2">2026 北部百貨週年慶陸續開打，台北101 與微風的美妝優惠已經公布。我把兩家的回饋條件、抵用券不能折抵的櫃位，以及趁檔期最值得囤的保養與底妝品項一次整理，附各館預購與正式檔期時間。</p>
+            </div>
+        </a>
+    
+        <a href="article.html?id=hazy-eye-makeup-trend-2026" class="article-list-item cursor-pointer">
+            <img src="assets/articles/hazy-eye-makeup-trend-2026.webp" class="article-list-img" alt="掌握2026眼妝趨勢：微醺感電眼怎麼畫？用暈染眼影與束感睫毛打造深邃眼妝">
+            <div>
+                <span class="text-xs font-black text-gray-400">2026.09.14 · #眼妝</span>
+                <h2 class="text-2xl font-black mt-2 mb-4">掌握2026眼妝趨勢：微醺感電眼怎麼畫？用暈染眼影與束感睫毛打造深邃眼妝</h2>
+                <p class="text-gray-500 line-clamp-2">2026韓系眼妝從銳利眼線、濃密睫毛轉向柔和「微醺感電眼」，我拆解暈染眼影、同色系眼線、束感睫毛三個重點，附新手避雷提醒跟真實評分單品推薦。</p>
+            </div>
+        </a>
+    
+        <a href="article.html?id=foundation-seasonal-caking-guide" class="article-list-item cursor-pointer">
+            <img src="assets/articles/foundation-seasonal-caking-guide.webp" class="article-list-img" alt="粉底液入秋狂卡紋、掉屑？別急著換粉底，先看你的保養有沒有換季">
+            <div>
+                <span class="text-xs font-black text-gray-400">2026.09.09 · #粉底液</span>
+                <h2 class="text-2xl font-black mt-2 mb-4">粉底液入秋狂卡紋、掉屑？別急著換粉底，先看你的保養有沒有換季</h2>
+                <p class="text-gray-500 line-clamp-2">入秋後粉底液明明沒換卻突然卡紋掉屑？我整理社群真實心得跟皮膚科建議，抓出換季卡粉的真正原因，教你3個調整技巧再挑幾款相對耐乾的粉底液。</p>
+            </div>
+        </a>
+    
+        <a href="article.html?id=eyeshadow-palette-guide-2026" class="article-list-item cursor-pointer">
+            <img src="assets/articles/eyeshadow-palette-guide-2026.webp" class="article-list-img" alt="2026眼影盤推薦：8款低彩度大地色專櫃眼影盤，顯色度、妝效與評價一次看">
+            <div>
+                <span class="text-xs font-black text-gray-400">2026.09.07 · #眼妝</span>
+                <h2 class="text-2xl font-black mt-2 mb-4">2026眼影盤推薦：8款低彩度大地色專櫃眼影盤，顯色度、妝效與評價一次看</h2>
+                <p class="text-gray-500 line-clamp-2">眼影盤怎麼選？我整理8款低彩度大地色專櫃眼影盤，顯色度、妝效跟真實網友評價一次看懂。</p>
+            </div>
+        </a>
+    
+        <a href="article.html?id=mask-usage-guide" class="article-list-item cursor-pointer">
+            <img src="assets/articles/mask-usage-guide-v3.webp" class="article-list-img" alt="面膜敷多久才對？摸到邊緣變乾就該拿下來，敷面膜步驟、時間跟頻率一次搞懂">
+            <div>
+                <span class="text-xs font-black text-gray-400">2026.09.04 · #面膜</span>
+                <h2 class="text-2xl font-black mt-2 mb-4">面膜敷多久才對？摸到邊緣變乾就該拿下來，敷面膜步驟、時間跟頻率一次搞懂</h2>
+                <p class="text-gray-500 line-clamp-2">面膜敷多久才對？15–20分鐘只是參考值，摸到邊緣變乾就該取下。完整敷面膜步驟、依面膜類型調整的使用頻率，還有敷完要不要洗臉一次看。</p>
+            </div>
+        </a>
+    
+        <a href="article.html?id=eye-cream-usage-guide" class="article-list-item cursor-pointer">
+            <img src="assets/articles/eye-cream-usage-guide-v2-labeled.webp" class="article-list-img" alt="眼霜怎麼用才有效？眼霜用法、正確用量到擦法順序一次看">
+            <div>
+                <span class="text-xs font-black text-gray-400">2026.09.03 · #眼霜</span>
+                <h2 class="text-2xl font-black mt-2 mb-4">眼霜怎麼用才有效？眼霜用法、正確用量到擦法順序一次看</h2>
+                <p class="text-gray-500 line-clamp-2">眼霜怎麼用才有效？整理眼霜用法、正確用量、輕點按壓擦法與保養順序，帶你掌握眼霜怎麼擦、早晚使用頻率，以及常見使用問題。</p>
+            </div>
+        </a>
+    
+        <a href="article.html?id=department-store-anniversary-sale-guide" class="article-list-item cursor-pointer">
+            <img src="assets/articles/department-store-anniversary-sale-guide.webp" class="article-list-img" alt="2026 百貨週年慶檔期總整理！北中南 SOGO、新光三越開打時間一次看（持續更新）">
+            <div>
+                <span class="text-xs font-black text-gray-400">2026.09.02 · #週年慶</span>
+                <h2 class="text-2xl font-black mt-2 mb-4">2026 百貨週年慶檔期總整理！北中南 SOGO、新光三越開打時間一次看（持續更新）</h2>
+                <p class="text-gray-500 line-clamp-2">2026 百貨週年慶檔期總整理：SOGO、新光三越、大遠百、微風等全台指標百貨的預購與正式檔期一次看，另附各館橫向比較、滿額贈與抵用券的差別，以及限量組合值不值得買的判斷方法。持續更新。</p>
+            </div>
+        </a>
+    
+        <a href="article.html?id=setting-spray-usage-guide" class="article-list-item cursor-pointer">
+            <img src="assets/articles/setting-spray-usage-guide.webp" class="article-list-img" alt="定妝噴霧噴了還是脫妝？學會正確噴法跟定妝距離，掌握使用時機才有效定妝！">
+            <div>
+                <span class="text-xs font-black text-gray-400">2026.09.01 · #定妝噴霧</span>
+                <h2 class="text-2xl font-black mt-2 mb-4">定妝噴霧噴了還是脫妝？學會正確噴法跟定妝距離，掌握使用時機才有效定妝！</h2>
+                <p class="text-gray-500 line-clamp-2">定妝噴霧噴了還是脫妝，是不是買到假貨？其實問題多半出在噴法跟距離。這篇教你正確的X＋T噴法，還有怎麼搭配粉底液、氣墊粉餅、蜜粉一起用才有效。</p>
+            </div>
+        </a>
+    
+        <a href="article.html?id=cushion-foundation-usage-guide" class="article-list-item cursor-pointer">
+            <img src="assets/articles/cushion-foundation-usage-guide-labeled.webp" class="article-list-img" alt="氣墊粉餅怎麼用才不卡粉？正確上妝技巧與常見錯誤手法懶人包告訴你！">
+            <div>
+                <span class="text-xs font-black text-gray-400">2026.08.28 · #底妝</span>
+                <h2 class="text-2xl font-black mt-2 mb-4">氣墊粉餅怎麼用才不卡粉？正確上妝技巧與常見錯誤手法懶人包告訴你！</h2>
+                <p class="text-gray-500 line-clamp-2">氣墊粉餅一用就卡粉？問題多半出自於是「用法不對」。這篇教你正確用量跟推壓技巧，還有要不要疊蜜粉、氣墊粉餅跟粉底液怎麼選，讓你一次搞懂。</p>
+            </div>
+        </a>
+    
+        <a href="article.html?id=cream-lotion-texture-guide" class="article-list-item cursor-pointer">
+            <img src="assets/articles/cream-lotion-texture-guide.webp" class="article-list-img" alt="面霜、乳霜、乳液差在哪？質地比較、適合膚質，正確保養順序一次搞懂">
+            <div>
+                <span class="text-xs font-black text-gray-400">2026.08.26 · #面霜</span>
+                <h2 class="text-2xl font-black mt-2 mb-4">面霜、乳霜、乳液差在哪？質地比較、適合膚質，正確保養順序一次搞懂</h2>
+                <p class="text-gray-500 line-clamp-2">乳霜跟面霜是同一種東西嗎？皮膚科的分類其實只有乳液、乳霜、油膏三種。這篇釐清名稱混淆、比較三者含油量與適合部位，並附皮膚科醫師指出的關鍵：劑型差異不大，擦得夠不夠才是重點。</p>
+            </div>
+        </a>
+    
+        <a href="article.html?id=setting-powder-usage-guide-2026" class="article-list-item cursor-pointer">
+            <img src="assets/articles/setting-powder-usage-guide-2026.webp" class="article-list-img" alt="蜜粉一直卡粉飛粉？多久補一次才對？新手最容易忽略的取粉細節一次講清楚">
+            <div>
+                <span class="text-xs font-black text-gray-400">2026.08.24 · #蜜粉</span>
+                <h2 class="text-2xl font-black mt-2 mb-4">蜜粉一直卡粉飛粉？多久補一次才對？新手最容易忽略的取粉細節一次講清楚</h2>
+                <p class="text-gray-500 line-clamp-2">蜜粉怎麼用才不會卡粉飛粉？我整理新手最常忽略的取粉份量、質地挑選跟補妝時機，保母級步驟一次搞懂。</p>
+            </div>
+        </a>
+    
+        <a href="article.html?id=perfume-concentration-guide" class="article-list-item cursor-pointer">
+            <img src="assets/articles/perfume-concentration-guide.webp" class="article-list-img" alt="香水、淡香精、淡香水到底差在哪？濃度成分解析＋正確噴法教學，讓香氣更持久">
+            <div>
+                <span class="text-xs font-black text-gray-400">2026.08.21 · #香水</span>
+                <h2 class="text-2xl font-black mt-2 mb-4">香水、淡香精、淡香水到底差在哪？濃度成分解析＋正確噴法教學，讓香氣更持久</h2>
+                <p class="text-gray-500 line-clamp-2">香水、淡香精、淡香水傻傻分不清楚？這篇拆解香精濃度差異跟持香時間，教你正確噴法跟依場合挑選，讓香氣維持更久。</p>
+            </div>
+        </a>
+    
+        <a href="article.html?id=cleansing-product-types-guide" class="article-list-item cursor-pointer">
+            <img src="assets/articles/cleansing-product-types-guide.webp" class="article-list-img" alt="卸妝推薦怎麼挑？卸妝油、卸妝膏、卸妝水、卸妝乳差異與膚質選法">
+            <div>
+                <span class="text-xs font-black text-gray-400">2026.08.19 · #卸妝</span>
+                <h2 class="text-2xl font-black mt-2 mb-4">卸妝推薦怎麼挑？卸妝油、卸妝膏、卸妝水、卸妝乳差異與膚質選法</h2>
+                <p class="text-gray-500 line-clamp-2">卸妝推薦先選對類型，再挑產品：卸妝油、卸妝膏、卸妝水、卸妝乳各適合哪種膚質與妝容濃淡，並整理站上網友評價較高的專櫃卸妝產品。</p>
+            </div>
+        </a>
+    
+        <a href="article.html?id=gold-highlighter-trend-2026" class="article-list-item cursor-pointer">
+            <img src="assets/articles/gold-highlighter-trend-2026.webp" class="article-list-img" alt="2026韓妞都在畫的「金色光感妝」！打亮重點解析，3招畫出高級骨相感">
+            <div>
+                <span class="text-xs font-black text-gray-400">2026.08.14 · #打亮</span>
+                <h2 class="text-2xl font-black mt-2 mb-4">2026韓妞都在畫的「金色光感妝」！打亮重點解析，3招畫出高級骨相感</h2>
+                <p class="text-gray-500 line-clamp-2">2026韓妞瘋玩「金色光感妝」，打亮怎麼畫才不油頭？3個重點拆解+真實網友愛用單品推薦。</p>
+            </div>
+        </a>
+    
+        <a href="article.html?id=eyeshadow-beginner-guide-2026" class="article-list-item cursor-pointer">
+            <img src="assets/articles/eyeshadow-beginner-guide-2026.webp" class="article-list-img" alt="新手眼影教學必看！眼影怎麼選才不顯髒顯腫？告訴你 3 大誤區與完整眼影選色技巧">
+            <div>
+                <span class="text-xs font-black text-gray-400">2026.08.12 · #眼妝</span>
+                <h2 class="text-2xl font-black mt-2 mb-4">新手眼影教學必看！眼影怎麼選才不顯髒顯腫？告訴你 3 大誤區與完整眼影選色技巧</h2>
+                <p class="text-gray-500 line-clamp-2">新手眼影怎麼畫才不會髒或顯腫？本篇整理初學者常犯的3大眼妝誤區，教你挑選開架大地色眼影盤，完成打底、上色與暈染，4步驟畫出自然深邃眼妝。</p>
+            </div>
+        </a>
+    
+        <a href="article.html?id=foundation-skintype-guide-2026" class="article-list-item cursor-pointer">
+            <img src="assets/articles/foundation-skintype-guide-2026-labeled.webp" class="article-list-img" alt="粉底液推薦怎麼選？3款專櫃粉底液控油、持妝與妝感評價">
+            <div>
+                <span class="text-xs font-black text-gray-400">2026.08.12 · #底妝</span>
+                <h2 class="text-2xl font-black mt-2 mb-4">粉底液推薦怎麼選？3款專櫃粉底液控油、持妝與妝感評價</h2>
+                <p class="text-gray-500 line-clamp-2">混合肌粉底液怎麼選？整理 DIOR、雅詩蘭黛、M.A.C 等專櫃粉底液的網友評價，依乾肌、油肌、混合肌分類，T 字控油、兩頰保濕一次看懂。</p>
+            </div>
+        </a>
+    
+        <a href="article.html?id=cleansing-balm-review-2026" class="article-list-item cursor-pointer">
+            <img src="assets/articles/cleansing-balm-review-2026.webp" class="article-list-img" alt="卸妝膏推薦：4款專櫃卸妝膏真實網友評價，乳化技巧不對很容易卸不乾淨">
+            <div>
+                <span class="text-xs font-black text-gray-400">2026.08.07 · #卸妝</span>
+                <h2 class="text-2xl font-black mt-2 mb-4">卸妝膏推薦：4款專櫃卸妝膏真實網友評價，乳化技巧不對很容易卸不乾淨</h2>
+                <p class="text-gray-500 line-clamp-2">整理4款專櫃卸妝膏真實網友評價，卸妝膏推薦怎麼挑，乳化技巧不對很容易卸不乾淨。</p>
+            </div>
+        </a>
+    
+        <a href="article.html?id=lip-gloss-comparison-2026" class="article-list-item cursor-pointer">
+            <img src="assets/articles/lip-gloss-comparison-2026.webp" class="article-list-img" alt="唇蜜推薦：8款專櫃唇蜜真實網友評價，玻璃唇效果、黏膩度差在哪">
+            <div>
+                <span class="text-xs font-black text-gray-400">2026.08.07 · #唇妝</span>
+                <h2 class="text-2xl font-black mt-2 mb-4">唇蜜推薦：8款專櫃唇蜜真實網友評價，玻璃唇效果、黏膩度差在哪</h2>
+                <p class="text-gray-500 line-clamp-2">整理8款專櫃唇蜜真實網友心得，比較玻璃唇效果、滋潤度與黏膩感，唇蜜推薦一次看懂怎麼挑。</p>
+            </div>
+        </a>
+    
+        <a href="article.html?id=mask-review-2026" class="article-list-item cursor-pointer">
+            <img src="assets/articles/mask-review-2026.webp" class="article-list-img" alt="面膜推薦：4款專櫃面膜真實網友評價，保濕面膜推薦、清潔面膜推薦各挑哪一款">
+            <div>
+                <span class="text-xs font-black text-gray-400">2026.08.05 · #面膜</span>
+                <h2 class="text-2xl font-black mt-2 mb-4">面膜推薦：4款專櫃面膜真實網友評價，保濕面膜推薦、清潔面膜推薦各挑哪一款</h2>
+                <p class="text-gray-500 line-clamp-2">整理4款專櫃面膜的真實網友評價：保濕面膜推薦看香奈兒、清潔面膜推薦看M.A.C，修護型的雅詩蘭黛與蘭蔻評價分歧程度差很多，一次看懂怎麼挑。</p>
+            </div>
+        </a>
+    
+        <a href="article.html?id=lotion-mistakes-guide" class="article-list-item cursor-pointer">
+            <img src="assets/articles/lotion-mistakes-guide-labeled.webp" class="article-list-img" alt="新手挑乳液最常踩的3大誤區：越滋潤越好、跟風買熱門款，為什麼最後都踩雷">
+            <div>
+                <span class="text-xs font-black text-gray-400">2026.08.03 · #乳液</span>
+                <h2 class="text-2xl font-black mt-2 mb-4">新手挑乳液最常踩的3大誤區：越滋潤越好、跟風買熱門款，為什麼最後都踩雷</h2>
+                <p class="text-gray-500 line-clamp-2">新手挑乳液常踩的3大誤區：把越滋潤當越好、跟風熱門款、只看訴求不看質地，再用3步驟依當下膚況挑。</p>
+            </div>
+        </a>
+    
+        <a href="article.html?id=lipstick-glossy-matte-guide" class="article-list-item cursor-pointer">
+            <img src="assets/articles/lipstick-glossy-matte-guide.webp" class="article-list-img" alt="口紅推薦：Jisoo鏡面水光唇、宋慧喬柔霧唇，9款專櫃口紅同款質地怎麼選">
+            <div>
+                <span class="text-xs font-black text-gray-400">2026.08.03 · #唇膏</span>
+                <h2 class="text-2xl font-black mt-2 mb-4">口紅推薦：Jisoo鏡面水光唇、宋慧喬柔霧唇，9款專櫃口紅同款質地怎麼選</h2>
+                <p class="text-gray-500 line-clamp-2">Jisoo鏡面水光唇、宋慧喬柔霧唇正夯，我整理9款專櫃口紅同款質地，教你怎麼挑。</p>
+            </div>
+        </a>
+    
+        <a href="article.html?id=blush-shade-guide" class="article-list-item cursor-pointer">
+            <img src="assets/articles/blush-shade-guide.webp" class="article-list-img" alt="腮紅推薦：8款專櫃腮紅終極評比，膨脹色、自然色、修容色怎麼選">
+            <div>
+                <span class="text-xs font-black text-gray-400">2026.08.03 · #腮紅</span>
+                <h2 class="text-2xl font-black mt-2 mb-4">腮紅推薦：8款專櫃腮紅終極評比，膨脹色、自然色、修容色怎麼選</h2>
+                <p class="text-gray-500 line-clamp-2">腮紅推薦怎麼挑？我整理8款專櫃腮紅終極評比，膨脹色、自然色、修容色一次看懂。</p>
+            </div>
+        </a>
+    
+        <a href="article.html?id=blush-contour-clean-glam" class="article-list-item cursor-pointer">
+            <img src="assets/articles/blush-contour-clean-glam.webp" class="article-list-img" alt="Jisoo、高允真、舒華都在畫的「清冷感妝容」！修容腮紅怎麼畫出低彩度高級臉">
+            <div>
+                <span class="text-xs font-black text-gray-400">2026.07.31 · #腮紅</span>
+                <h2 class="text-2xl font-black mt-2 mb-4">Jisoo、高允真、舒華都在畫的「清冷感妝容」！修容腮紅怎麼畫出低彩度高級臉</h2>
+                <p class="text-gray-500 line-clamp-2">Jisoo、高允真都在畫的清冷感妝容！修容腮紅畫法跟低彩度單品一次看。</p>
+            </div>
+        </a>
+    
+        <a href="article.html?id=serum-am-pm-guide" class="article-list-item cursor-pointer">
+            <img src="assets/articles/serum-am-pm-skincare-labeled.webp" class="article-list-img" alt="早C晚A順序怎麼排？晚上用A不是怕反黑，是光照會讓它氧化變質">
+            <div>
+                <span class="text-xs font-black text-gray-400">2026.07.30 · #精華液</span>
+                <h2 class="text-2xl font-black mt-2 mb-4">早C晚A順序怎麼排？晚上用A不是怕反黑，是光照會讓它氧化變質</h2>
+                <p class="text-gray-500 line-clamp-2">早C晚A順序到底怎麼排？晚上用維生素A不是怕反黑，而是光照會讓它氧化變質、甚至產生刺激性副產物。整理早晚各五步的保養順序、新手的濃度與頻率建議、該暫緩的族群，並用站上 8 款專櫃精華液的評分說明哪幾支該放晚上。</p>
+            </div>
+        </a>
+    
+        <a href="article.html?id=sunburn-mask-guide" class="article-list-item cursor-pointer">
+            <img src="assets/articles/sheet-mask-summer-skincare.webp" class="article-list-img" alt="夏天曬後泛紅出油怎麼救？6款專櫃面膜真實網友評價，急救保濕修護一次看">
+            <div>
+                <span class="text-xs font-black text-gray-400">2026.07.29 · #面膜</span>
+                <h2 class="text-2xl font-black mt-2 mb-4">夏天曬後泛紅出油怎麼救？6款專櫃面膜真實網友評價，急救保濕修護一次看</h2>
+                <p class="text-gray-500 line-clamp-2">夏天曬後泛紅出油，面膜怎麼敷才對？我整理6款專櫃面膜真實網友評價，急救保濕修護一次看懂怎麼選。</p>
+            </div>
+        </a>
+    
+        <a href="article.html?id=eye-cream-dark-circle-guide" class="article-list-item cursor-pointer">
+            <img src="assets/articles/eye-cream-tired-eyes-labeled.webp" class="article-list-img" alt="熬夜眼霜怎麼選？7款專櫃眼霜真實網友評價，黑眼圈細紋一次解決">
+            <div>
+                <span class="text-xs font-black text-gray-400">2026.07.28 · #眼霜</span>
+                <h2 class="text-2xl font-black mt-2 mb-4">熬夜眼霜怎麼選？7款專櫃眼霜真實網友評價，黑眼圈細紋一次解決</h2>
+                <p class="text-gray-500 line-clamp-2">熬夜眼霜怎麼選？我彙整7款專櫃眼霜真實評價，黑眼圈、細紋、消腫需求一次看懂怎麼挑。</p>
+            </div>
+        </a>
+    
+        <a href="article.html?id=lotion-layering-pilling" class="article-list-item cursor-pointer">
+            <img src="assets/articles/lotion-layering-pilling.webp" class="article-list-img" alt="乳液搓泥卡粉，別急著換乳液：疊層順序跟質地相容才是關鍵">
+            <div>
+                <span class="text-xs font-black text-gray-400">2026.07.24 · #乳液</span>
+                <h2 class="text-2xl font-black mt-2 mb-4">乳液搓泥卡粉，別急著換乳液：疊層順序跟質地相容才是關鍵</h2>
+                <p class="text-gray-500 line-clamp-2">乳液搓泥卡粉不一定是產品的錯，關鍵在疊層順序跟質地相容度，這篇教你抓對習慣、挑對乳液。</p>
+            </div>
+        </a>
+    
+        <a href="article.html?id=cleansing-balm-emulsify-guide" class="article-list-item cursor-pointer">
+            <img src="assets/articles/cleansing-balm-emulsify-guide.webp" class="article-list-img" alt="卸妝膏怎麼用才不搓泥？乳化 5 步驟與新手最常踩的 3 個雷">
+            <div>
+                <span class="text-xs font-black text-gray-400">2026.07.24 · #卸妝膏</span>
+                <h2 class="text-2xl font-black mt-2 mb-4">卸妝膏怎麼用才不搓泥？乳化 5 步驟與新手最常踩的 3 個雷</h2>
+                <p class="text-gray-500 line-clamp-2">卸妝膏要先乳化再沖水：手臉擦乾、取一元硬幣大小的量、按摩約 60 秒到膏體變乳白色，才加水沖洗。新手最常踩的 3 個雷與 5 個步驟一次看懂。</p>
+            </div>
+        </a>
+    
+        <a href="article.html?id=exfoliation-beginner-guide" class="article-list-item cursor-pointer">
+            <img src="assets/articles/exfoliation-beginner-guide.webp" class="article-list-img" alt="去角質新手教學：頻率抓錯反而刺激長痘？正確步驟與產品挑選一次搞懂">
+            <div>
+                <span class="text-xs font-black text-gray-400">2026.07.24 · #去角質</span>
+                <h2 class="text-2xl font-black mt-2 mb-4">去角質新手教學：頻率抓錯反而刺激長痘？正確步驟與產品挑選一次搞懂</h2>
+                <p class="text-gray-500 line-clamp-2">去角質新手常踩雷？拆解頻率過高、力道過猛的錯誤，正確步驟與產品挑選一次講清楚。</p>
+            </div>
+        </a>
+    
+        <a href="article.html?id=facial-cleanser-tightness-guide" class="article-list-item cursor-pointer">
+            <img src="assets/articles/facial-cleanser-tightness-guide-v3-labeled.webp" class="article-list-img" alt="專櫃洗面乳推薦：6款洗完不緊繃的溫和選擇，破解「越緊繃越乾淨」迷思">
+            <div>
+                <span class="text-xs font-black text-gray-400">2026.07.24 · #洗面乳</span>
+                <h2 class="text-2xl font-black mt-2 mb-4">專櫃洗面乳推薦：6款洗完不緊繃的溫和選擇，破解「越緊繃越乾淨」迷思</h2>
+                <p class="text-gray-500 line-clamp-2">專櫃洗面乳推薦怎麼挑？6款香奈兒、Dior、YSL、雅詩蘭黛專櫃洗面乳依混合肌、乾肌、油肌、敏感肌對照，並說明洗完緊繃與洗後滑滑的真正原因——緊繃從來不是洗乾淨的證據。</p>
+            </div>
+        </a>
+    
+        <a href="article.html?id=eye-lip-remover-irritation-guide" class="article-list-item cursor-pointer">
+            <img src="assets/articles/eye-lip-remover-irritation-guide.webp" class="article-list-img" alt="眼唇卸妝液一擦就刺痛泛紅？眼周皮膚薄的真正原因跟挑選攻略">
+            <div>
+                <span class="text-xs font-black text-gray-400">2026.07.24 · #眼唇卸妝液</span>
+                <h2 class="text-2xl font-black mt-2 mb-4">眼唇卸妝液一擦就刺痛泛紅？眼周皮膚薄的真正原因跟挑選攻略</h2>
+                <p class="text-gray-500 line-clamp-2">眼唇卸妝液一擦就刺痛泛紅？拆解眼周脆弱的真正原因，附4款不刺激推薦與挑選攻略。</p>
+            </div>
+        </a>
+    
+        <a href="article.html?id=lip-balm-peeling-myths-guide" class="article-list-item cursor-pointer">
+            <img src="assets/articles/lip-balm-peeling-myths-guide.webp" class="article-list-img" alt="護唇膏越擦越脫皮？起皮真正原因不是唇膏，而是這個習慣錯了">
+            <div>
+                <span class="text-xs font-black text-gray-400">2026.07.24 · #護唇膏</span>
+                <h2 class="text-2xl font-black mt-2 mb-4">護唇膏越擦越脫皮？起皮真正原因不是唇膏，而是這個習慣錯了</h2>
+                <p class="text-gray-500 line-clamp-2">護唇膏擦了還脫皮？拆解起皮真正原因，破解去角質迷思，教你挑對修護唇膏、用對方法不再踩雷。</p>
+            </div>
+        </a>
+    
+        <a href="article.html?id=face-cream-review-2026" class="article-list-item cursor-pointer">
+            <img src="assets/articles/face-cream-review-2026.webp" class="article-list-img" alt="面霜推薦：7款專櫃面霜真實評價，厚重搓泥還是清爽好吸收？">
+            <div>
+                <span class="text-xs font-black text-gray-400">2026.07.24 · #面霜</span>
+                <h2 class="text-2xl font-black mt-2 mb-4">面霜推薦：7款專櫃面霜真實評價，厚重搓泥還是清爽好吸收？</h2>
+                <p class="text-gray-500 line-clamp-2">面霜推薦怎麼挑？我爬文整理7款專櫃面霜真實評價，兩極評論從清爽好吸收吵到厚重搓泥，選購前先看這篇。</p>
+            </div>
+        </a>
+    
+        <a href="article.html?id=toner-guide-2026" class="article-list-item cursor-pointer">
+            <img src="assets/articles/toner-guide-2026-v18.webp" class="article-list-img" alt="專櫃化妝水推薦怎麼挑？8款專櫃化妝水評比：價格高不代表溫和，刺激反應的落差最大">
+            <div>
+                <span class="text-xs font-black text-gray-400">2026.07.21 · #保養</span>
+                <h2 class="text-2xl font-black mt-2 mb-4">專櫃化妝水推薦怎麼挑？8款專櫃化妝水評比：價格高不代表溫和，刺激反應的落差最大</h2>
+                <p class="text-gray-500 line-clamp-2">專櫃化妝水推薦怎麼挑？8 款專櫃化妝水的網友評分顯示，成分安全性最高只有 3.46、彼此差距最小，價格高不代表比較溫和；膚況穩定度才是落差最大的一項。附四種化妝水類型解析、成分表挑選重點、逐款評比與四種膚質對號入座。</p>
+            </div>
+        </a>
+    
+        <a href="article.html?id=lip-makeup-comparison" class="article-list-item cursor-pointer">
+            <img src="assets/articles/lip-makeup-comparison.webp" class="article-list-img" alt="唇膏、唇釉、唇蜜差異在哪？三大唇妝終極比較，避免質地選錯讓嘴唇脫皮又掉色">
+            <div>
+                <span class="text-xs font-black text-gray-400">2026.07.19 · #唇妝</span>
+                <h2 class="text-2xl font-black mt-2 mb-4">唇膏、唇釉、唇蜜差異在哪？三大唇妝終極比較，避免質地選錯讓嘴唇脫皮又掉色</h2>
+                <p class="text-gray-500 line-clamp-2">唇膏、唇釉、唇蜜差別到底在哪？從質地、顯色度、持久度拆解三種唇妝的真實優缺點，並說明唇油跟唇蜜差在哪、怎麼疊擦，幫你按自己的唇況選對質地。</p>
+            </div>
+        </a>
+    
+        <a href="article.html?id=cleansing-oil-emulsify" class="article-list-item cursor-pointer">
+            <img src="assets/articles/cleansing-oil-pores.webp" class="article-list-img" alt="卸妝油粉刺長不停？皮膚科醫師點出致痘關鍵，這樣乳化洗出乾淨毛孔">
+            <div>
+                <span class="text-xs font-black text-gray-400">2026.07.18 · #清潔</span>
+                <h2 class="text-2xl font-black mt-2 mb-4">卸妝油粉刺長不停？皮膚科醫師點出致痘關鍵，這樣乳化洗出乾淨毛孔</h2>
+                <p class="text-gray-500 line-clamp-2">用卸妝油卻愈洗愈冒痘？從致痘成分地雷到正確乳化三步驟，一次搞懂卸妝油卸妝不爛臉的關鍵。</p>
+            </div>
+        </a>
+    
+        <a href="article.html?id=primer-caking-whitecast" class="article-list-item cursor-pointer">
+            <img src="assets/articles/primer-caking-whitecast.webp" class="article-list-img" alt="妝前乳為什麼會卡粉、假白？解說原因拆解，讓你挑選再也不踩雷">
+            <div>
+                <span class="text-xs font-black text-gray-400">2026.07.17 · #底妝</span>
+                <h2 class="text-2xl font-black mt-2 mb-4">妝前乳為什麼會卡粉、假白？解說原因拆解，讓你挑選再也不踩雷</h2>
+                <p class="text-gray-500 line-clamp-2">妝前乳卡粉、假白到底哪裡出錯？從配方原理拆解痛點，附不同膚質的挑選方向。</p>
+            </div>
+        </a>
+    
+        <a href="article.html?id=eyebrow-golden-ratio" class="article-list-item cursor-pointer">
+            <img src="assets/articles/eyebrow-tutorial.webp" class="article-list-img" alt="眉毛怎麼畫才自然？畫眉毛教學：黃金比例定位、新手眉筆推薦、不對稱怎麼補">
+            <div>
+                <span class="text-xs font-black text-gray-400">2026.07.15 · #眉妝</span>
+                <h2 class="text-2xl font-black mt-2 mb-4">眉毛怎麼畫才自然？畫眉毛教學：黃金比例定位、新手眉筆推薦、不對稱怎麼補</h2>
+                <p class="text-gray-500 line-clamp-2">眉毛怎麼畫才不歪？5步驟畫眉毛教學：先用筆桿量出眉頭、眉峰、眉尾的黃金比例，再挑新手眉筆，最後補左右不對稱。</p>
+            </div>
+        </a>
+    
+        <a href="article.html?id=cushion-foundation-guide" class="article-list-item cursor-pointer">
+            <img src="assets/articles/cushion-foundation-guide.webp" class="article-list-img" alt="氣墊粉餅推薦：7大專櫃品牌真實網友評價全解析，卡粉出油雷區先看過">
+            <div>
+                <span class="text-xs font-black text-gray-400">2026.07.14 · #底妝</span>
+                <h2 class="text-2xl font-black mt-2 mb-4">氣墊粉餅推薦：7大專櫃品牌真實網友評價全解析，卡粉出油雷區先看過</h2>
+                <p class="text-gray-500 line-clamp-2">氣墊粉餅推薦怎麼挑？彙整網友真實評價，比較7大專櫃品牌遮瑕控油表現與卡粉地雷，選購前必看。</p>
+            </div>
+        </a>
+    
+        <a href="article.html?id=eyeliner-beginner-guide" class="article-list-item cursor-pointer">
+            <img src="assets/articles/eyeliner-beginner-guide.webp" class="article-list-img" alt="眼線筆新手教學：暈染掉色地雷全解析，新手也能一次上手的正確畫法">
+            <div>
+                <span class="text-xs font-black text-gray-400">2026.07.12 · #眼妝</span>
+                <h2 class="text-2xl font-black mt-2 mb-4">眼線筆新手教學：暈染掉色地雷全解析，新手也能一次上手的正確畫法</h2>
+                <p class="text-gray-500 line-clamp-2">眼線筆新手教學：拆解暈染掉色常見地雷，保母級步驟教你正確畫法，油性肌膚也能畫出持久不暈眼線。</p>
+            </div>
+        </a>
+    
+        <a href="article.html?id=waterproof-summer-makeup" class="article-list-item cursor-pointer">
+            <img src="assets/articles/waterproof-summer-makeup.webp" class="article-list-img" alt="拒絕土石流！夏天脫妝怎麼辦？從慘痛底妝危機經驗說起">
+            <div>
+                <span class="text-xs font-black text-gray-400">2026.07.10 · #底妝</span>
+                <h2 class="text-2xl font-black mt-2 mb-4">拒絕土石流！夏天脫妝怎麼辦？從慘痛底妝危機經驗說起</h2>
+                <p class="text-gray-500 line-clamp-2">夏天出門妝就融化？從慘痛脫妝經驗整理出防水粉底液挑選重點與三明治定妝法，戰勝悶熱爆汗天。</p>
+            </div>
+        </a>
+    
+        <a href="article.html?id=mascara-selection-guide" class="article-list-item cursor-pointer">
+            <img src="assets/articles/mascara-selection-guide.webp" class="article-list-img" alt="睫毛膏怎麼選才不暈染？一篇搞懂睫毛刷頭挑選新手保母級刷法教學、好卸秘訣">
+            <div>
+                <span class="text-xs font-black text-gray-400">2026.07.08 · #眼妝</span>
+                <h2 class="text-2xl font-black mt-2 mb-4">睫毛膏怎麼選才不暈染？一篇搞懂睫毛刷頭挑選新手保母級刷法教學、好卸秘訣</h2>
+                <p class="text-gray-500 line-clamp-2">睫毛膏新手必看！教你避開暈染、結塊誤區，從刷頭挑選到Z字刷法一次學會，還不脫妝好卸妝。</p>
+            </div>
+        </a>
+    
+        <a href="article.html?id=setting-method-comparison" class="article-list-item cursor-pointer">
+            <img src="assets/articles/setting-method-comparison.webp" class="article-list-img" alt="補妝越補越厚，反而更容易卡粉暗沉？教你蜜粉、氣墊粉餅、定妝噴霧如何正確搭配使用">
+            <div>
+                <span class="text-xs font-black text-gray-400">2026.07.06 · #底妝</span>
+                <h2 class="text-2xl font-black mt-2 mb-4">補妝越補越厚，反而更容易卡粉暗沉？教你蜜粉、氣墊粉餅、定妝噴霧如何正確搭配使用</h2>
+                <p class="text-gray-500 line-clamp-2">補妝越補越厚、卡粉又暗沉？其實不是選錯定妝產品，是搭配方式跟用量沒抓對。這篇整理蜜粉、氣墊粉餅、定妝噴霧的優缺點，教你怎麼疊加使用才不會越補越厚。</p>
+            </div>
+        </a>
+    
+        <a href="article.html?id=tired-glam-makeup-trend" class="article-list-item cursor-pointer">
+            <img src="assets/articles/tired-glam-makeup-trend.webp" class="article-list-img" alt="掌握aespa成員Winter的妝容精髓！解析爆紅倦怠感妝容怎麼畫">
+            <div>
+                <span class="text-xs font-black text-gray-400">2026.07.05 · #妝容趨勢</span>
+                <h2 class="text-2xl font-black mt-2 mb-4">掌握aespa成員Winter的妝容精髓！解析爆紅倦怠感妝容怎麼畫</h2>
+                <p class="text-gray-500 line-clamp-2">近期爆紅的倦怠感妝容怎麼畫？拆解黑眼圈妝與淚溝妝容的重點步驟，畫出高級厭世感而不是熊貓眼。</p>
+            </div>
+        </a>
+    
+        <a href="article.html?id=sunscreen-pilling-guide" class="article-list-item cursor-pointer">
+            <img src="assets/articles/sunscreen-pilling-guide.webp" class="article-list-img" alt="防曬乳為什麼一直搓泥？這篇告訴你真正的搓泥原因、不假白選購指南">
+            <div>
+                <span class="text-xs font-black text-gray-400">2026.07.03 · #防曬</span>
+                <h2 class="text-2xl font-black mt-2 mb-4">防曬乳為什麼一直搓泥？這篇告訴你真正的搓泥原因、不假白選購指南</h2>
+                <p class="text-gray-500 line-clamp-2">防曬乳搓泥好尷尬？拆解搓泥真正原因，教你避開假白厚重地雷，5款清爽控油防曬乳推薦不卡粉。</p>
+            </div>
+        </a>
+    
+        <a href="article.html?id=concealer-stick-vs-liquid" class="article-list-item cursor-pointer">
+            <img src="assets/articles/concealer-types-flatlay.webp" class="article-list-img" alt="搞不懂遮瑕膏和遮瑕液的差別？超詳細遮瑕種類與分區遮瑕全攻略">
+            <div>
+                <span class="text-xs font-black text-gray-400">2026.06.28 · #遮瑕</span>
+                <h2 class="text-2xl font-black mt-2 mb-4">搞不懂遮瑕膏和遮瑕液的差別？超詳細遮瑕種類與分區遮瑕全攻略</h2>
+                <p class="text-gray-500 line-clamp-2">分不清遮瑕膏和遮瑕液的差別，難怪瑕疵老是蓋不住？從質地特性到分區遮瑕順序，新手也能一次學會。</p>
+            </div>
+        </a>
+    
+        <a href="article.html?id=bare-faced-makeup-2026" class="article-list-item cursor-pointer">
+            <img src="assets/articles/bare-faced-glow-makeup-clean.webp" class="article-list-img" alt="擺脫厚重妝感！2026上半年妝容趨勢全解析，靠這幾招畫出高級感偽素顏">
+            <div>
+                <span class="text-xs font-black text-gray-400">2026.06.20 · #妝容趨勢</span>
+                <h2 class="text-2xl font-black mt-2 mb-4">擺脫厚重妝感！2026上半年妝容趨勢全解析，靠這幾招畫出高級感偽素顏</h2>
+                <p class="text-gray-500 line-clamp-2">厚重底妝正式退流行！解析2026上半年當紅的原生感妝容，用局部校色和輕薄疊法畫出高級感偽素顏。</p>
+            </div>
+        </a>
+<!--/prerender:skincare-article-list--></div>
     </main>
 
     <footer class="bg-white border-t border-[#f2a7b5]/10 py-16 text-center">

@@ -6,3 +6,14 @@
 # 若讓它進入部署，草稿會變成公開網址（實測過 HTTP 200），
 # 內容與正式文章幾乎相同，對索引是多餘的重複內容訊號。
 文章/
+
+# 內部工作檔（2026-12-08 技術 SEO 檢查發現線上全部可公開存取，例如 /CLAUDE.md、/csv/AI_Scores.csv、
+# /scrape_threads.py 都回 HTTP 200）：網站本身與 api/ 都不讀這些檔，部署時排除，
+# 避免內部筆記、原始資料被爬到或被 AdSense 審核看到。
+.claude/
+*.md
+*.py
+*.docx
+*.xlsx
+csv/
+llm_io/
