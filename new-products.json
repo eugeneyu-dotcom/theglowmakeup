@@ -1,190 +1,308 @@
 {
-  "_comment": "首頁「美妝新品快報」資料來源：人工逐一開啟品牌官網頁面查證後手動整理（非自動抓取）。原本品牌選定依 scores-data.json 裡評論最多的 10 個專櫃品牌，2026-09-10 起應使用者要求額外加入 NARS、肌膚之鑰共 12 個品牌（不分排名，純粹展示新品）。每次更新前務必重新開啟 source_url 核對品項是否還在架上，不要憑舊資料或記憶直接沿用。image 欄位是從官網頁面下載到本機 assets/new-products/ 的真實商品圖（非熱連結）。DIOR/CHANEL/Bobbi Brown/雅詩蘭黛的圖是靠品牌官網有防盜鏈保護（直接下載會403），改用瀏覽器內 fetch+canvas 縮圖再逐字核對 checksum 正確才寫檔取得，非熱連結；M.A.C/YSL/植村秀/蘭蔻/資生堂/MAKE UP FOR EVER/NARS/肌膚之鑰是圖片伺服器沒防盜鏈，直接下載即可。 【開架新品（group='drug'）2026-11-19 起】來源為 Olive Young Global「New Arrivals」新品頁（global.oliveyoung.com/display/page/new-arrivals）與彩妝分類「New」排序（…/category/makeup?categoryNumber=1000000031&sort=LATEST_REGISTRATION），逐一開商品頁核對名稱、價格與文案後整理。launch_ym 取自 Olive Young 商品編號（GA+年月+流水號，例如 GA261044603＝2026 年 10 月）推估的商品頁登錄年月，不是官方上市日；首頁只顯示 launch_ym 在近 3 個月內的開架商品（見 script.js NEW_PRODUCTS_DRUG_WINDOW_MONTHS），過期的會自動隱藏，不用手動下架。",
-  "_last_updated": "2026-11-19",
+  "_comment": "首頁「美妝新品快報」資料來源：人工逐一開啟品牌官網頁面查證後手動整理（非自動抓取）。原本品牌選定依 scores-data.json 裡評論最多的 10 個專櫃品牌，2026-09-10 起應使用者要求額外加入 NARS、肌膚之鑰共 12 個品牌（不分排名，純粹展示新品）。每次更新前務必重新開啟 source_url 核對品項是否還在架上，不要憑舊資料或記憶直接沿用。image 欄位是從官網頁面下載到本機 assets/new-products/ 的真實商品圖（非熱連結）。DIOR/CHANEL/Bobbi Brown/雅詩蘭黛的圖是靠品牌官網有防盜鏈保護（直接下載會403），改用瀏覽器內 fetch+canvas 縮圖再逐字核對 checksum 正確才寫檔取得，非熱連結；M.A.C/YSL/植村秀/蘭蔻/資生堂/MAKE UP FOR EVER/NARS/肌膚之鑰是圖片伺服器沒防盜鏈，直接下載即可。（2026-12-08 專櫃 12 款全換新品：DIOR/Bobbi Brown/雅詩蘭黛的圖改用瀏覽器內以白底放大顯示官網原圖後截圖取得，尺寸 437px；其餘直接下載後縮成 800px webp。） 【開架新品（group='drug'）2026-11-19 起】來源為 Olive Young Global「New Arrivals」新品頁（global.oliveyoung.com/display/page/new-arrivals）與彩妝分類「New」排序（…/category/makeup?categoryNumber=1000000031&sort=LATEST_REGISTRATION），逐一開商品頁核對名稱、價格與文案後整理。launch_ym 取自 Olive Young 商品編號（GA+年月+流水號，例如 GA261044603＝2026 年 10 月）推估的商品頁登錄年月，不是官方上市日；首頁只顯示 launch_ym 在近 3 個月內的開架商品（見 script.js NEW_PRODUCTS_DRUG_WINDOW_MONTHS），過期的會自動隱藏，不用手動下架。",
+  "_last_updated": "2026-12-08",
   "products": [
     {
       "brand": "DIOR",
-      "name": "迪奧金緻雙頭唇釉",
+      "name": "迪奧保濕定妝噴霧",
       "category": "彩妝",
-      "highlight": "聖誕限定，「柔霧星光」與「閃耀釉光」雙重妝效，10色可選",
-      "image": "assets/new-products/dior.jpg",
-      "source_url": "https://www.dior.com/zh_tw/beauty/products/%E8%BF%AA%E5%A5%A7%E9%87%91%E7%B7%BB%E9%9B%99%E9%A0%AD%E5%94%87%E9%87%89-Y0000440.html",
+      "highlight": "玻尿酸 3 合 1：保濕、服貼、定妝，妝前妝後都能噴",
+      "image": "assets/new-products/dior-hydra-setting-mist.webp",
+      "source_url": "https://www.dior.com/zh_tw/beauty/products/%E8%BF%AA%E5%A5%A7%E4%BF%9D%E6%BF%95%E5%AE%9A%E5%A6%9D%E5%99%B4%E9%9C%A7-Y0000189.html",
       "source_label": "DIOR 官網",
-      "verified_date": "2026-11-06",
+      "verified_date": "2026-12-08",
       "detail": {
-        "price": "NT$1,800（官網）",
-        "spec": "雙頭設計：持色唇露＋透明唇蜜；全新 10 款限量色",
+        "price": "NT$1,350（官網）",
+        "spec": "100ml",
         "features": [
-          "一端「持色唇露」：輕盈液態質地、持久顯色，霧面色澤揉合細閃，打造柔霧星光妝效",
-          "另一端「透明唇蜜」：含保濕滋養成分，疊擦在唇露上形成晶透護膜，打造閃耀釉光妝效",
-          "色選從玫瑰裸色到經典正紅，為聖誕限量"
+          "含玻尿酸，一瓶兼顧保濕、服貼、定妝 3 種用途",
+          "官網標示 24 小時鎖水定妝（30 人儀器測試）",
+          "可妝前打底、妝後定妝，或白天隨時補水",
+          "瓶蓋為緹花設計；官網標示僅官網與 14 家專櫃販售"
         ],
-        "how_to": "①持色唇露均勻塗抹雙唇　②靜置 1 分鐘等待乾燥　③輕抿雙唇，呈現柔霧星光　④疊擦透明唇蜜，呈現閃耀釉光",
-        "verified_date": "2026-11-06"
+        "how_to": "閉眼，距離臉部 35～40 公分均勻噴灑",
+        "verified_date": "2026-12-08"
       }
     },
     {
       "brand": "CHANEL",
-      "name": "香奈兒COCO唇膏 #130 新色",
+      "name": "香奈兒雪境假期 COCO晶凍光潤唇釉限定組",
       "category": "彩妝",
-      "highlight": "雪境聖誕假期彩妝新登場，#130 La Pausa法式別墅（淺桃粉）",
-      "image": "assets/new-products/chanel.jpg",
-      "source_url": "https://www.chanel.com/tw/makeup/p/153182/rouge-coco-longwear-satin-lipstick-hydrating-and-smoothing-lip-care/",
+      "highlight": "聖誕限定 3 入唇釉組，附雪境假期收納袋，#817 粉雪為套組獨家色",
+      "image": "assets/new-products/chanel-coco-hydra-gloss-trio.webp",
+      "source_url": "https://www.chanel.com/tw/makeup/p/101251/rouge-coco-hydra-gloss-trio-set-of-3-high-shine-lipglosses/",
       "source_label": "CHANEL 官網",
-      "verified_date": "2026-11-06",
+      "verified_date": "2026-12-08",
       "detail": {
-        "price": "NT$1,700（官網）",
-        "spec": "共 20 色可選；官網主推 #130 La Pausa 法式別墅",
+        "price": "NT$4,650（官網）",
+        "spec": "3 入組，共 16.5g；色號 #464 星耀、#817 粉雪、#462 冰光",
         "features": [
-          "官網商品名：香奈兒COCO唇膏，主打保濕亮澤、全面呵護雙唇，重現潤澤柔嫩",
-          "官網頁面確認 #130 La Pausa 法式別墅，另有 #134 愛丁堡、#136 邁阿密等色",
-          "搭配「香奈兒雪境假期」聖誕包裝與組合"
+          "#464 星耀為金色調、#817 粉雪為珠光桃粉（套組獨家）、#462 冰光為白金色調",
+          "含保濕胜肽複合物與山茶花神經醯胺",
+          "附雪境假期收納袋"
         ],
-        "verified_date": "2026-11-06"
+        "how_to": "可單擦，或疊擦在唇膏上增加光澤",
+        "verified_date": "2026-12-08"
       }
     },
     {
       "brand": "M.A.C",
-      "name": "超持妝奢緞氣墊精華",
+      "name": "多功能立體亮采盤 STUDIO FIX SHAPE & SHADE",
       "category": "彩妝",
-      "highlight": "SPF50+/PA+++長效持妝，融合氣墊輕透與精華級護膚感",
-      "image": "assets/new-products/mac.png",
-      "source_url": "https://www.maccosmetics.com.tw/product/13847/150287/studio-radiance-serum-powered-cushion-foundation-spf-50-pa",
+      "highlight": "遮瑕、打亮、校正、修容 4 合 1 臉部盤",
+      "image": "assets/new-products/mac-studio-fix-shape-shade.webp",
+      "source_url": "https://www.maccosmetics.com.tw/product/20158/150392/studio-fix-shape-shade",
       "source_label": "M.A.C 官網",
-      "verified_date": "2026-11-06",
+      "verified_date": "2026-12-08",
       "detail": {
-        "price": "NT$2,150（氣墊，12g）；補充蕊 NT$1,600（官網）",
-        "spec": "12g；SPF50+／PA+++；9 款亞洲膚色特調色選",
+        "price": "NT$1,750（官網）",
+        "spec": "15g，4 格",
         "features": [
-          "以 79% 保養成分打造輕盈精華質地（配方至少含 79% 具保濕或潤膚功效成分，含水）",
-          "獨家聚光精華膜折射光線，柔焦毛孔與細紋",
-          "補水持光層 24H 持續補水，全天防水、抗汗、抗濕氣",
-          "12H 持妝持亮，官網標示不挑膚質、敏感肌也適用"
+          "柔白遮瑕粉：柔焦淚溝",
+          "香檳珠光粉：打亮 T 字部位",
+          "蜜桃校正粉：修飾黑眼圈",
+          "輪廓修容粉：修飾眉骨與下顎線"
         ],
-        "note": "保濕提升 2.3 倍等數據為官方測試宣稱。",
-        "verified_date": "2026-11-06"
+        "verified_date": "2026-12-08"
       }
     },
     {
       "brand": "Bobbi Brown",
-      "name": "冬蟲夏草緞光精萃粉底",
-      "category": "彩妝",
-      "highlight": "官方9月主打新品，精華般輕盈質地、24小時持妝透亮，可依需求疊擦調整遮瑕度",
-      "image": "assets/new-products/bobbibrown.jpg",
-      "source_url": "https://www.bobbibrown.com.tw/product/2321/148107/makeup/serum-silk-foundation",
+      "name": "The Met系列超輕水感茉莉淨妝油",
+      "category": "護膚",
+      "highlight": "與大都會藝術博物館聯名的限定卸妝油，水感質地好沖淨",
+      "image": "assets/new-products/bobbibrown-met-cleansing-oil.webp",
+      "source_url": "https://www.bobbibrown.com.tw/product/14006/148121/skincare/the-met/bobbi-brown-x-the-met-soothing-cleansing-oil",
       "source_label": "Bobbi Brown 官網",
-      "verified_date": "2026-11-06",
+      "verified_date": "2026-12-08",
       "detail": {
-        "price": "NT$2,900（30ml，官網）",
-        "spec": "30ml；中等遮瑕，可層層疊擦提升遮瑕度",
+        "price": "NT$3,450（官網）",
+        "spec": "Bobbi Brown x The Met 聯名限定包裝",
         "features": [
-          "是粉底液，卻有精華般輕盈質地，澎潤服貼",
-          "蘊含至少 84% 具保濕及／或肌膚調理功效的成分（含水）",
-          "蓮花精萃、三重煥色鎖光科技、原生透光科技，主打透亮膚色與原生光采"
+          "含 3 種植萃油",
+          "質地更輕盈水感，好沖淨、不油膩",
+          "瓶身印有雷諾瓦《海邊》（1883）畫作細節"
         ],
-        "note": "「24 小時持妝透亮」為官方臨床測試宣稱（30 位女性使用一次後測試）。",
-        "verified_date": "2026-11-06"
+        "note": "官網標示 The Met 系列商品不參加優惠活動",
+        "verified_date": "2026-12-08"
       }
     },
     {
       "brand": "YSL",
-      "name": "情挑裸吻煙霧持色唇萃",
+      "name": "YSL恆久完美醇萃光影6色頰彩盤",
       "category": "彩妝",
-      "highlight": "92%精華配方，霧感質地可撫平唇紋，訴求16小時持色、12小時滋潤不脫妝，共8色",
-      "image": "assets/new-products/ysl.jpg",
-      "source_url": "https://www.yslbeauty.com.tw/product/%E5%94%87%E8%86%8F/%E6%83%85%E6%8C%91%E8%A3%B8%E5%90%BB%E7%85%99%E9%9C%A7%E6%8C%81%E8%89%B2%E5%94%87%E8%90%83/WW-51595YSL.html",
+      "highlight": "2026 聖誕限量，6 色 3 種質地，腮紅、打亮、眼影都能用",
+      "image": "assets/new-products/ysl-glow-6-color-palette.webp",
+      "source_url": "https://www.yslbeauty.com.tw/product/%E8%85%AE%E7%B4%85%EF%BD%9C%E4%BF%AE%E5%AE%B9/ysl%E6%81%86%E4%B9%85%E5%AE%8C%E7%BE%8E%E9%86%87%E8%90%83%E5%85%89%E5%BD%B16%E8%89%B2%E9%A0%B0%E5%BD%A9%E7%9B%A4/WW-51632YSL.html",
       "source_label": "YSL Beauty 官網",
-      "verified_date": "2026-11-06",
+      "verified_date": "2026-12-08",
       "detail": {
-        "price": "NT$1,650（官網）",
-        "spec": "共 8 色（#1、#7、#510、#520、#530、#610、#44、#540）",
+        "price": "NT$4,150（官網）",
+        "spec": "2 款：#01 粉棕光影、#02 咖啡暖棕",
         "features": [
-          "官方主打「徹夜肆吻、奢潤無痕」",
-          "官網指定唇彩可享客製化刻字服務（官網獨家）"
+          "6 色涵蓋打亮、柔霧、緞光 3 種質地",
+          "可當腮紅、打亮或眼影使用",
+          "官網標示 24H 自然貼膚",
+          "奢夜醺紅派對聖誕限量包裝"
         ],
-        "verified_date": "2026-11-06"
+        "note": "2026-12-08 查證時 #01 粉棕光影官網顯示缺貨",
+        "verified_date": "2026-12-08"
       }
     },
     {
       "brand": "植村秀",
-      "name": "無色限玻光潤色嘟唇精華",
+      "name": "無極限精萃水光腮紅露",
       "category": "彩妝",
-      "highlight": "全新上市，玻光潤色嘟唇質地",
-      "image": "assets/new-products/shuuemura.webp",
-      "source_url": "https://www.shuuemura.com.tw/pages/makeup-landing?section=face",
+      "highlight": "品牌首款液態腮紅，毛筆型筆尖好控量",
+      "image": "assets/new-products/shuuemura-blush-bounce.webp",
+      "source_url": "https://www.shuuemura.com.tw/products/blush-cheeck-bounce",
       "source_label": "植村秀 官網",
-      "verified_date": "2026-11-06",
+      "verified_date": "2026-12-08",
       "detail": {
-        "spec": "玻光暖陽（朝氣淡黃）／玻光冰藍（冰冷淡藍）2 色；shu uemura x Sonny Angel 聯名限量",
+        "price": "NT$1,600（官網）",
+        "spec": "6 色：芭蕾粉、微醺玫、冰透紫、漿果紅、杏桃膚、烤奶裸",
         "features": [
-          "聯名唇彩系列主打 4 大獨家光澤質地，注入高濃度護唇精華",
-          "玻光暖陽：朝氣淡黃，修飾紅潤蒼白唇",
-          "玻光冰藍：冰冷淡藍，修飾暗沉唇",
-          "全系列僅指定櫃點販售；其他櫃位僅販售部分色號（含玻光暖陽、玻光冰藍）"
+          "植村秀首款液態腮紅",
+          "毛筆型精準筆尖，好控制用量",
+          "含多元醇與菸鹼醯胺"
         ],
-        "note": "此為 Sonny Angel 聯名活動頁，官網頁面未標示單品價格。",
-        "verified_date": "2026-11-06"
+        "verified_date": "2026-12-08"
       }
     },
     {
       "brand": "MAKE UP FOR EVER",
-      "name": "超能量水嫩輕感美肌乳",
+      "name": "藝術大師恣意玩色眼影",
       "category": "彩妝",
-      "highlight": "官網新品專區上架，30ml 水嫩輕感美肌乳",
-      "image": "assets/new-products/mufe.jpg",
-      "source_url": "https://www.makeupforever.com.tw/v2/official/SalePageCategory/377906?lang=zh-TW",
+      "highlight": "23 色 3 種質地單色眼影，高顯色、好暈染",
+      "image": "assets/new-products/mufe-artist-color-shadow.webp",
+      "source_url": "https://www.makeupforever.com.tw/SalePage/Index/12074754",
       "source_label": "MAKE UP FOR EVER 官網",
-      "verified_date": "2026-09-10"
+      "verified_date": "2026-12-08",
+      "detail": {
+        "price": "NT$900（官網）",
+        "spec": "2g，蕊心＋盒；23 色，分 M／S／G 3 種質地系列",
+        "features": [
+          "高調顯色、柔滑好暈染，不易卡粉",
+          "不易積線、不易飛粉",
+          "官網標示 10 小時高顯色持妝"
+        ],
+        "verified_date": "2026-12-08"
+      }
     },
     {
       "brand": "蘭蔻",
-      "name": "超極限肌因賦活露（小黑瓶PRO）",
+      "name": "超極限肌因撫紋抗皺筆（速PRO抗皺筆）",
       "category": "護膚",
-      "highlight": "新一代小黑瓶PRO主打修護型抗老，添加高濃度β-葡聚醣與經典8大益生菌／益生質，7天內可感受細紋撫平、毛孔緊緻",
-      "image": "assets/new-products/lancome.jpg",
-      "source_url": "https://www.lancome.com.tw/%E4%BF%9D%E9%A4%8A/%E7%94%A2%E5%93%81%E7%B3%BB%E5%88%97/new%21%E8%B6%85%E6%A5%B5%E9%99%90%E8%82%8C%E5%9B%A0%E8%B3%A6%E6%B4%BB%E7%B3%BB%E5%88%97/A03611-LAC.html",
+      "highlight": "針對法令紋、抬頭紋、魚尾紋的局部抗皺筆",
+      "image": "assets/new-products/lancome-renergie-wrinkle-pen.webp",
+      "source_url": "https://www.lancome.com.tw/%E4%BF%9D%E9%A4%8A/%E7%94%A2%E5%93%81%E7%B3%BB%E5%88%97/new!%E8%B6%85%E6%A5%B5%E9%99%90%E8%82%8C%E5%9B%A0%E8%B3%A6%E6%B4%BB%E7%B3%BB%E5%88%97/A04593-LAC.html",
       "source_label": "蘭蔻 官網",
-      "verified_date": "2026-09-10"
+      "verified_date": "2026-12-08",
+      "detail": {
+        "price": "NT$2,950（官網）",
+        "spec": "20ml",
+        "features": [
+          "含 20kDa 小分子玻尿酸",
+          "含微米級 β-葡聚醣與尿囊素",
+          "筆狀設計，針對局部紋路使用"
+        ],
+        "note": "官網標示使用 1 小時後法令紋 -65%、抬頭紋 -53%、魚尾紋 -51%（43 人皮膚科醫師評估）",
+        "verified_date": "2026-12-08"
+      }
     },
     {
       "brand": "雅詩蘭黛",
-      "name": "Advanced Night Repair 特潤超導修護精華水",
+      "name": "Re-Nutriv 白金級黑鑽松露逆齡修護霜",
       "category": "護膚",
-      "highlight": "速效植萃泌體科技，搭載500+活性胜肽與專利三胜肽成分，訴求快速修護、強韌屏障、水嫩透亮",
-      "image": "assets/new-products/esteelauder.jpg",
-      "source_url": "https://www.esteelauder.com.tw/product/26389/146360/product-catalog/skin-care/toner-treatment-lotion/advanced-night-repair/recovery-treatment-essence",
+      "highlight": "主打醫美術後修護的頂級乳霜，三重相變質地",
+      "image": "assets/new-products/esteelauder-renutriv-diamond-recovery-creme.webp",
+      "source_url": "https://www.esteelauder.com.tw/product/677/147030/product-catalog/re-nutriv/re-nutriv-moistuizer/re-nutriv/ultimate-diamond-age-reversal-recovery-creme",
       "source_label": "雅詩蘭黛 官網",
-      "verified_date": "2026-09-10"
+      "verified_date": "2026-12-08",
+      "detail": {
+        "price": "NT$15,500（官網）",
+        "spec": "50ml",
+        "features": [
+          "SIRTIVITY-LP™ 長壽肌因科技",
+          "修護活酵科技",
+          "含黑鑽松露精萃",
+          "三重相變質地",
+          "定位為醫美術後修護"
+        ],
+        "how_to": "早晚用於臉部與頸部",
+        "verified_date": "2026-12-08"
+      }
     },
     {
       "brand": "資生堂",
-      "name": "紅妍山茶花修護精華（NEW ULTIMUNE）",
-      "category": "護膚",
-      "highlight": "全新上市，延緩肌膚老化速度、啟動再生修護力",
-      "image": "assets/new-products/shiseido.webp",
-      "source_url": "https://www.global-shiseido.com.tw/",
+      "name": "超聚光持久霧光粉底精華",
+      "category": "彩妝",
+      "highlight": "SPF 30 霧光粉底精華，可疊加到中度遮瑕，12 色",
+      "image": "assets/new-products/shiseido-revitalessence-matte-foundation.webp",
+      "source_url": "https://www.global-shiseido.com.tw/%E7%B2%89%E5%BA%95-%E8%B6%85%E8%81%9A%E5%85%89%E6%8C%81%E4%B9%85%E9%9C%A7%E5%85%89%E7%B2%89%E5%BA%95%E7%B2%BE%E8%8F%AF-1012313930SHI.html",
       "source_label": "資生堂國際櫃 官網",
-      "verified_date": "2026-09-10"
+      "verified_date": "2026-12-08",
+      "detail": {
+        "price": "NT$2,300（官網）",
+        "spec": "30mL，SPF 30 PA+++，12 色",
+        "features": [
+          "精華裹妝科技，含霧光微膠囊",
+          "含菸鹼醯胺、活酵克菲爾萃取、撫紋胜肽、尿囊素",
+          "可疊加至中度遮瑕",
+          "官網標示 24 小時控油保濕"
+        ],
+        "note": "官網推薦色：#130 蛋白石、#140 透亮瓷、#160 貝殼沙、#210 白樺木、#220 棉麻白",
+        "verified_date": "2026-12-08"
+      }
     },
     {
       "brand": "NARS",
-      "name": "超控輕霧粉底精華",
+      "name": "冰透幻藍潤唇膏（冰雪幻境限量版）",
       "category": "彩妝",
-      "highlight": "官網首頁主打全新上市，24H控油光．控毛孔．控脫妝，20色可選",
-      "image": "assets/new-products/nars.jpg",
-      "source_url": "https://www.narscosmetics.com.tw/zh/%E8%B6%85%E6%8E%A7%E8%BC%95%E9%9C%A7%E7%B2%89%E5%BA%95%E7%B2%BE%E8%8F%AF/999NAC0000285.html",
+      "highlight": "品牌首款 pH 變色潤唇膏，冰藍膏體擦上變嫩粉",
+      "image": "assets/new-products/nars-arctic-lip-sheen.webp",
+      "source_url": "https://www.narscosmetics.com.tw/zh/%E5%86%B0%E9%80%8F%E5%B9%BB%E8%97%8D%E6%BD%A4%E5%94%87%E8%86%8F/194251172859.html",
       "source_label": "NARS 官網",
-      "verified_date": "2026-09-10"
+      "verified_date": "2026-12-08",
+      "detail": {
+        "price": "NT$1,300（官網）",
+        "spec": "ARCTIC PH-ADJUSTING LIP SHEEN，冰雪幻境限量版",
+        "features": [
+          "NARS 首款 pH 變色潤唇膏",
+          "晶透冰藍膏體，擦上後轉為沁透嫩粉"
+        ],
+        "verified_date": "2026-12-08"
+      }
     },
     {
       "brand": "肌膚之鑰",
-      "name": "肌膚之鑰激光幻妍乳",
-      "category": "彩妝",
-      "highlight": "液態打亮×妝前修飾×保養潤澤三效合一，匯聚激光瓶與幻妍餅精髓，一抹綻放水光肌",
-      "image": "assets/new-products/cledepeau.jpg",
-      "source_url": "https://www.cledepeau-beaute.com.tw/%E8%82%8C%E8%86%9A%E4%B9%8B%E9%91%B0%E6%BF%80%E5%85%89%E5%B9%BB%E5%A6%8D%E4%B9%B3-22495_tw.html",
+      "name": "塑妍逆引再生乳霜",
+      "category": "護膚",
+      "highlight": "頂級修護 × 緊緻抗老，淡化細紋與法令紋",
+      "image": "assets/new-products/cledepeau-restorative-cream-s.webp",
+      "source_url": "https://www.cledepeau-beaute.com.tw/%E5%A1%91%E5%A6%8D%E9%80%86%E5%BC%95%E5%86%8D%E7%94%9F%E4%B9%B3%E9%9C%9C-22870_tw.html",
       "source_label": "肌膚之鑰 官網",
-      "verified_date": "2026-09-10"
+      "verified_date": "2026-12-08",
+      "detail": {
+        "price": "NT$13,000（官網）",
+        "spec": "50ml（另有補充瓶與組合）",
+        "features": [
+          "聚焦肌膚修護力根源的高效修護乳霜",
+          "提升緊實度",
+          "淡化細紋與法令紋"
+        ],
+        "verified_date": "2026-12-08"
+      }
+    },
+    {
+      "brand": "A'pieu",
+      "name": "Juicy Pang Pastel Blusher (Highlighter Duo/Single) (24 Colors)",
+      "category": "彩妝",
+      "group": "drug",
+      "highlight": "柔和粉嫩的粉狀腮紅，像棉花般柔軟服貼臉頰、可多次疊擦不結塊，帶出細緻柔焦感；新推出腮紅與打亮雙色款，共 24 色",
+      "image": "assets/new-products/apieu-juicy-pang-pastel-blusher.webp",
+      "source_url": "https://global.oliveyoung.com/product/detail?prdtNo=GA261245882",
+      "source_label": "Olive Young",
+      "verified_date": "2026-12-08",
+      "launch_ym": "2026-12",
+      "price": "NT$294（Olive Young Global 台灣站標價）"
+    },
+    {
+      "brand": "Losy Kim",
+      "name": "VOL Gleam Ornament Balm (4 Colors)",
+      "category": "彩妝",
+      "group": "drug",
+      "highlight": "膏狀打亮霜，帶出香檳色調的柔霧立體光澤，可單擦或疊在腮紅上，共 4 色（01 Shell、02 Flare、03 Topaz、04 Ornament）",
+      "image": "assets/new-products/losykim-vol-gleam-ornament-balm.webp",
+      "source_url": "https://global.oliveyoung.com/product/detail?prdtNo=GA261145730",
+      "source_label": "Olive Young",
+      "verified_date": "2026-12-08",
+      "launch_ym": "2026-11",
+      "price": "NT$668（Olive Young Global 台灣站標價，原價 NT$750）"
+    },
+    {
+      "brand": "situea",
+      "name": "Crystal Shine Lip Gloss (12 Colors)",
+      "category": "彩妝",
+      "group": "drug",
+      "highlight": "一抹就包覆雙唇的水光唇釉，顯色不隨時間暗沉，含玻尿酸、胜肽與 17% 荷荷巴籽油，質地柔滑不黏膩，共 12 色",
+      "source_url": "https://global.oliveyoung.com/product/detail?prdtNo=GA261145569",
+      "source_label": "Olive Young",
+      "verified_date": "2026-12-08",
+      "launch_ym": "2026-11",
+      "price": "NT$685（Olive Young Global 台灣站標價）"
+    },
+    {
+      "brand": "situea",
+      "name": "Check The Mirror Cloud Clay (10 Options)",
+      "category": "彩妝",
+      "group": "drug",
+      "highlight": "唇頰兩用的黏土質地彩妝，輕薄推開帶出霧面柔焦感，內建迷你隨身鏡，共 10 色",
+      "source_url": "https://global.oliveyoung.com/product/detail?prdtNo=GA261145566",
+      "source_label": "Olive Young",
+      "verified_date": "2026-12-08",
+      "launch_ym": "2026-11",
+      "price": "NT$718（Olive Young Global 台灣站標價）"
     },
     {
       "brand": "A'pieu",

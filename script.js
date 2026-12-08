@@ -192,7 +192,7 @@ async function renderNewProducts() {
     const grid = document.getElementById('new-products-grid');
     if (!grid) return;
     try {
-        const res = await fetch('new-products.json?v=13');
+        const res = await fetch('new-products.json?v=14');
         const data = await res.json();
         const products = data.products || [];
         if (products.length === 0) {
@@ -342,7 +342,7 @@ async function renderNewsNewProducts() {
     const grid = document.getElementById('news-new-products');
     if (!section || !grid) return;
     try {
-        const res = await fetch('new-products.json?v=13');
+        const res = await fetch('new-products.json?v=14');
         const data = await res.json();
         // 最新情報頁的「本月新品」維持只放專櫃新品（開架另在首頁新品快報呈現）
         const products = (data.products || []).filter(p => (p.group || 'counter') === 'counter').slice(0, 6);
