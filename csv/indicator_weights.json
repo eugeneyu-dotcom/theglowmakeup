@@ -919,52 +919,52 @@
   },
   "卸妝水": {
     "卸妝力": {
-      "importance": 0.0001,
-      "raw_importance_last_run": 0.0,
-      "mentions_last_run": 0,
-      "last_updated": "2026-09-22 18:05:33"
+      "importance": 0.064,
+      "raw_importance_last_run": 0.2131,
+      "mentions_last_run": 12,
+      "last_updated": "2026-12-08 09:58:36"
     },
     "清爽度": {
-      "importance": 0.0001,
-      "raw_importance_last_run": 0.0,
-      "mentions_last_run": 0,
-      "last_updated": "2026-09-22 18:05:33"
+      "importance": 0.0172,
+      "raw_importance_last_run": 0.0571,
+      "mentions_last_run": 4,
+      "last_updated": "2026-12-08 09:58:36"
     },
     "毛孔清潔度": {
       "importance": 0.0001,
       "raw_importance_last_run": 0.0,
       "mentions_last_run": 0,
-      "last_updated": "2026-09-22 18:05:33"
+      "last_updated": "2026-12-08 09:58:36"
     },
     "低摩擦度": {
-      "importance": 0.0,
-      "raw_importance_last_run": 0.0,
-      "mentions_last_run": 0,
-      "last_updated": "2026-09-22 18:05:33"
+      "importance": 0.0836,
+      "raw_importance_last_run": 0.2786,
+      "mentions_last_run": 2,
+      "last_updated": "2026-12-08 09:58:36"
     },
     "溫和不熏眼": {
-      "importance": 0.0001,
-      "raw_importance_last_run": 0.0,
-      "mentions_last_run": 0,
-      "last_updated": "2026-09-22 18:05:33"
+      "importance": 0.1029,
+      "raw_importance_last_run": 0.3429,
+      "mentions_last_run": 10,
+      "last_updated": "2026-12-08 09:58:36"
     },
     "殘妝溶解力": {
       "importance": 0.0001,
       "raw_importance_last_run": 0.0,
       "mentions_last_run": 0,
-      "last_updated": "2026-09-22 18:05:33"
+      "last_updated": "2026-12-08 09:58:36"
     },
     "致痘風險": {
-      "importance": 0.0001,
-      "raw_importance_last_run": 0.0,
-      "mentions_last_run": 0,
-      "last_updated": "2026-09-22 18:05:33"
+      "importance": 0.0044,
+      "raw_importance_last_run": 0.0143,
+      "mentions_last_run": 1,
+      "last_updated": "2026-12-08 09:58:36"
     },
     "保濕度": {
-      "importance": 0.0001,
-      "raw_importance_last_run": 0.0,
-      "mentions_last_run": 0,
-      "last_updated": "2026-09-22 18:05:33"
+      "importance": 0.0258,
+      "raw_importance_last_run": 0.0857,
+      "mentions_last_run": 6,
+      "last_updated": "2026-12-08 09:58:36"
     }
   },
   "眼唇卸妝液": {

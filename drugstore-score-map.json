@@ -378,6 +378,18 @@
    "name": "Melting On My Lip Gloss",
    "type": "彩妝",
    "subcat": "唇蜜"
+  },
+  "bioderma-sensibio-h2o": {
+   "brand": "BIODERMA",
+   "name": "Sensibio 舒敏高效潔膚液",
+   "type": "保養",
+   "subcat": "卸妝水"
+  },
+  "bifesta-micellar-water-serum-moist": {
+   "brand": "Bifesta",
+   "name": "保濕即淨卸妝水",
+   "type": "保養",
+   "subcat": "卸妝水"
   }
  },
  "_unmapped": []

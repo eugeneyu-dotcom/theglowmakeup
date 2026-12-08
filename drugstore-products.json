@@ -1,6 +1,6 @@
 {
   "_comment": "開架美妝（drugstore-beauty.html）商品目錄。第一版無評分；每款的連結與圖片皆於 verified_date 當天開啟核對。分類（2026-11-04 依使用者定案）：group=drug「藥妝開架品牌」依品牌產地分 section=台灣品牌/歐美品牌/日本品牌/韓國品牌；group=olive「Olive Young」依品類分 section=熱門彩妝品牌/保養品牌/頭髮保養品牌。目前頭髮保養品牌尚無商品。圖片取自品牌官網或通路商品頁，存放於 assets/drugstore/。image 為 null 時前台顯示品牌色塊。rom&nd 圖取自品牌官網 romand.co.kr；Jung Saem Mool 官網無法連線，圖取自 YesStyle 同品商品頁。",
-  "_last_updated": "2026-12-03",
+  "_last_updated": "2026-12-08",
   "products": [
     {
       "group": "olive",
@@ -727,6 +727,29 @@
     },
     {
       "group": "drug",
+      "section": "歐美品牌",
+      "brand": "BIODERMA 貝膚黛瑪",
+      "name": "Sensibio 舒敏高效潔膚液",
+      "highlight": "敏弱肌專屬的膠束卸妝水，pH 5.5 弱酸性、無香料無酒精，化妝棉輕擦即可卸除彩妝與髒污，免沖洗。",
+      "image": "assets/drugstore/bioderma-sensibio-h2o.webp",
+      "source_url": "https://www.bioderma.com.tw/chanpinxilie/sensibio/shumingaoxiaojiefuye",
+      "source_label": "品牌官網",
+      "verified_date": "2026-12-08",
+      "slug": "bioderma-sensibio-h2o",
+      "detail": {
+        "spec": "250ml",
+        "features": [
+          "膠束科技：兩性結構的潔膚分子溫和帶走彩妝與城市髒污",
+          "含 DAF 專利肌膚防禦成分與小黃瓜萃取，主打舒緩、提升肌膚耐受度",
+          "9 道純化的純水、pH 5.5 弱酸性，無香料、無酒精、無 Paraben"
+        ],
+        "how_to": "早晚取適量於化妝棉，輕擦臉部彩妝與髒污處直到卸淨，不需再用清水沖洗。",
+        "note": "資料取自品牌台灣官網商品頁，官網未標示售價，價格以各通路為準。",
+        "verified_date": "2026-12-08"
+      }
+    },
+    {
+      "group": "drug",
       "section": "韓國品牌",
       "brand": "VDL",
       "name": "美肌超能力飾底乳 SPF20 PA++",
@@ -1016,6 +1039,29 @@
         "how_to": "以眼影棒由左上至右下 Z 字取色，輕抹眼皮，打造自然漸層深邃眼妝。",
         "note": "資料取自屈臣氏商品頁，價格依通路活動變動，以通路頁為準。屈臣氏頁面標示為廠商直送商品。",
         "verified_date": "2026-11-06"
+      }
+    },
+    {
+      "group": "drug",
+      "section": "日本品牌",
+      "brand": "Bifesta 碧菲絲特",
+      "name": "保濕即淨卸妝水",
+      "highlight": "添加菸鹼醯胺與水解玻尿酸的保濕款即淨卸妝水，化妝棉擦拭即可卸妝，不需再洗臉。",
+      "image": "assets/drugstore/bifesta-micellar-water-serum-moist.webp",
+      "source_url": "https://www.bifesta.com.tw/product/cleansing/",
+      "source_label": "品牌官網",
+      "verified_date": "2026-12-08",
+      "slug": "bifesta-micellar-water-serum-moist",
+      "detail": {
+        "spec": "瓶裝 400ml／補充包 360ml；同系列另有清爽、抗暗沉、抗痘三款",
+        "features": [
+          "添加菸鹼醯胺（調理肌膚）與水解玻尿酸（保濕），卸妝同時維持滋潤",
+          "水解玻尿酸分子較小，可進入角質層保水",
+          "添加 PULLULAN 增加滑順感、降低擦拭摩擦"
+        ],
+        "how_to": "每片化妝棉按壓約 3～5 次充分浸濕，先輕敷眼、唇等重點部位再擦拭，最後擦拭全臉即可，不需重複洗臉。",
+        "note": "資料取自品牌台灣官網系列頁，官網未標示售價，價格以各通路為準。評分彙整即淨卸妝水系列的網友心得。",
+        "verified_date": "2026-12-08"
       }
     },
     {

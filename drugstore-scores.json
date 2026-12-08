@@ -857,6 +857,37 @@
   "channel": "Olive Young",
   "slug": "dasique-shadow-palette"
  },
+ "BIODERMA||Sensibio 舒敏高效潔膚液": {
+  "brand": "BIODERMA",
+  "name": "Sensibio 舒敏高效潔膚液",
+  "subcat": "卸妝水",
+  "composite": 5.0,
+  "indicators": {
+   "卸妝力": 4.94,
+   "溫和不熏眼": 5.0,
+   "保濕度": 4.94
+  },
+  "mentions": 12,
+  "testimonial": null,
+  "testimonials": [],
+  "channel": "藥妝開架",
+  "slug": "bioderma-sensibio-h2o"
+ },
+ "Bifesta||保濕即淨卸妝水": {
+  "brand": "Bifesta",
+  "name": "保濕即淨卸妝水",
+  "subcat": "卸妝水",
+  "composite": 5.0,
+  "indicators": {
+   "卸妝力": 5.0,
+   "清爽度": 4.94
+  },
+  "mentions": 5,
+  "testimonial": null,
+  "testimonials": [],
+  "channel": "藥妝開架",
+  "slug": "bifesta-micellar-water-serum-moist"
+ },
  "JUNGSAEMMOOL||Essential Skin Nuder Cushion": {
   "brand": "JUNGSAEMMOOL",
   "name": "Essential Skin Nuder Cushion",
