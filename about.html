@@ -16,10 +16,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>關於我們 | Glow Makeup</title>
-    <meta name="description" content="Glow Makeup 彙整公開社群平台上的美妝評論，用 AI 評分整理成可比較的評比與心得摘要。">
+    <meta name="description" content="Glow Makeup（美妝生活誌）是寫給台灣讀者的彩妝保養指南：選購比較、使用教學與成分知識，由編輯獨立撰寫，幫你買之前先避開雷點。">
     <link rel="canonical" href="https://www.theglowmakeup.org/about.html">
     <meta property="og:title" content="關於我們 | Glow Makeup">
-    <meta property="og:description" content="Glow Makeup 彙整公開社群平台上的美妝評論，用 AI 評分整理成可比較的評比與心得摘要。">
+    <meta property="og:description" content="Glow Makeup（美妝生活誌）是寫給台灣讀者的彩妝保養指南：選購比較、使用教學與成分知識，由編輯獨立撰寫，幫你買之前先避開雷點。">
     <meta property="og:image" content="https://www.theglowmakeup.org/assets/hero-bg.jpg">
     <meta property="og:type" content="website">
     <link rel="icon" href="/favicon.ico" sizes="48x48">
@@ -66,37 +66,134 @@
         </nav>
     </aside>
 
-    <main class="max-w-3xl mx-auto px-4 py-16">
-        <div class="mb-10">
-            <a href="javascript:history.back()" class="inline-flex items-center gap-2 text-base font-bold text-gray-500 hover:text-[#f2a7b5] transition-colors group">
-                <span class="group-hover:-translate-x-1 transition-transform">&#10094;</span> 返回上一頁
-            </a>
-        </div>
+    <style>
+        .gm-hero{background:radial-gradient(circle at 15% 20%,#ffe1e8 0,transparent 45%),radial-gradient(circle at 85% 30%,#ffe7d6 0,transparent 45%),radial-gradient(circle at 60% 90%,#efe2ff 0,transparent 50%),#fff4f6}
+        .gm-swatch{display:inline-block;width:1.1rem;height:1.1rem;border-radius:999px;box-shadow:inset 0 -3px 6px rgba(0,0,0,.12),0 2px 6px rgba(0,0,0,.08)}
+        .gm-card{background:#fff;border-radius:1.75rem;box-shadow:0 10px 30px -12px rgba(216,138,153,.35)}
+        .gm-chip{display:inline-flex;align-items:center;gap:.4rem;padding:.35rem .9rem;border-radius:999px;font-weight:700;font-size:.85rem;background:#fff;color:#c4677a;box-shadow:0 2px 8px rgba(216,138,153,.18)}
+        .gm-stepnum{width:2.75rem;height:2.75rem;border-radius:999px;background:linear-gradient(135deg,#f7b9c5,#f2a7b5 50%,#e9a2c8);color:#fff;font-weight:900;display:flex;align-items:center;justify-content:center;font-size:1.1rem}
+        .gm-check{width:1.6rem;height:1.6rem;flex:none;border-radius:999px;background:#fde4ea;display:flex;align-items:center;justify-content:center}
+    </style>
 
-        <h1 class="text-3xl md:text-4xl font-black mb-10">關於我們</h1>
+    <main class="overflow-x-hidden">
+        <!-- Hero -->
+        <section class="px-4 pt-8 md:pt-12">
+            <div class="gm-hero max-w-6xl mx-auto rounded-[2.5rem] px-6 md:px-16 pt-14 pb-28 md:pt-20 md:pb-36 text-center">
+                <div class="flex justify-center gap-2 mb-6" aria-hidden="true">
+                    <span class="gm-swatch" style="background:#f7c6c7"></span><span class="gm-swatch" style="background:#e89a9f"></span><span class="gm-swatch" style="background:#d4707c"></span><span class="gm-swatch" style="background:#b8505e"></span><span class="gm-swatch" style="background:#f0b89a"></span>
+                </div>
+                <p class="text-[#c4677a] font-bold mb-4">關於我們</p>
+                <h1 class="text-4xl md:text-6xl font-black leading-tight mb-6">嗨，我們是 <span class="text-[#f2a7b5]">Glow Makeup</span></h1>
+                <p class="max-w-2xl mx-auto text-lg md:text-xl text-gray-700 leading-relaxed mb-8">一個寫給台灣女生的彩妝保養指南。<br class="hidden md:block">在妳掏錢之前，先幫妳把該知道的事整理好。</p>
+                <div class="flex flex-wrap justify-center gap-3">
+                    <span class="gm-chip">優缺點都寫</span><span class="gm-chip">編輯獨立撰寫</span><span class="gm-chip">不收費排名</span>
+                </div>
+            </div>
+            <!-- Stats overlapping -->
+            <div class="max-w-4xl mx-auto -mt-16 md:-mt-20 grid grid-cols-3 gap-3 md:gap-6 relative">
+                <div class="gm-card p-5 md:p-7 text-center"><div class="text-3xl md:text-5xl font-black text-[#2d2d2d]">85<span class="text-[#f2a7b5]">+</span></div><div class="mt-1 text-sm md:text-base font-bold text-gray-500">篇美妝文章</div></div>
+                <div class="gm-card p-5 md:p-7 text-center"><div class="text-3xl md:text-5xl font-black text-[#2d2d2d]">370<span class="text-[#f2a7b5]">+</span></div><div class="mt-1 text-sm md:text-base font-bold text-gray-500">款商品評比</div></div>
+                <div class="gm-card p-5 md:p-7 text-center"><div class="text-3xl md:text-5xl font-black text-[#2d2d2d]">40<span class="text-[#f2a7b5]">+</span></div><div class="mt-1 text-sm md:text-base font-bold text-gray-500">個彩妝保養類別</div></div>
+            </div>
+        </section>
 
-        <div class="space-y-10 text-gray-700 leading-relaxed">
-            <section>
-                <h2 class="text-xl font-black text-[#2d2d2d] mb-3">Glow Makeup 是什麼</h2>
-                <p>Glow Makeup（美妝生活誌）是一個整理美妝評價的網站。我們彙整 Threads、Google、小紅書等公開社群平台上的使用者評論，用 AI 逐項指標評分，整理成可以互相比較的評比與心得摘要，幫助你在購買彩妝與保養品前，快速看懂網友真正的使用感受。</p>
-            </section>
-            <section>
-                <h2 class="text-xl font-black text-[#2d2d2d] mb-3">評分怎麼來</h2>
-                <p>我們先蒐集公開貼文，過濾業配與廣告內容，再確認每則評論講的是哪一款商品。AI 負責理解語意，包括情緒與可信度，分數則由程式依固定規則計算，所以同樣的資料會得到同樣的結果。網站上的「真實網友心得」都來自真實公開貼文，引用的帳號一律經過馬賽克處理。</p>
-            </section>
-            <section>
-                <h2 class="text-xl font-black text-[#2d2d2d] mb-3">保養專欄與商品評比</h2>
-                <p>除了商品評分，我們也撰寫保養與彩妝專欄文章，整理成分、挑選方式與熱門商品的比較。內容以公開資料與網友評價為基礎，僅供參考，不構成醫療建議；肌膚狀況特殊時，請諮詢專業醫師。</p>
-            </section>
-            <section>
-                <h2 class="text-xl font-black text-[#2d2d2d] mb-3">網站經營與廣告</h2>
-                <p>本站內容由我們獨立整理，評分不受品牌影響。網站使用 Google AdSense 刊登廣告，詳細說明請見<a href="privacy-policy.html" class="text-[#f2a7b5] font-bold hover:underline">安全政策</a>。</p>
-            </section>
-            <section>
-                <h2 class="text-xl font-black text-[#2d2d2d] mb-3">聯絡我們</h2>
-                <p>歡迎來信指正資料或提出建議，請點頁尾的「聯絡我們」按鈕寄信給我們。</p>
-            </section>
-        </div>
+        <!-- Story -->
+        <section class="max-w-6xl mx-auto px-4 py-20 md:py-28 grid md:grid-cols-2 gap-10 md:gap-16 items-center">
+            <div>
+                <h2 class="text-3xl md:text-4xl font-black leading-snug mb-6">為什麼會有<br>Glow Makeup？</h2>
+                <div class="space-y-4 text-lg text-gray-700 leading-relaxed">
+                    <p>新品每天上架、廣告越來越像心得、評論一則比一則誇張，化妝台上卻堆滿了不適合自己的東西。</p>
+                    <p>比較品牌、分辨評價、找出適合自己膚質的產品，往往比想像中累得多。所以我們把這件事做好：這類產品該怎麼挑、哪些成分要留意、哪個色號容易踩雷、同價位的幾款各自適合誰。</p>
+                </div>
+            </div>
+            <div class="rounded-[2rem] p-8 md:p-12" style="background:linear-gradient(135deg,#fde4ea,#fff0e6)">
+                <p class="text-2xl md:text-3xl font-black leading-relaxed text-[#2d2d2d]">「不只告訴妳哪一款好，也告訴妳它<span class="text-[#c4677a]">不適合誰</span>。」</p>
+                <p class="mt-6 font-bold text-[#c4677a]">— Glow Makeup 編輯部</p>
+            </div>
+        </section>
+
+        <!-- What we cover -->
+        <section class="max-w-6xl mx-auto px-4 pb-20 md:pb-28">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-black mb-3">我們寫什麼</h2>
+                <p class="text-gray-600">四種內容，陪妳從挑選到上妝</p>
+            </div>
+            <div class="grid sm:grid-cols-2 gap-5 md:gap-6">
+                <article class="rounded-[2rem] p-8" style="background:#fdebef">
+                    <div class="flex gap-1.5 mb-5" aria-hidden="true"><span class="gm-swatch" style="background:#f2a7b5"></span><span class="gm-swatch" style="background:#d4707c"></span></div>
+                    <h3 class="text-xl font-black mb-3">選購比較</h3>
+                    <p class="text-gray-700 leading-relaxed mb-5">同類型的專櫃、開架商品放在同一套標準下，比顯色度、持妝度、膚質適配與價格，也寫清楚每一款的限制。</p>
+                    <div class="flex flex-wrap gap-2"><span class="gm-chip">腮紅</span><span class="gm-chip">粉底</span><span class="gm-chip">唇釉</span></div>
+                </article>
+                <article class="rounded-[2rem] p-8" style="background:#fff0e6">
+                    <div class="flex gap-1.5 mb-5" aria-hidden="true"><span class="gm-swatch" style="background:#f0b89a"></span><span class="gm-swatch" style="background:#d99070"></span></div>
+                    <h3 class="text-xl font-black mb-3">使用教學</h3>
+                    <p class="text-gray-700 leading-relaxed mb-5">粉底為什麼搓泥？遮瑕為什麼越蓋越明顯？先拆解原因，再給妳照著做就會的步驟。</p>
+                    <div class="flex flex-wrap gap-2"><span class="gm-chip">遮瑕</span><span class="gm-chip">定妝</span><span class="gm-chip">刷具</span></div>
+                </article>
+                <article class="rounded-[2rem] p-8" style="background:#f3ebff">
+                    <div class="flex gap-1.5 mb-5" aria-hidden="true"><span class="gm-swatch" style="background:#c9b3ef"></span><span class="gm-swatch" style="background:#9f84d6"></span></div>
+                    <h3 class="text-xl font-black mb-3">成分與保養知識</h3>
+                    <p class="text-gray-700 leading-relaxed mb-5">水楊酸、A 醇、保養順序、保存期限，用好懂的方式說明原理、適用膚質與注意事項。</p>
+                    <div class="flex flex-wrap gap-2"><span class="gm-chip">A 醇</span><span class="gm-chip">水楊酸</span><span class="gm-chip">保養順序</span></div>
+                </article>
+                <article class="rounded-[2rem] p-8" style="background:#e9f6f1">
+                    <div class="flex gap-1.5 mb-5" aria-hidden="true"><span class="gm-swatch" style="background:#9fd8c3"></span><span class="gm-swatch" style="background:#6fb8a0"></span></div>
+                    <h3 class="text-xl font-black mb-3">購物情報</h3>
+                    <p class="text-gray-700 leading-relaxed mb-5">百貨週年慶、Olive Young 檔期，整理值得入手的組合、真正划算的品項與購買時機。</p>
+                    <div class="flex flex-wrap gap-2"><span class="gm-chip">週年慶</span><span class="gm-chip">Olive Young</span></div>
+                </article>
+            </div>
+        </section>
+
+        <!-- How we work -->
+        <section class="bg-white py-20 md:py-24">
+            <div class="max-w-6xl mx-auto px-4">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl md:text-4xl font-black mb-3">一篇文章怎麼誕生</h2>
+                    <p class="text-gray-600">每一篇都由編輯撰寫與審稿</p>
+                </div>
+                <ol class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                    <li class="rounded-[1.75rem] bg-[#fff7f8] p-7"><div class="gm-stepnum mb-5">1</div><h3 class="font-black text-lg mb-2">從妳的問題出發</h3><p class="text-gray-600 leading-relaxed">選題來自大家實際會搜尋、會猶豫的問題。</p></li>
+                    <li class="rounded-[1.75rem] bg-[#fff7f8] p-7"><div class="gm-stepnum mb-5">2</div><h3 class="font-black text-lg mb-2">查證資料</h3><p class="text-gray-600 leading-relaxed">查閱品牌官方資訊、成分資料與通路標示，並參考大量公開使用回饋。</p></li>
+                    <li class="rounded-[1.75rem] bg-[#fff7f8] p-7"><div class="gm-stepnum mb-5">3</div><h3 class="font-black text-lg mb-2">撰寫與審稿</h3><p class="text-gray-600 leading-relaxed">加入編輯的判斷與建議，整理成有結論的文章，再經過審稿確認。</p></li>
+                    <li class="rounded-[1.75rem] bg-[#fff7f8] p-7"><div class="gm-stepnum mb-5">4</div><h3 class="font-black text-lg mb-2">持續更新</h3><p class="text-gray-600 leading-relaxed">產品改版、價格或規格變動時更新內容，並標示日期。</p></li>
+                </ol>
+            </div>
+        </section>
+
+        <!-- Principles -->
+        <section class="max-w-6xl mx-auto px-4 py-20 md:py-28 grid md:grid-cols-5 gap-10 md:gap-14 items-start">
+            <div class="md:col-span-2">
+                <h2 class="text-3xl md:text-4xl font-black leading-snug mb-4">我們的<br>編輯原則</h2>
+                <p class="text-gray-600 leading-relaxed">我們希望妳在 Glow Makeup 看到的每一句推薦，都是能放心參考的。</p>
+            </div>
+            <ul class="md:col-span-3 space-y-4">
+                <li class="gm-card p-6 flex gap-4"><span class="gm-check" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#c4677a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg></span><div><h3 class="font-black text-lg mb-1">獨立</h3><p class="text-gray-600 leading-relaxed">不接受品牌付費指定排名或改寫評價，推薦結果不受廣告影響。</p></div></li>
+                <li class="gm-card p-6 flex gap-4"><span class="gm-check" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#c4677a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg></span><div><h3 class="font-black text-lg mb-1">優缺點都寫</h3><p class="text-gray-600 leading-relaxed">每款產品都會標出限制與可能踩雷的地方。</p></div></li>
+                <li class="gm-card p-6 flex gap-4"><span class="gm-check" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#c4677a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg></span><div><h3 class="font-black text-lg mb-1">透明的評分方式</h3><p class="text-gray-600 leading-relaxed">商品分數依固定指標（保濕度、持妝度、顯色度等）彙整公開使用回饋計算，排除業配與廣告內容，以工具輔助分類並由編輯檢查。分數是比較用的參考，不是唯一答案。</p></div></li>
+                <li class="gm-card p-6 flex gap-4"><span class="gm-check" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#c4677a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg></span><div><h3 class="font-black text-lg mb-1">健康資訊僅供參考</h3><p class="text-gray-600 leading-relaxed">不構成醫療建議；敏感、過敏或有皮膚疾病時，請諮詢皮膚科醫師。</p></div></li>
+            </ul>
+        </section>
+
+        <!-- Fine print + CTA -->
+        <section class="px-4 pb-20">
+            <div class="max-w-6xl mx-auto rounded-[2.5rem] px-6 md:px-14 py-12 md:py-14" style="background:linear-gradient(135deg,#fde4ea 0%,#fff0e6 60%,#f3ebff 100%)">
+                <div class="grid md:grid-cols-2 gap-8 md:gap-12 mb-10">
+                    <div>
+                        <h2 class="font-black text-xl mb-3">廣告與網站經營</h2>
+                        <p class="text-gray-700 leading-relaxed">Glow Makeup 由編輯團隊獨立經營，透過 Google AdSense 刊登廣告來維持營運。廣告由 Google 自動投放，與內容推薦無關。個人資料與 Cookie 的使用方式，請見<a href="privacy-policy.html" class="text-[#c4677a] font-bold hover:underline">安全政策</a>。</p>
+                    </div>
+                    <div>
+                        <h2 class="font-black text-xl mb-3">更正與聯絡</h2>
+                        <p class="text-gray-700 leading-relaxed">發現文章資訊有誤、產品已改版，或有想看的主題，歡迎點頁尾的「聯絡我們」來信，我們會查證後盡快更新。</p>
+                    </div>
+                </div>
+                <div class="text-center">
+                    <a href="skincare-blog.html" class="inline-block px-8 py-3 bg-[#f2a7b5] text-white font-black rounded-full shadow-md hover:bg-[#d88a99] transition-colors">逛逛美妝文章專欄</a>
+                </div>
+            </div>
+        </section>
     </main>
 
     <footer class="bg-white border-t border-[#f2a7b5]/10 py-16 text-center">
