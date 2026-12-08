@@ -308,7 +308,9 @@ function renderPage(slug) {
     const rep = {
         '{{TITLE}}': escapeHtml(title),
         '{{DESC}}': escapeHtml(desc),
-        '{{ROBOTS}}': indexable ? 'index,follow' : 'noindex,follow',
+        // AdSense「缺乏價值的內容」改善：開架商品頁內容取自通路資料，暫時全部 noindex（2026-12-08）。
+        // 之後若某頁補了原創內容，可改回 indexable ? 'index,follow' : 'noindex,follow'。
+        '{{ROBOTS}}': 'noindex,follow',
         '{{CANONICAL}}': escapeHtml(canonical),
         '{{OGIMAGE}}': escapeHtml(absoluteImage(p.image)),
         '{{JSONLD}}': `<script type="application/ld+json" id="breadcrumb-jsonld">${breadcrumb}</script>`,

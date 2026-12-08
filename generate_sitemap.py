@@ -11,6 +11,9 @@ import re
 from urllib.parse import quote as _quote
 
 
+INCLUDE_DETAIL_PAGES = False  # 商品／分類／開架商品頁是否收進 sitemap
+
+
 def quote(value):
     """跟前端/API 的 encodeURIComponent 同一套編碼：'/'、'+' 等都編碼，!*'() 不編碼。
     之前用 Python 預設 quote（'/' 不編碼、'\'' 會編碼），商品名含「SPF25/PA++」或 J'adore 的頁面，
@@ -26,7 +29,7 @@ SITE_URL = "https://www.theglowmakeup.org"  # 正式網域：實測 apex（無 w
 STATIC_PAGES = [
     "news.html", "skincare-blog.html",
     "board-landing.html", "review-landing.html", "review-base.html", "drugstore-beauty.html",
-    "about.html",
+    "about.html", "privacy-policy.html",
 ]
 
 
@@ -84,6 +87,12 @@ def main():
     for a in articles:
         if a.get("content"):  # 只收有完整內文的文章頁，純連去 skincare-blog.html 的舊文章不用另建網址
             urls.append((f"{SITE_URL}/article.html?id={quote(a['id'])}", clean_date(a.get("date"))))
+    # AdSense「缺乏價值的內容」改善（2026-12-08）：商品頁、分類頁、開架商品頁目前都輸出 noindex，
+    # 不送進 sitemap，讓 Google 只評估文章與主要頁面。之後頁面補強、改回 index 時再把這個開關打開。
+    if not INCLUDE_DETAIL_PAGES:
+        sd, skip_drugstore = {}, True
+    else:
+        skip_drugstore = False
     seen_items = set()
     for sub, det in sd.items():
         if not isinstance(det, dict):
@@ -112,7 +121,7 @@ def main():
         ds = json.load(open(os.path.join(BASE, "drugstore-products.json"), encoding="utf-8")).get("products", [])
     except OSError:
         ds = []
-    for p in ds:
+    for p in ([] if skip_drugstore else ds):
         d = p.get("detail") or {}
         if p.get("slug") and (d.get("features") or d.get("price")):
             urls.append((f"{SITE_URL}/drugstore-detail.html?p={quote(p['slug'])}", d.get("verified_date")))
