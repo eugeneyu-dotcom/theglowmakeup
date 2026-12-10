@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <!-- Google AdSense -->
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4457489716490556" crossorigin="anonymous"></script>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-0X15DLCVLR"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      // 只在正式網域送資料，本機預覽與 vercel 預覽網址不進 GA4（官方停用開關）
+      if (!/^(www\.)?theglowmakeup\.org$/.test(location.hostname)) window['ga-disable-G-0X15DLCVLR'] = true;
+      gtag('js', new Date());
+      gtag('config', 'G-0X15DLCVLR');
+    </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>編輯團隊 | Glow Makeup</title>
+    <meta name="description" content="Glow Makeup 編輯部介紹：我們是誰、負責哪些內容、怎麼查證資料，以及寫作時遵守的原則。">
+    <link rel="canonical" href="https://www.theglowmakeup.org/editorial-team.html">
+    <meta property="og:title" content="編輯團隊 | Glow Makeup">
+    <meta property="og:description" content="Glow Makeup 編輯部介紹：我們是誰、負責哪些內容、怎麼查證資料，以及寫作時遵守的原則。">
+    <meta property="og:image" content="https://www.theglowmakeup.org/assets/hero-bg.jpg">
+    <meta property="og:type" content="website">
+    <link rel="icon" href="/favicon.ico" sizes="48x48">
+    <link rel="icon" type="image/png" href="/favicon-192.png" sizes="192x192">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="styles.css?v=70">
+</head>
+<body class="bg-[#fff9f5] text-[#2d2d2d] selection:bg-[#f2a7b5] selection:text-white">
+
+    <!-- Header -->
+    <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-[#f2a7b5]/10 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 w-full h-full flex items-center justify-between">
+            <div class="flex items-center gap-4">
+                <a href="/" class="brand-logo text-3xl font-black tracking-tighter text-[#f2a7b5] italic">Glow Makeup.</a>
+            </div>
+
+            <nav id="desktop-nav" class="hidden lg:flex items-center gap-8 text-xl font-bold h-full">
+                <!-- Dynamically populated from site-data.json -->
+            </nav>
+
+            <div class="flex items-center gap-6">
+                <div class="search-container">
+                    <span>&#x1F50D;</span>
+                    <input type="text" placeholder="搜尋美妝情報..." class="search-input">
+                </div>
+                <button id="mobileMenuToggle" class="lg:hidden flex flex-col justify-center items-center w-9 h-9 gap-1.5 shrink-0" aria-label="開啟選單" aria-expanded="false">
+                    <span class="block w-6 h-0.5 bg-[#2d2d2d]"></span>
+                    <span class="block w-6 h-0.5 bg-[#2d2d2d]"></span>
+                    <span class="block w-6 h-0.5 bg-[#2d2d2d]"></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <div id="mobileNavOverlay" class="mobile-nav-overlay"></div>
+    <aside id="mobileNav" class="mobile-nav" aria-hidden="true">
+        <div class="mobile-nav-header">
+            <span class="mobile-nav-title">選單</span>
+            <button id="mobileMenuClose" class="mobile-nav-close" aria-label="關閉選單">&times;</button>
+        </div>
+        <nav id="mobile-nav-list" class="mobile-nav-list">
+            <!-- Dynamically populated from site-data.json -->
+        </nav>
+    </aside>
+
+    <main class="max-w-3xl mx-auto px-4 py-16">
+        <div class="mb-10">
+            <a href="javascript:history.back()" class="inline-flex items-center gap-2 text-base font-bold text-gray-500 hover:text-[#f2a7b5] transition-colors group">
+                <span class="group-hover:-translate-x-1 transition-transform">&#10094;</span> 返回上一頁
+            </a>
+        </div>
+
+        <h1 class="text-3xl md:text-4xl font-black mb-2">編輯團隊</h1>
+        <p class="text-gray-400 text-sm mb-6">最後更新：2026 年 12 月</p>
+        <p class="text-gray-700 leading-relaxed text-lg mb-12">Glow Makeup 的文章由編輯部撰寫與審稿。這一頁說明我們是誰、怎麼查資料，以及哪些事我們不做。</p>
+
+        <div class="space-y-10 text-gray-700 leading-relaxed">
+            <section>
+                <h2 class="text-xl font-black text-[#2d2d2d] mb-3">我們是誰</h2>
+                <p>Glow Makeup 編輯部是在台灣的美妝內容團隊，關注專櫃與開架彩妝保養，以及百貨週年慶、Olive Young 等台灣讀者常用的購物通路。網站上的文章、比較表與購物整理，都由編輯部撰寫，並在上線前經過審稿。</p>
+            </section>
+
+            <section>
+                <h2 class="text-xl font-black text-[#2d2d2d] mb-3">我們負責的內容</h2>
+                <ul class="list-disc pl-6 space-y-2 mt-3"><li><strong>選購比較：</strong>同類型商品放在同一套標準下，比較顯色、持妝、膚質適配與價格，並寫出每一款不適合誰。</li><li><strong>使用教學：</strong>先拆解卡粉、搓泥、暈染等問題的原因，再給照著做的步驟。</li><li><strong>成分與保養知識：</strong>用好懂的方式說明成分原理、適用膚質與注意事項。</li><li><strong>購物情報：</strong>整理百貨週年慶與 Olive Young 檔期，換算組合的實際單價與回饋率。</li></ul>
+            </section>
+
+            <section>
+                <h2 class="text-xl font-black text-[#2d2d2d] mb-3">我們怎麼查證</h2>
+                <ul class="list-disc pl-6 space-y-2 mt-3"><li>產品規格、容量與價格，以台灣品牌官網與官方通路標示為準；查不到的資訊就不寫。</li><li>成分說明以產品的全成分表（INCI）為依據，搭配公開的成分資料判讀。</li><li>健康與安全相關資訊，優先參考衛生福利部、食品藥物管理署等政府單位公告。</li><li>商品評分依固定指標，根據大量公開的使用回饋整理計算，並在商品頁註明樣本數。</li></ul>
+            </section>
+
+            <section>
+                <h2 class="text-xl font-black text-[#2d2d2d] mb-3">我們不做的事</h2>
+                <ul class="list-disc pl-6 space-y-2 mt-3"><li>不寫沒有實際做過的「實測」或「親自試用」。</li><li>不接受品牌付費指定排名，也不收費撰寫正面評價。</li><li>不提供醫療建議；皮膚問題請諮詢皮膚科醫師。</li></ul>
+            </section>
+
+            <section>
+                <h2 class="text-xl font-black text-[#2d2d2d] mb-3">更正與聯絡</h2>
+                <p>文章內容有誤、產品已改版，或有想看的主題，歡迎到<a href="contact.html" class="text-[#c4677a] font-bold hover:underline">聯絡我們</a>頁面來信，編輯部查證後會更新文章。</p>
+            </section>
+        </div>
+    </main>
+
+    <footer class="bg-white border-t border-[#f2a7b5]/10 py-16 text-center">
+        <div class="brand-logo text-3xl font-black tracking-tighter text-[#f2a7b5] italic mb-4">Glow Makeup.</div>
+        <div class="flex flex-wrap justify-center items-center gap-x-6 gap-y-3 mb-6 px-4">
+            <a href="contact.html" class="px-6 py-2 bg-[#f2a7b5] text-white font-bold rounded-full hover:bg-[#d88a99] transition-colors shadow-sm">聯絡我們</a>
+            <a href="about.html" class="text-gray-500 font-bold hover:text-[#f2a7b5] transition-colors">關於我們</a>
+            <a href="editorial-team.html" class="text-gray-500 font-bold hover:text-[#f2a7b5] transition-colors">編輯團隊</a>
+            <a href="terms.html" class="text-gray-500 font-bold hover:text-[#f2a7b5] transition-colors">服務條款與免責聲明</a>
+            <a href="privacy-policy.html" class="text-gray-500 font-bold hover:text-[#f2a7b5] transition-colors">安全政策</a>
+        </div>
+        <p class="text-gray-400 text-sm">© 2026 美妝生活誌 - 妳的最美應援團</p>
+    </footer>
+
+    <script src="script.js?v=339"></script>
+</body>
+</html>

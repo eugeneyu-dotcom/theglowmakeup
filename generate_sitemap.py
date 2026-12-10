@@ -30,6 +30,7 @@ STATIC_PAGES = [
     "news.html", "skincare-blog.html",
     "board-landing.html", "review-landing.html", "review-base.html", "drugstore-beauty.html",
     "about.html", "privacy-policy.html",
+    "contact.html", "editorial-team.html", "terms.html",
 ]
 
 
