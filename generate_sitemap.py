@@ -27,8 +27,9 @@ SITE_URL = "https://www.theglowmakeup.org"  # 正式網域：實測 apex（無 w
                                              # （2026-09-10 修正：舊註解寫反了，實際導向跟舊版剛好相反）
 
 STATIC_PAGES = [
-    "news.html", "skincare-blog.html",
-    "board-landing.html", "review-landing.html", "review-base.html", "drugstore-beauty.html",
+    # news.html、review-base.html 為 noindex 清單頁（2026-12-10 AdSense 改善），不列入
+    "skincare-blog.html",
+    "board-landing.html", "review-landing.html", "drugstore-beauty.html",
     "about.html", "privacy-policy.html",
     "contact.html", "editorial-team.html", "terms.html",
 ]

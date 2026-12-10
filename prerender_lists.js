@@ -25,6 +25,15 @@ const ROOT = __dirname;
 // 每頁要建立哪些容器、呼叫哪些 render 函式、把哪些容器的結果寫回 HTML
 const PAGES = [
     {
+        // 首頁（2026-12-10）：最新文章、新品快報、熱門榜單、跑馬燈。殘酷擂台（雷達圖、左右聲量）交給前端。
+        file: 'index.html',
+        ids: ['marquee-content', 'new-products-row', 'new-products-grid', 'new-products-count', 'new-products-toggle-btn',
+              'new-products-drug-row', 'new-products-drug-grid', 'new-products-drug-count', 'new-products-drug-toggle-btn',
+              'latest-articles-grid', 'ranking-tabs', 'rankings-grid'],
+        run: 'Promise.all([renderMarquee(), renderNewProducts(), renderLatestArticlesSection(), initRankings()])',
+        inject: ['marquee-content', 'new-products-grid', 'latest-articles-grid', 'ranking-tabs', 'rankings-grid'],
+    },
+    {
         file: 'skincare-blog.html',
         ids: ['skincare-article-list', 'category-tabs', 'tag-filters', 'blog-page-heading'],
         run: 'renderSkincareArticles()',
@@ -70,7 +79,14 @@ function linkifyArticleList(html) {
         (m, href, inner) => `<a href="${href}" class="article-list-item cursor-pointer">${inner}</div>\n        </a>`
     );
 }
-const TRANSFORMS = { 'skincare-article-list': linkifyArticleList };
+// 首頁最新文章的標題在 script.js 是 <h3 onclick>，預先輸出版改成標題內含 <a href>，讓爬蟲跟得到文章連結。
+function linkifyLatestTitles(html) {
+    return html.replace(
+        /<h3 class="([^"]*)" onclick="location\.href='([^']*)'">([\s\S]*?)<\/h3>/g,
+        (m, cls, href, title) => `<h3 class="${cls}"><a href="${href}">${title}</a></h3>`
+    );
+}
+const TRANSFORMS = { 'skincare-article-list': linkifyArticleList, 'latest-articles-grid': linkifyLatestTitles };
 
 class FakeElement {
     constructor(id) {
@@ -80,7 +96,12 @@ class FakeElement {
         this.style = {};
         this.dataset = {};
         this.classList = { add() {}, remove() {}, toggle() {}, contains() { return false; } };
+        this.children = [];
+        this.textContent = '';
+        this._parent = null;
     }
+    // 首頁新品快報的 fillNewProductsRow() 會讀 toggleBtn.parentElement
+    get parentElement() { return this._parent || (this._parent = new FakeElement('')); }
     querySelector() { return null; }
     querySelectorAll() { return []; }
     addEventListener() {}
