@@ -40,6 +40,98 @@ function readArticles() {
     return JSON.parse(raw).articles || [];
 }
 
+// 文章 ItemList JSON-LD：2026-12-15 使用者指示新文章先加（不屬於優化測試（三））。
+// 測試（三）處理組 setting-powder／eyeshadow-brush／concealer 尚未上線，之後另外加進這張表；
+// 對照組 highlighter-contour-review-2026、lotion-review-2026 刻意不加。
+// 不要在這裡加 Product／AggregateRating／FAQPage（理由見測試（三）計畫檔第二節）。
+const ITEM_LIST_ARTICLES = {
+    // 2026-12-15 使用者指示：新文章也加 ItemList（不屬於測試（三），不算處理組）。
+    // 順序照文章逐款點評／商品出現順序；第二欄：site-data 商品 name、'drugstore:<slug>'（開架商品頁）、
+    // null（站上沒有商品頁，只輸出名稱）。沒有商品清單的新文章（cosmetics-shelf-life-guide、
+    // olive-young-product-guide-2026）不加。
+    'exchange-gift-counter-beauty-2026': [
+        ['植村秀 絕翹精準專業睫毛夾', null],
+        ['肌膚之鑰 精萃化妝棉 II', null],
+        ['MAKE UP FOR EVER 全能美妝蛋', null],
+        ['資生堂 SHISEIDO 輕柔感化粧棉', null],
+        ['M.A.C 超透亮冰晶潤唇露', '超透亮冰晶潤唇露'],
+        ['雅詩蘭黛 璀璨假期唇萃典藏禮盒', null],
+        ['M.A.C 妝前唇霜', '妝前唇霜'],
+        ['MAKE UP FOR EVER 彈力美妝蛋', '彈力美妝蛋'],
+        ['MAKE UP FOR EVER 超能量冰沙翹唇萃', '超能量冰沙翹唇萃'],
+        ['雅詩蘭黛 Pure Color 水啵啵琉璃潤唇膏', 'Pure Color 水啵啵琉璃潤唇膏'],
+        ['NARS 冰雪幻境唇彩2入禮盒', null],
+        ['植村秀 極致飛翹專業睫毛夾', null],
+        ['DIOR 迪奧粉漾水光潤唇釉', '迪奧粉漾水光潤唇釉'],
+        ['DIOR 迪奧癮誘粉漾潤唇膏', '迪奧癮誘粉漾潤唇膏'],
+        ['植村秀 無色限玻光潤色嘟唇精華', '無色限玻光潤色嘟唇精華'],
+    ],
+    'micellar-water-review-2026': [
+        ['BIODERMA 貝膚黛瑪 Sensibio 舒敏高效潔膚液', 'drugstore:bioderma-sensibio-h2o'],
+        ['Bifesta 碧菲絲特 保濕即淨卸妝水', 'drugstore:bifesta-micellar-water-serum-moist'],
+        ['CHANEL 香奈兒深海精萃卸妝水', '香奈兒深海精萃卸妝水'],
+        ['資生堂 完美水漾卸妝水', '完美水漾卸妝水'],
+        ['Bobbi Brown 瞬間雙效卸妝液', '瞬間雙效卸妝液'],
+        ['DIOR 迪奧極淨舒緩卸妝水', '迪奧極淨舒緩卸妝水'],
+    ],
+    'blush-review-2026': [
+        ['M.A.C 柔礦迷光腮紅', '柔礦迷光腮紅'],
+        ['資生堂 摩霧煥妍餅', '摩霧煥妍餅'],
+        ['Bobbi Brown 漾香腮紅', '漾香腮紅'],
+        ['DIOR 迪奧超完美亮妍腮紅', '迪奧超完美亮妍腮紅'],
+        ['NARS 炫色腮紅', '炫色腮紅'],
+        ['蘭蔻 煥采單色腮紅盤', '煥采單色腮紅盤'],
+        ['YSL 恆久完美透膚煙染腮紅', '恆久完美透膚煙染腮紅'],
+    ],
+    'lip-dryness-care-2026': [
+        ['M.A.C 妝前唇霜', '妝前唇霜'],
+        ['YSL 情挑誘光潤唇膏', '情挑誘光潤唇膏'],
+        ['CHANEL 香奈兒COCO超水感修護唇膏', '香奈兒COCO超水感修護唇膏'],
+    ],
+    'lipstick-review-2026': [
+        ['植村秀 無色限輕霧保濕唇膏', '無色限輕霧保濕唇膏'],
+        ['DIOR 迪奧藍星唇膏', '迪奧藍星唇膏'],
+        ['NARS 奢慾緞光唇膏', '奢慾緞光唇膏'],
+        ['YSL 奢華緞面唇膏', '奢華緞面唇膏'],
+        ['肌膚之鑰 奢華訂製粉漾潤唇膏', '奢華訂製粉漾潤唇膏'],
+    ],
+    'eyebrow-pencil-review-2026': [
+        ['CHANEL 香奈兒防水斜角眉筆', '香奈兒防水斜角眉筆'],
+        ['植村秀 武士刀眉筆', '武士刀眉筆'],
+        ['MAKE UP FOREVER AQUA 24H 超防水斜角塑眉筆', 'AQUA 24H 超防水斜角塑眉筆'],
+        ['Bobbi Brown 超防水斜角眉筆', '超防水斜角眉筆'],
+        ['DIOR 迪奧絕對搶眼造型眉筆', '迪奧絕對搶眼造型眉筆'],
+        ['M.A.C 持色眉筆', '持色眉筆'],
+    ],
+};
+
+function itemListUrl(itemName) {
+    if (!itemName) return null;
+    if (itemName.startsWith('drugstore:')) {
+        return `https://www.theglowmakeup.org/drugstore-detail.html?p=${encodeURIComponent(itemName.slice('drugstore:'.length))}`;
+    }
+    return `https://www.theglowmakeup.org/item-detail.html?item=${encodeURIComponent(itemName)}&from=board`;
+}
+
+function buildItemListSchema(article, canonical) {
+    const list = ITEM_LIST_ARTICLES[article.id];
+    if (!list) return '';
+    const json = JSON.stringify({
+        '@context': 'https://schema.org',
+        '@type': 'ItemList',
+        name: article.title,
+        url: canonical,
+        numberOfItems: list.length,
+        itemListElement: list.map(([label, itemName], i) => {
+            const el = { '@type': 'ListItem', position: i + 1, name: label };
+            const url = itemListUrl(itemName);
+            if (url) el.url = url;
+            return el;
+        }),
+    }).replace(/</g, '\\u003c');
+    return `\n    <script type="application/ld+json" id="itemlist-jsonld">${json}</script>`;
+}
+
 function renderArticleHtml(template, article) {
     const title = `${article.title} | Glow Makeup`;
     const desc = article.excerpt || '';
@@ -119,7 +211,7 @@ function renderArticleHtml(template, article) {
         )
         .replace(
             '<script type="application/ld+json" id="breadcrumb-jsonld"></script>',
-            `<script type="application/ld+json" id="breadcrumb-jsonld">${breadcrumbSchema}</script>`
+            () => `<script type="application/ld+json" id="breadcrumb-jsonld">${breadcrumbSchema}</script>${buildItemListSchema(article, canonical)}`
         )
         .replace(
             '<div class="text-gray-400 text-sm">載入中...</div>',
