@@ -192,7 +192,7 @@ async function renderNewProducts() {
     const grid = document.getElementById('new-products-grid');
     if (!grid) return;
     try {
-        const res = await fetch('new-products.json?v=16');
+        const res = await fetch('new-products.json?v=17');
         const data = await res.json();
         const products = data.products || [];
         if (products.length === 0) {
@@ -342,7 +342,7 @@ async function renderNewsNewProducts() {
     const grid = document.getElementById('news-new-products');
     if (!section || !grid) return;
     try {
-        const res = await fetch('new-products.json?v=16');
+        const res = await fetch('new-products.json?v=17');
         const data = await res.json();
         // 最新情報頁的「本月新品」維持只放專櫃新品（開架另在首頁新品快報呈現）
         const products = (data.products || []).filter(p => (p.group || 'counter') === 'counter').slice(0, 6);
@@ -2492,12 +2492,19 @@ function trackLinkDomain(href) {
 }
 
 // 聯盟連結判斷表：申請通過、取得實際追蹤連結格式後再填入。
-// host：連結網域（正規表示式）；network：聯盟名稱；merchant：可選，從網址判斷品牌（回傳字串或 ''）。
+// host：連結網域（正規表示式）；path：可選，改用網址路徑判斷（網域會變的聯盟用）；network：聯盟名稱；merchant：可選，從網址判斷品牌（回傳字串或 ''）。
 // 例：{ host: /(^|\.)example-tracking\.com$/, network: 'affiliates_one', merchant: (u) => u.searchParams.get('offer_id') === '6822' ? 'olive_young' : '' }
 const AFFILIATE_RULES = [
     // momo 點點賺（2026-12-15 上線）：推廣短連結 https://s.momoshop.com.tw/s/<短碼>。
     // 只認短連結網域；www.momoshop.com.tw 的一般商品頁沒有分潤，不算聯盟點擊。
     { host: /^s\.momoshop\.com\.tw$/, network: 'momo_affiliate', merchant: () => 'momo' },
+    // 聯盟網 Affiliates.One Ad Link（2026-12-15 上線）：讀者按下滑鼠時，品牌官網連結會被換成
+    // https://<追蹤網域>/track/clicks/<品牌代號>/...。追蹤網域會輪替（實測 afftck.site、afftck.com、
+    // affclkr.online、abzcoupon.com 都出現過），所以不看網域，改看網址路徑和品牌代號。
+    { path: /^\/track\/clicks\/(\d+)\//, network: 'affiliates_one', merchant: (u) => {
+        const id = (u.pathname.match(/^\/track\/clicks\/(\d+)\//) || [])[1];
+        return ({ '9089': 'mac', '9090': 'bobbi_brown', '9088': 'estee_lauder', '9638': 'olive_young' })[id] || (id ? 'offer_' + id : '');
+    } },
 ];
 
 function trackIsExternal(href) {
@@ -2514,7 +2521,7 @@ function trackOutboundParams(href) {
         const u = new URL(href, location.href);
         const out = { link_domain: u.hostname, is_affiliate: 'false', affiliate_network: 'none' };
         for (const r of AFFILIATE_RULES) {
-            if (r.host.test(u.hostname)) {
+            if ((r.host && r.host.test(u.hostname)) || (r.path && r.path.test(u.pathname))) {
                 out.is_affiliate = 'true';
                 out.affiliate_network = r.network;
                 const m = typeof r.merchant === 'function' ? r.merchant(u) : '';
