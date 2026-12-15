@@ -130,10 +130,15 @@
                                 <p id="review-summary-text" class="text-base text-gray-700 leading-relaxed font-bold"></p>
                             </div>
 
-                            <div class="mb-8">
+                            <div class="mb-8 flex flex-wrap items-center gap-3">
                                 <a id="product-url" href="#" target="_blank" class="inline-block px-9 py-4.5 bg-[#f2a7b5] text-white font-black rounded-full hover:bg-[#d88a99] transition-all hover:-translate-y-0.5 shadow-[0_6px_20px_rgba(242,167,181,0.3)] text-center text-base tracking-wider">
                                     前往官方看更多
                                 </a>
+                                <!-- momo 點點賺推廣連結（2026-12-15）：site-data.json 有填 momo_url 的商品才顯示 -->
+                                <a id="product-momo-url" href="#" target="_blank" rel="sponsored nofollow noopener" class="hidden inline-block px-9 py-4.5 bg-white text-[#f2a7b5] border-2 border-[#f2a7b5] font-black rounded-full hover:bg-[#f2a7b5] hover:text-white transition-all hover:-translate-y-0.5 text-center text-base tracking-wider">
+                                    到 momo 購買
+                                </a>
+                                <p id="product-momo-note" class="hidden w-full text-xs text-gray-400">「到 momo 購買」為推廣連結，透過連結購買本站可能獲得分潤，不影響你的購買價格。</p>
                             </div>
                         </div>
                         
@@ -206,7 +211,7 @@
     </footer>
 
     <!-- Scripts -->
-    <script src="script.js?v=359"></script>
+    <script src="script.js?v=360"></script>
     <script>
         // Global State & Setup
         window.selectedSkinVal = 'fair';
@@ -463,7 +468,7 @@
 
             try {
                 await Promise.all([loadScoresData(), loadIngredientsData()]);
-                const response = await fetch('site-data.json?v=48');
+                const response = await fetch('site-data.json?v=49');
                 const data = await response.json();
 
                 let targetItem = null;
@@ -511,6 +516,12 @@
                 document.getElementById('product-brand').textContent = targetItem.brand;
                 document.getElementById('product-name').textContent = targetItem.name;
                 document.getElementById('product-url').href = targetItem.url || "#";
+                if (targetItem.momo_url) {
+                    const momoBtn = document.getElementById('product-momo-url');
+                    momoBtn.href = targetItem.momo_url;
+                    momoBtn.classList.remove('hidden');
+                    document.getElementById('product-momo-note').classList.remove('hidden');
+                }
 
                 document.title = `${targetItem.brand} ${targetItem.name} | Glow Makeup`;
                 const seoDesc = `${targetItem.brand} ${targetItem.name} — Glow Makeup 真實社群評分與網友心得，購物不踩雷。`;

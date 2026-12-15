@@ -531,7 +531,7 @@ async function renderDrugstore() {
     let products = [];
     let dsScores = {};
     try {
-        const res = await fetch('drugstore-products.json?v=32');
+        const res = await fetch('drugstore-products.json?v=33');
         products = (await res.json()).products || [];
     } catch (err) {
         console.error('drugstore-products.json 載入失敗', err);
@@ -1275,7 +1275,7 @@ async function getSiteData() {
     if (!siteDataPromise) {
         siteDataPromise = (async () => {
             try {
-                const response = await fetch('site-data.json?v=48');
+                const response = await fetch('site-data.json?v=49');
                 siteDataCache = await response.json();
                 return siteDataCache;
             } catch (err) {
@@ -1901,7 +1901,7 @@ async function initNav() {
         // 開架美妝大選單需要各分區的品牌清單（來自 drugstore-products.json），在這裡先載入
         const drugstoreBrandsBySection = {};
         try {
-            const dres = await fetch('drugstore-products.json?v=32');
+            const dres = await fetch('drugstore-products.json?v=33');
             const ddata = await dres.json();
             (ddata.products || []).forEach(p => {
                 const k = `${p.group}|${p.section}`;
@@ -2449,7 +2449,7 @@ function initSearch() {
 //   quiz_result_click                                                    首頁問卷結果裡被點的商品／文章連結（問卷是引導式連結，不是表單）
 //   outbound_click                                                       其他未被上面事件處理的站外連結（兜底；參數 link_domain／destination／label／page／position）
 // 站外連結（product_outbound_click／article_link_click 外連／card_click／quiz_result_click／outbound_click）一律多帶
-//   is_affiliate／affiliate_network／merchant，聯盟網域在 AFFILIATE_RULES 設定（聯盟連結上線前為空，不會誤判）。
+//   is_affiliate／affiliate_network／merchant，聯盟網域在 AFFILIATE_RULES 設定。
 function trackEvent(name, params) {
     try {
         if (typeof gtag !== 'function') return;
@@ -2494,7 +2494,11 @@ function trackLinkDomain(href) {
 // 聯盟連結判斷表：申請通過、取得實際追蹤連結格式後再填入。
 // host：連結網域（正規表示式）；network：聯盟名稱；merchant：可選，從網址判斷品牌（回傳字串或 ''）。
 // 例：{ host: /(^|\.)example-tracking\.com$/, network: 'affiliates_one', merchant: (u) => u.searchParams.get('offer_id') === '6822' ? 'olive_young' : '' }
-const AFFILIATE_RULES = [];
+const AFFILIATE_RULES = [
+    // momo 點點賺（2026-12-15 上線）：推廣短連結 https://s.momoshop.com.tw/s/<短碼>。
+    // 只認短連結網域；www.momoshop.com.tw 的一般商品頁沒有分潤，不算聯盟點擊。
+    { host: /^s\.momoshop\.com\.tw$/, network: 'momo_affiliate', merchant: () => 'momo' },
+];
 
 function trackIsExternal(href) {
     try {
