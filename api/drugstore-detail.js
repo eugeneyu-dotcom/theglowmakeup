@@ -191,7 +191,6 @@ function buildMain(p, all, scoreEntry) {
     const btns = [];
     if (linkUrl) btns.push(`<a href="${escapeHtml(linkUrl)}" target="_blank" rel="nofollow noopener noreferrer" class="inline-block px-9 py-4 bg-[#f2a7b5] text-white font-black rounded-full hover:bg-[#d88a99] transition-all hover:-translate-y-0.5 shadow-[0_6px_20px_rgba(242,167,181,0.3)] text-center text-base tracking-wider">前往${escapeHtml(linkLabel)}看更多</a>`);
     if (momoUrl) btns.push(`<a href="${escapeHtml(momoUrl)}" target="_blank" rel="sponsored nofollow noopener" class="inline-block px-9 py-4 bg-white text-[#f2a7b5] border-2 border-[#f2a7b5] font-black rounded-full hover:bg-[#f2a7b5] hover:text-white transition-all hover:-translate-y-0.5 text-center text-base tracking-wider">到 momo 購買</a>`);
-    if (momoUrl) btns.push('<p class="w-full text-xs text-gray-400">「到 momo 購買」為推廣連結，透過連結購買本站可能獲得分潤，不影響你的購買價格。</p>');
     const source = btns.length
         ? `<div class="mb-8 flex flex-wrap items-center gap-3">
                                 ${btns.join('\n                                ')}
