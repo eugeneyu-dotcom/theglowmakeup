@@ -104,10 +104,10 @@ function renderDetailHtml(template, sub, fromContext, details) {
         '<script type="application/ld+json" id="breadcrumb-jsonld"></script>',
         `<script type="application/ld+json" id="breadcrumb-jsonld">${breadcrumb}</script>`
     );
-    // og:image 範本預設是 hero-bg.jpg，查得到該分類的商品圖才換掉
+    // og:image 範本預設是 og-share.jpg（全站分享圖），查得到該分類的商品圖才換掉
     if (image) {
         swap(
-            'id="og-image" content="https://www.theglowmakeup.org/assets/hero-bg.jpg">',
+            'id="og-image" content="https://www.theglowmakeup.org/assets/og-share.jpg">',
             `id="og-image" content="${escapeHtml(image)}">`
         );
     }

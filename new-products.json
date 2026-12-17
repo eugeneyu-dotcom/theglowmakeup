@@ -4,6 +4,241 @@
   "products": [
     {
       "brand": "DIOR",
+      "name": "迪奧粉漾緹花亮妍棒",
+      "category": "彩妝",
+      "highlight": "多用途膏狀打亮棒，臉頰、眼部、唇峰與身體都能用，打造水潤透亮光澤",
+      "image": "assets/new-products/dior-addict-glow-stick.webp",
+      "source_url": "https://www.dior.com/zh_tw/beauty/products/%E8%BF%AA%E5%A5%A7%E7%B2%89%E6%BC%BE%E7%B7%B9%E8%8A%B1%E4%BA%AE%E5%A6%8D%E6%A3%92-Y0000190.html",
+      "source_label": "DIOR 官網",
+      "verified_date": "2026-12-15",
+      "detail": {
+        "price": "NT$1,800（官網）",
+        "spec": "6g；共 7 色",
+        "features": [
+          "妝效分「透明水光」與「閃耀珠光」2 種",
+          "輕盈細膩的膏狀質地，好暈染、貼膚",
+          "含櫻桃油萃取，官網標示 24 小時保濕",
+          "官網標示僅官網與全台 14 家專櫃販售"
+        ],
+        "how_to": "可用於頰彩、眼影、唇彩與肩頸，以指腹、粉撲或刷具暈染",
+        "note": "24 小時保濕為官網標示的 31 位受試者儀器測試結果。",
+        "verified_date": "2026-12-15"
+      }
+    },
+    {
+      "brand": "YSL",
+      "name": "獵心精華護手霜",
+      "category": "護膚",
+      "highlight": "愛心造型瓶身的精華級護手霜，清新花香、輕盈好吸收不黏膩",
+      "image": "assets/new-products/ysl-hand-cream-heart.webp",
+      "source_url": "https://www.yslbeauty.com.tw/product/%E8%AD%B7%E6%89%8B%E9%9C%9C/ysl-%E7%8D%B5%E5%BF%83%E7%B2%BE%E8%8F%AF%E8%AD%B7%E6%89%8B%E9%9C%9C/APAC-1004967-YSL.html",
+      "source_label": "YSL Beauty 官網",
+      "verified_date": "2026-12-15",
+      "detail": {
+        "price": "NT$2,000（官網）",
+        "spec": "50ml",
+        "features": [
+          "含 2% 菸鹼醯胺、茉莉花精萃、神經醯胺 NP",
+          "香調為無花果葉、橙花、岩蘭草的清新花香",
+          "愛心造型包裝，官網標示 96 小時長效保濕"
+        ],
+        "note": "96 小時保濕為官網標示，未註明測試條件。",
+        "verified_date": "2026-12-15"
+      }
+    },
+    {
+      "brand": "Bobbi Brown",
+      "name": "The Met系列 金緻漸層絢光腮紅",
+      "category": "彩妝",
+      "highlight": "三色漸層光澤腮紅，可混刷或分開使用，粉盒設計取自克林姆畫作",
+      "image": "assets/new-products/bobbibrown-met-brightening-blush.webp",
+      "source_url": "https://www.bobbibrown.com.tw/product/57010/148044/the-met-collection-2026/the-met/the-met-brightening-blush",
+      "source_label": "Bobbi Brown 官網",
+      "verified_date": "2026-12-15",
+      "detail": {
+        "price": "NT$2,300（官網）",
+        "spec": "3 色漸層腮紅；限量版",
+        "features": [
+          "細緻珠光色調提亮膚色，增添輕透立體光澤",
+          "顯色配方可疊擦，單獨使用或混刷都行",
+          "限量粉盒靈感來自克林姆名作《Mäda Primavesi》",
+          "官網標示 The Met 系列商品不適用任何優惠活動"
+        ],
+        "how_to": "以刷具混合三色刷於雙頰；或用最深色刷雙頰、淺色刷顴骨與臉部高點增加立體感",
+        "verified_date": "2026-12-15"
+      }
+    },
+    {
+      "brand": "植村秀",
+      "name": "shu uemura x Sonny Angel 6色眼影盤 幻光守護",
+      "category": "彩妝",
+      "highlight": "Sonny Angel 聯名限量眼影盤，知性裸棕色調搭配多重光澤質地",
+      "image": "assets/new-products/shuuemura-sonnyangel-6color-eye-palette.webp",
+      "source_url": "https://www.shuuemura.com.tw/products/small-eye-palette-26xmas",
+      "source_label": "植村秀 官網",
+      "verified_date": "2026-12-15",
+      "detail": {
+        "price": "NT$2,500（官網）",
+        "spec": "6 色眼影盤；聯名限量",
+        "features": [
+          "官網定位「知性裸棕、微醺聚光」",
+          "揉合粉霧、細緻偏光與珍珠光等多種質地",
+          "聯名系列共 11 款，此盤為全台專櫃皆有販售的品項之一"
+        ],
+        "verified_date": "2026-12-15"
+      }
+    },
+    {
+      "brand": "MAKE UP FOR EVER",
+      "name": "超能量活力美肌精露",
+      "category": "彩妝",
+      "highlight": "滴管精露型妝前保濕，官方暱稱「底妝小電瓶」，主打亮顏、保濕與貼妝",
+      "image": "assets/new-products/mufe-super-boost-primer.webp",
+      "source_url": "https://www.makeupforever.com.tw/SalePage/Index/12367400",
+      "source_label": "MAKE UP FOR EVER 官網",
+      "verified_date": "2026-12-15",
+      "detail": {
+        "price": "NT$1,700（官網）",
+        "spec": "20ml",
+        "features": [
+          "官方暱稱 #底妝小電瓶，歸類在妝前打底",
+          "精萃雙球設計，含 4 重美肌精華",
+          "官網主打亮顏、水潤、讓底妝更持久貼妝"
+        ],
+        "verified_date": "2026-12-15"
+      }
+    },
+    {
+      "brand": "蘭蔻",
+      "name": "絕對完美永生玫瑰濃萃乳霜",
+      "category": "護膚",
+      "highlight": "永生玫瑰系列新品乳霜，首度加入 PDRN 與永生修護濃萃",
+      "image": "assets/new-products/lancome-absolue-rose-pdrn-cream.webp",
+      "source_url": "https://www.lancome.com.tw/%E9%A0%82%E7%B4%9A%E4%BF%9D%E9%A4%8A/%E7%B5%95%E5%B0%8D%E5%AE%8C%E7%BE%8E%E4%BF%9D%E9%A4%8A%E7%B3%BB%E5%88%97/%E7%B5%95%E5%B0%8D%E5%AE%8C%E7%BE%8E%E6%B0%B8%E7%94%9F%E7%8E%AB%E7%91%B0/A04376-LAC.html",
+      "source_label": "蘭蔻 官網",
+      "verified_date": "2026-12-15",
+      "detail": {
+        "price": "60ml NT$14,650（官網）",
+        "spec": "30ml／60ml",
+        "features": [
+          "官網標示「新品上市」，屬絕對完美永生玫瑰系列",
+          "成分主打 PDRN 與永生修護濃萃",
+          "官網列出緊緻度、澎彈度、修復速度等改善數據"
+        ],
+        "how_to": "取適量於掌心勻開，塗抹臉頰、額頭、下巴、鼻子與頸部，再由下往上按摩拉提",
+        "note": "官網數據為 52 位 30～50 歲女性使用 7 天後的自我評估結果；30ml 單瓶價格官網未另列。",
+        "verified_date": "2026-12-15"
+      }
+    },
+    {
+      "brand": "雅詩蘭黛",
+      "name": "白金級黑鑽松露三重精萃油",
+      "category": "護膚",
+      "highlight": "白金級黑鑽松露系列新品精萃油，油水雙層、用前搖勻",
+      "image": "assets/new-products/esteelauder-renutriv-diamond-essence-oil.webp",
+      "source_url": "https://www.esteelauder.com.tw/product/16758/145353/product-catalog/re-nutriv/re-nutriv-masks-specialists/re-nutriv/ultimate-diamond-age-reversal-essence-oil",
+      "source_label": "雅詩蘭黛 官網",
+      "verified_date": "2026-12-15",
+      "detail": {
+        "price": "NT$8,650（官網）",
+        "spec": "30ml",
+        "features": [
+          "油水雙層配方，使用前搖勻至乳白色",
+          "觸膚由精華感轉為精油般潤澤，最後留下絲滑膚觸",
+          "含黑鑽松露精萃與維他命 C、E",
+          "也可用於手部與指緣保養"
+        ],
+        "how_to": "化妝水後、精華液前使用，搖勻後取適量塗抹臉部、頸部及胸口，早晚皆可",
+        "note": "官網的撫紋、緊緻數據為第三方針對 35 位亞洲女性的臨床測試結果，效果因人而異。",
+        "verified_date": "2026-12-15"
+      }
+    },
+    {
+      "brand": "資生堂",
+      "name": "極上御藏輕盈乳霜",
+      "category": "護膚",
+      "highlight": "極上御藏系列全新升級，改為輕盈水凝質地的修護乳霜",
+      "image": "assets/new-products/shiseido-future-solution-lx-light-cream.webp",
+      "source_url": "https://www.global-shiseido.com.tw/%E6%A5%B5%E4%B8%8A%E5%BE%A1%E8%97%8F%E7%B3%BB%E5%88%97-%E3%80%90%E5%85%A8%E6%96%B0%E5%8D%87%E7%B4%9A%E3%80%91%E6%A5%B5%E4%B8%8A%E5%BE%A1%E8%97%8F%E8%BC%95%E7%9B%88%E4%B9%B3%E9%9C%9C-10122894101.html",
+      "source_label": "資生堂國際櫃 官網",
+      "verified_date": "2026-12-15",
+      "detail": {
+        "price": "NT$11,500（官網）",
+        "spec": "官網標示約可使用 2.5 個月",
+        "features": [
+          "輕盈水凝質地，一抹瞬融不黏膩",
+          "含日本延命草、京都玉露、維他命 C",
+          "白花香調",
+          "不易致粉刺配方，經皮膚科測試；敏感肌除外"
+        ],
+        "verified_date": "2026-12-15"
+      }
+    },
+    {
+      "brand": "NARS",
+      "name": "冰雪幻境限量版 裸光幻彩蜜粉餅 ETERNAL SNOW",
+      "category": "彩妝",
+      "highlight": "冰雪幻境限量版小白餅，紫、蜜桃粉、香檳光三色調和成透亮妝感",
+      "image": "assets/new-products/nars-prismatic-powder-eternal-snow.webp",
+      "source_url": "https://www.narscosmetics.com.tw/zh/%E8%A3%B8%E5%85%89%E5%B9%BB%E5%BD%A9%E8%9C%9C%E7%B2%89%E9%A4%85-eternal-snow/194251173023.html",
+      "source_label": "NARS 官網",
+      "verified_date": "2026-12-15",
+      "detail": {
+        "price": "NT$1,700（官網）",
+        "spec": "10g；限量版，盒內不含粉撲",
+        "features": [
+          "冰藍霧光外殼的限定包裝",
+          "柔和紫去黃提亮、蜜桃粉提氣色、香檳光增加光澤",
+          "經皮膚科醫生測試、不致粉刺，適合所有膚質"
+        ],
+        "verified_date": "2026-12-15"
+      }
+    },
+    {
+      "brand": "M.A.C",
+      "name": "超漾光奶凍幻彩餅",
+      "category": "彩妝",
+      "highlight": "空氣感奶凍質地的打亮餅，手指輕拍就能上妝，光感可自由疊加",
+      "image": "assets/new-products/mac-glowplay-bouncy-highlighter.webp",
+      "source_url": "https://www.maccosmetics.com.tw/product/20158/147424/glowplay-bouncy-highlighter",
+      "source_label": "M.A.C 官網",
+      "verified_date": "2026-12-15",
+      "detail": {
+        "price": "NT$1,180（官網）",
+        "spec": "共 8 色",
+        "features": [
+          "Q 彈奶凍質地，滑順保濕不卡粉",
+          "素顏、帶妝都能用",
+          "輕拍為柔光提亮，搭配 159S 刷具可疊出高光"
+        ],
+        "how_to": "以手指輕拍於臉部高點；想要更亮的高光可用刷具疊加",
+        "verified_date": "2026-12-15"
+      }
+    },
+    {
+      "brand": "DIOR",
+      "name": "迪奧絕對摩登眼影筆",
+      "category": "彩妝",
+      "highlight": "筆狀奶油質地眼影，可打底、暈染或點亮眼頭，主打防水持妝",
+      "image": "assets/new-products/dior-diorshow-flash-stick.webp",
+      "source_url": "https://www.dior.com/zh_tw/beauty/products/%E8%BF%AA%E5%A5%A7%E7%B5%95%E5%B0%8D%E6%91%A9%E7%99%BB%E7%9C%BC%E5%BD%B1%E7%AD%86-Y0000176.html",
+      "source_label": "DIOR 官網",
+      "verified_date": "2026-12-15",
+      "detail": {
+        "price": "NT$1,400（官網）",
+        "spec": "妝效分經典緞光、摩登珠光",
+        "features": [
+          "細膩奶油般質地，飽和顯色",
+          "官網標示長效持妝、絕對防水",
+          "可眼妝打底、眼影暈染，或點綴眼頭提亮"
+        ],
+        "how_to": "以筆狀直接畫上眼皮，再用指腹暈染",
+        "note": "官網色數標示不一致（商品說明寫 8 款、選色區顯示 6 款），以專櫃實際販售為準。",
+        "verified_date": "2026-12-15"
+      }
+    },
+    {
+      "brand": "DIOR",
       "name": "迪奧保濕定妝噴霧",
       "category": "彩妝",
       "highlight": "玻尿酸 3 合 1：保濕、服貼、定妝，妝前妝後都能噴",

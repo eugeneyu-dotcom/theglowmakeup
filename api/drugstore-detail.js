@@ -36,8 +36,8 @@ function hasDetail(p) {
 }
 
 function absoluteImage(raw) {
-    if (!raw) return `${SITE}/assets/hero-bg.jpg`;
-    try { return new URL(raw, SITE + '/').href; } catch (e) { return `${SITE}/assets/hero-bg.jpg`; }
+    if (!raw) return `${SITE}/assets/og-share.jpg`;
+    try { return new URL(raw, SITE + '/').href; } catch (e) { return `${SITE}/assets/og-share.jpg`; }
 }
 
 function infoRow(label, value) {
