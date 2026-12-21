@@ -40,11 +40,45 @@ function readArticles() {
     return JSON.parse(raw).articles || [];
 }
 
-// 文章 ItemList JSON-LD：2026-12-15 使用者指示新文章先加（不屬於優化測試（三））。
-// 測試（三）處理組 setting-powder／eyeshadow-brush／concealer 尚未上線，之後另外加進這張表；
-// 對照組 highlighter-contour-review-2026、lotion-review-2026 刻意不加。
-// 不要在這裡加 Product／AggregateRating／FAQPage（理由見測試（三）計畫檔第二節）。
+// 優化測試（三）結構化資料：只對下面 3 篇推薦榜輸出 ItemList JSON-LD（2026-12-08 使用者同意計畫，
+// 計畫檔：Glow Up_skills/資料/文章優化/測試三_結構化資料_測試計畫_20261208.md）。
+// 對照組 highlighter-contour-review-2026、lotion-review-2026 刻意不加；舊文章不加，新文章見下方 12/15 區塊。
+// 順序照文章內榜單表格（蜜粉＝比較表、眼影刷＝分數表、遮瑕膏＝分數一覽表）；
+// 每筆是 [文章裡的顯示名稱, site-data.json 的商品 name]，url 用商品頁的 canonical 格式。
+// 不要在這裡加 Product／AggregateRating／FAQPage（理由見計畫檔第二節）。
 const ITEM_LIST_ARTICLES = {
+    'setting-powder-review-2026': [
+        ['雅詩蘭黛 Double Wear 粉持久絲柔空氣蜜粉', 'Double Wear 粉持久絲柔空氣蜜粉'],
+        ['NARS 裸光蜜粉餅', '裸光蜜粉餅'],
+        ['植村秀 無極限持妝輕蜜粉', '無極限持妝輕蜜粉'],
+        ['資生堂 超進化空氣蜜粉', '超進化空氣蜜粉'],
+        ['YSL 恆久完美持久柔霧蜜粉', '恆久完美持久柔霧蜜粉'],
+        ['MAKE UP FOREVER HD SKIN 粉無痕光圈蜜粉', 'HD SKIN 粉無痕光圈蜜粉'],
+        ['DIOR 迪奧超完美柔光蜜粉餅', '迪奧超完美柔光蜜粉餅'],
+        ['M.A.C 超持妝輕透濾鏡蜜粉', '超持妝輕透濾鏡蜜粉'],
+        ['蘭蔻 零粉感超持久蜜粉', '零粉感超持久蜜粉'],
+        ['CHANEL 香奈兒輕盈完美蜜粉', '香奈兒輕盈完美蜜粉'],
+        ['Bobbi Brown 冬蟲夏草奢光蜜粉', '冬蟲夏草奢光蜜粉'],
+    ],
+    'eyeshadow-brush-review-2026': [
+        ['M.A.C #217專業彩妝刷', '#217專業彩妝刷'],
+        ['DIOR 迪奧專業後台眼影刷', '迪奧專業後台眼影刷'],
+        ['MAKE UP FOREVER 中型暈染眼影刷 #218', '中型暈染眼影刷 #218'],
+        ['植村秀 專業眼影刷10N', '專業眼影刷10N'],
+        ['資生堂 小斜角多效眼彩刷', '小斜角多效眼彩刷'],
+        ['Bobbi Brown 眼影刷', '眼影刷'],
+        ['CHANEL Nº202香奈兒扁平眼影刷', 'Nº202香奈兒扁平眼影刷'],
+    ],
+    'concealer-review-2026': [
+        ['DIOR 超完美持久遮瑕乳', 'DIOR超完美持久遮瑕乳'],
+        ['M.A.C 超持妝六色遮瑕盤', '超持妝六色遮瑕盤'],
+        ['CHANEL 香奈兒原生美肌遮瑕精萃', '香奈兒原生美肌遮瑕精萃'],
+        ['YSL 恆久完美精準無瑕遮瑕液', '恆久完美精準無瑕遮瑕液'],
+        ['NARS 妝點甜心遮瑕蜜', '妝點甜心遮瑕蜜'],
+        ['Bobbi Brown 全方位奶油遮瑕盤', '全方位奶油遮瑕盤'],
+        ['植村秀 無極限持久遮瑕筆', '無極限持久遮瑕筆'],
+        ['MAKE UP FOR EVER HD SKIN 粉無痕魔力防水遮瑕霜', 'HD SKIN 粉無痕魔力防水遮瑕霜'],
+    ],
     // 2026-12-15 使用者指示：新文章也加 ItemList（不屬於測試（三），不算處理組）。
     // 順序照文章逐款點評／商品出現順序；第二欄：site-data 商品 name、'drugstore:<slug>'（開架商品頁）、
     // null（站上沒有商品頁，只輸出名稱）。沒有商品清單的新文章（cosmetics-shelf-life-guide、
