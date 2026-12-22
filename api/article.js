@@ -166,7 +166,19 @@ function buildItemListSchema(article, canonical) {
     return `\n    <script type="application/ld+json" id="itemlist-jsonld">${json}</script>`;
 }
 
+// 聯盟網 Ad Link：只在下列文章頁載入（2026-12-22 第一批，內文有連到 global.oliveyoung.com）。
+// 讀者按下連結時，已開通品牌的網址會被換成聯盟網推廣連結；其他文章（含測試中的文章）不載入。
+// 代碼與商品頁（item-detail / drugstore-detail 範本）相同。
+const ADLINK_ARTICLE_IDS = new Set([
+    'olive-young-sale-calendar-2026',
+    'olive-young-sale-calendar-2027',
+]);
+const ADLINK_SNIPPET = '\n    <script>var ConverlyCustomData = {channelId: null};</script>\n    <script async defer src="https://cdn.adotone.com/production/adlinks/f0b976f2907d62dd3d4c17be9ee1d75e53fe0a26c658eb72d4da0e83a2031687.js"></script>\n';
+
 function renderArticleHtml(template, article) {
+    if (ADLINK_ARTICLE_IDS.has(article.id)) {
+        template = template.replace('</body>', () => `${ADLINK_SNIPPET}</body>`);
+    }
     const title = `${article.title} | Glow Makeup`;
     const desc = article.excerpt || '';
     const image = article.image ? `https://www.theglowmakeup.org/${article.image}` : '';
