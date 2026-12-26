@@ -83,8 +83,9 @@ function renderItemHtml(template, item, subcategoryName, scoreEntry) {
     const title = `${fullName} | Glow Makeup`;
     // 跟 CSR 的 seoDesc 用同一句，兩邊要一起改
     const desc = `${fullName} — Glow Makeup 真實社群評分與網友評價重點，購物不踩雷。`;
-    // 不帶 from：from 只決定返回哪個選單，同一款商品只有一個正式網址
-    const canonical = `${SITE}/item-detail.html?item=${encodeURIComponent(item.name)}`;
+    // 正式網址一律用 from=board，跟範本、sitemap 產生器與站內連結一致（from=review 也指回這裡）。
+    // 要拿掉 from 的話，這些地方要一起改並加 301（2026-12-27 還原）
+    const canonical = `${SITE}/item-detail.html?item=${encodeURIComponent(item.name)}&from=board`;
     const image = absoluteImage(item.image || item.img);
 
     const crumbs = [
@@ -205,7 +206,7 @@ module.exports = async (req, res) => {
             // canonical / og:url 必須一併改成指向自己或整個拿掉。
             // 變成「已檢索但未建立索引」的雜訊）。頁面內容是「找不到此商品」那一整組畫面。
             res.setHeader('Cache-Control', 'public, max-age=0, s-maxage=60, stale-while-revalidate=600');
-            res.status(404).send(await render(template, ['affiliate-note', 'product-url', 'product-momo-url', 'ingredients-section', 'related-section', 'review-summary-section']));
+            res.status(404).send(await render(template, ['affiliate-note', 'product-url', 'product-url-2', 'product-momo-url', 'ingredients-section', 'related-section', 'review-summary-section']));
             return;
         }
 
@@ -229,7 +230,7 @@ module.exports = async (req, res) => {
         res.setHeader('Cache-Control', 'public, max-age=0, s-maxage=3600, stale-while-revalidate=86400');
         res.status(200).send(await render(
             renderItemHtml(template, hit.item, hit.subcategoryName, scoreEntry),
-            ['product-message', 'product-url', 'product-momo-url', 'ingredients-section']));
+            ['product-message', 'product-url', 'product-url-2', 'product-momo-url', 'ingredients-section']));
     } catch (err) {
         try {
             res.setHeader('Content-Type', 'text/html; charset=utf-8');

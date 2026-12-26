@@ -110,7 +110,7 @@ def main():
             date = item_lastmod.get(name)
             if date:
                 sub_dates.append(date)
-            item_urls.append((f"{SITE_URL}/item-detail.html?item={quote(name)}", date))
+            item_urls.append((f"{SITE_URL}/item-detail.html?item={quote(name)}&from=board", date))
         # 只送 from=board 這個標準網址進 sitemap，from=review 是同一頁內容的另一種呈現，
         # 靠頁面自己的 canonical 標籤導回 from=board，不要兩個都送進 sitemap 製造重複網頁訊號。
         # 看板頁的 lastmod＝底下商品最新的那筆（商品分數更新，看板頁內容才會變）。

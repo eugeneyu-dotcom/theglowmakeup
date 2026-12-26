@@ -779,7 +779,7 @@
      "name": "無極限持妝輕蜜粉",
      "brand": "植村秀",
      "image": "assets/products/shuuemura-04.webp",
-     "url": "https://www.shuuemura.com.tw/categories/face-powder",
+     "url": "https://www.shuuemura.com.tw/products/unlimited-loose-powder",
      "momo_url": "https://s.momoshop.com.tw/s/YmSVUGw9",
      "hot_shades": [],
      "suitable_audience": [],
@@ -791,7 +791,7 @@
      "name": "超進化空氣蜜粉",
      "brand": "資生堂",
      "image": "assets/products/shiseido-03.jpg",
-     "url": "https://www.global-shiseido.com.tw/how-to-synchroskin-invisiblesilk-loosepowder.html",
+     "url": "",
      "hot_shades": [],
      "suitable_audience": [],
      "aka": [
@@ -945,7 +945,7 @@
      "name": "NEW創藝無限腮紅",
      "brand": "植村秀",
      "image": "assets/products/shuuemura-05.webp",
-     "url": "https://www.shuuemura.com.tw/products/go-refill-m-softt",
+     "url": "https://www.shuuemura.com.tw/products/go-refill-m-soft",
      "momo_url": "https://s.momoshop.com.tw/s/N8y65y76",
      "hot_shades": [],
      "suitable_audience": [],
@@ -1339,7 +1339,7 @@
      "name": "UVFinity 抗氧輕透 UV 防護乳SPF50+/PA++++30ml",
      "brand": "雅詩蘭黛",
      "image": "assets/products/esteelauder-07.jpg",
-     "url": "https://www.esteelauder.com.tw/product/681/143927/product-catalog/skin-care/uvfinity/uv-spf50pa30ml#/shade/Tinted-Peach",
+     "url": "https://www.esteelauder.com.tw/product/681/143927/product-catalog/skin-care/uvfinity/dynamic-defense-milk-spf50pa",
      "hot_shades": [],
      "suitable_audience": [],
      "aka": [
@@ -1443,7 +1443,10 @@
      "name": "【打亮/修容】藝術大師放膽玩色頰彩",
      "brand": "MAKE UP FOREVER",
      "image": "assets/products/muf-07.jpg",
-     "url": "",
+     "url": "https://www.makeupforever.com.tw/SalePage/Index/9019711",
+     "url_label": "官網看打亮款",
+     "url2": "https://www.makeupforever.com.tw/SalePage/Index/12177341",
+     "url2_label": "官網看修容款",
      "hot_shades": [],
      "suitable_audience": [],
      "aka": [
@@ -1537,7 +1540,7 @@
      "name": "名模肌密保濕持妝噴霧",
      "brand": "YSL",
      "image": "assets/products/ysl-08.jpg",
-     "url": "https://www.yslbeauty.com.tw/product/%E4%BF%9D%E9%A4%8A/%E5%90%8D%E6%A8%A1%E8%82%8C%E5%AF%86%E4%BF%9D%E6%BF%95%E6%8C%81%E5%A6%9D%E5%99%B4%E9%9C%A7/WW-50008YSL.htmll",
+     "url": "https://www.yslbeauty.com.tw/product/%E4%BF%9D%E9%A4%8A/%E5%90%8D%E6%A8%A1%E8%82%8C%E5%AF%86%E4%BF%9D%E6%BF%95%E6%8C%81%E5%A6%9D%E5%99%B4%E9%9C%A7/WW-50008YSL.html",
      "momo_url": "https://s.momoshop.com.tw/s/sxF90x2h",
      "hot_shades": [],
      "suitable_audience": [],
@@ -1561,7 +1564,7 @@
      "name": "超光肌活氧定妝噴霧",
      "brand": "MAKE UP FOREVER",
      "image": "assets/products/muf-06.jpg",
-     "url": "https://www.makeupforever.com.tw/SalePage/Index/8812803",
+     "url": "https://www.makeupforever.com.tw/SalePage/Index/8812277",
      "hot_shades": [],
      "suitable_audience": [],
      "aka": [
@@ -1639,7 +1642,7 @@
      "name": "持色眉筆",
      "brand": "M.A.C",
      "image": "assets/products/mac-10.png",
-     "url": "https://www.maccosmetics.com.tw/product/13834/23781/veluxe-brow-liner?shade=Taupe",
+     "url": "",
      "hot_shades": [],
      "suitable_audience": [],
      "aka": [
@@ -2006,7 +2009,7 @@
      "name": "迪奧經典五色眼影",
      "brand": "DIOR",
      "image": "assets/products/dior-13.webp",
-     "url": "https://www.dior.com/zh_tw/beauty/products/%E8%BF%AA%E5%A5%A7%E7%B6%93%E5%85%B8%E4%BA%94%E8%89%B2%E7%9C%BC%E5%BD%B1-%E8%97%A4%E6%A0%BC%E7%B4%8B%E9%99%90%E9%87%8F%E7%89%88-E000001324.html",
+     "url": "https://www.dior.com/zh_tw/beauty/products/%E8%BF%AA%E5%A5%A7%E7%B6%93%E5%85%B8%E4%BA%94%E8%89%B2%E7%9C%BC%E5%BD%B1-Y0364006.html",
      "hot_shades": [],
      "suitable_audience": [],
      "aka": [
@@ -2119,7 +2122,7 @@
      "name": "無色限輕霧保濕唇膏",
      "brand": "植村秀",
      "image": "assets/products/shuuemura-11.webp",
-     "url": "https://www.shuuemura.com.tw/pages/hotsale-top10#best",
+     "url": "https://www.shuuemura.com.tw/products/kinu-matte",
      "hot_shades": [],
      "suitable_audience": [],
      "aka": [
@@ -2153,7 +2156,7 @@
      "name": "奢華緞面唇膏",
      "brand": "YSL",
      "image": "assets/products/ysl-04.jpg",
-     "url": "https://www.yslbeauty.com.tw/product/%E5%94%87%E8%86%8F/%E5%A5%A2%E8%8F%AF%E7%B7%9E%E9%9D%A2%E5%94%87%E8%86%8F/APAC-200124-YSL.htmll",
+     "url": "https://www.yslbeauty.com.tw/product/%E5%94%87%E8%86%8F/%E5%A5%A2%E8%8F%AF%E7%B7%9E%E9%9D%A2%E5%94%87%E8%86%8F/APAC-200124-YSL.html",
      "hot_shades": [],
      "suitable_audience": [],
      "aka": [
@@ -2188,7 +2191,10 @@
      "name": "藝術大師熾熱玩色唇膏",
      "brand": "MAKE UP FOREVER",
      "image": "assets/products/muf-03.jpg",
-     "url": "",
+     "url": "https://www.makeupforever.com.tw/SalePage/Index/9898763",
+     "url_label": "官網看粉霧款",
+     "url2": "https://www.makeupforever.com.tw/SalePage/Index/12142901",
+     "url2_label": "官網看緞光款",
      "hot_shades": [],
      "suitable_audience": [],
      "aka": [
@@ -2368,7 +2374,7 @@
      "name": "唯我精華果凍唇蜜",
      "brand": "蘭蔻",
      "image": "assets/products/lancome-06.jpg",
-     "url": "https://www.lancome.com.tw/%E5%BD%A9%E5%A6%9D/%E5%94%87%E5%BD%A9/%E5%94%87%E9%87%892f%E5%94%87%E8%90%832f%E5%94%87%E8%9C%9C2f%E5%94%87%E9%9C%B2/A03983-LAC.htmll",
+     "url": "https://www.lancome.com.tw/%E5%BD%A9%E5%A6%9D/%E5%94%87%E5%BD%A9/%E5%94%87%E9%87%892f%E5%94%87%E8%90%832f%E5%94%87%E8%9C%9C2f%E5%94%87%E9%9C%B2/A03983-LAC.html",
      "momo_url": "https://s.momoshop.com.tw/s/n2VBPJ1D",
      "hot_shades": [],
      "suitable_audience": [],
@@ -2562,7 +2568,7 @@
      "name": "情挑誘光潤唇膏",
      "brand": "YSL",
      "image": "assets/products/ysl-22.jpg",
-     "url": "https://www.yslbeauty.com.tw/product/%E5%94%87%E8%86%8F/%E6%83%85%E6%8C%91%E8%AA%98%E5%85%89%E6%BD%A4%E5%94%87%E8%86%8F/APAC-1004637-YSL.htmll",
+     "url": "https://www.yslbeauty.com.tw/product/%E5%94%87%E8%86%8F/%E6%83%85%E6%8C%91%E8%AA%98%E5%85%89%E6%BD%A4%E5%94%87%E8%86%8F/APAC-1004637-YSL.html",
      "hot_shades": [],
      "suitable_audience": [],
      "aka": [
@@ -2573,7 +2579,7 @@
      "name": "迪奧癮誘粉漾潤唇膏",
      "brand": "DIOR",
      "image": "assets/products/dior-17.webp",
-     "url": "https://www.dior.com/zh_tw/beauty/products/%E8%BF%AA%E5%A5%A7%E7%99%AE%E8%AA%98%E7%B2%89%E6%BC%BE%E6%BD%A4%E5%94%87%E8%86%8F-Y0457000.htmll",
+     "url": "https://www.dior.com/zh_tw/beauty/products/%E8%BF%AA%E5%A5%A7%E7%99%AE%E8%AA%98%E7%B2%89%E6%BC%BE%E6%BD%A4%E5%94%87%E8%86%8F-Y0457000.html",
      "hot_shades": [],
      "suitable_audience": [],
      "aka": [
@@ -2607,7 +2613,7 @@
      "name": "Pure Color 水啵啵琉璃潤唇膏",
      "brand": "雅詩蘭黛",
      "image": "assets/products/esteelauder-13.jpg",
-     "url": "https://www.esteelauder.com.tw/product/1799/135010/product-catalog/best-sellers/pure-color#/shade/02%E5%AC%8C%E5%AB%A9%E7%B2%89%E8%8D%94-IU%E6%8C%87%E5%AE%9A%E5%BF%85%E8%B2%B7%E8%89%B2",
+     "url": "",
      "hot_shades": [],
      "suitable_audience": [],
      "aka": [
@@ -2667,7 +2673,7 @@
      "name": "黑米精萃潔顏乳",
      "brand": "植村秀",
      "image": "assets/products/shuuemura-15.webp",
-     "url": "https://www.shuuemura.com.tw/products/blackoil-foam",
+     "url": "",
      "hot_shades": [],
      "suitable_audience": [],
      "aka": [
@@ -2792,7 +2798,7 @@
      "name": "DIOR精萃再生玫瑰去角質霜",
      "brand": "DIOR",
      "image": "assets/products/dior-19.jpg",
-     "url": "https://www.dior.com/zh_tw/beauty/products/dior%E7%B2%BE%E8%90%83%E5%86%8D%E7%94%9F%E7%8E%AB%E7%91%B0%E5%8E%BB%E8%A7%92%E8%B3%AA%E9%9C%9C-Y0996292.html?q=DIOR%E7%B2%BE%E8%90%83%E5%86%8D%E7%94%9F%E7%8E%AB%E7%91%B0%E5%8E%BB%E8%A7%92%E8%B3%AA%E9%9C%9CC",
+     "url": "https://www.dior.com/zh_tw/beauty/products/%E8%BF%AA%E5%A5%A7%E7%B2%BE%E8%90%83%E5%86%8D%E7%94%9F%E7%8E%AB%E7%91%B0%E5%8E%BB%E8%A7%92%E8%B3%AA%E9%9C%9C-Y0000252.html",
      "hot_shades": [],
      "suitable_audience": [],
      "aka": [
@@ -2814,7 +2820,7 @@
      "name": "溫和去角質玫瑰凝膠",
      "brand": "蘭蔻",
      "image": "assets/products/lancome-26.jpg",
-     "url": "https://www.lancome.com.tw/%E4%BF%9D%E9%A4%8A/%E8%87%89%E9%83%A8%E4%BF%9D%E9%A4%8A/%E9%9D%A2%E8%86%9C2f%E5%8E%BB%E8%A7%92%E8%B3%AA/A00935-LAC.html",
+     "url": "",
      "hot_shades": [],
      "suitable_audience": [],
      "aka": [
@@ -2918,7 +2924,7 @@
      "name": "超輕水感茉莉淨妝油",
      "brand": "Bobbi Brown",
      "image": "assets/products/bobbibrown-17.png",
-     "url": "https://www.bobbibrown.com.tw/product/56426/123703/online-exclusive/soothing-cleansing-oil",
+     "url": "https://www.bobbibrown.com.tw/product/14013/123703/skincare/cleansers-toners/soothing-cleansing-oil",
      "hot_shades": [],
      "suitable_audience": [],
      "aka": [
@@ -2977,7 +2983,7 @@
      "name": "DIOR精萃再生玫瑰卸妝霜",
      "brand": "DIOR",
      "image": "assets/products/dior-21.jpg",
-     "url": "https://www.dior.com/zh_tw/beauty/products/dior%E7%B2%BE%E8%90%83%E5%86%8D%E7%94%9F%E7%8E%AB%E7%91%B0%E5%8D%B8%E5%A6%9D%E9%9C%9C-Y0996293.html",
+     "url": "https://www.dior.com/zh_tw/beauty/products/%E8%BF%AA%E5%A5%A7%E7%B2%BE%E8%90%83%E5%86%8D%E7%94%9F%E7%8E%AB%E7%91%B0%E5%8D%B8%E5%A6%9D%E9%9C%9C-Y0000250.html",
      "hot_shades": [],
      "suitable_audience": [],
      "aka": [
@@ -3331,7 +3337,7 @@
      "name": "精萃光采淨透保濕修護露II",
      "brand": "肌膚之鑰",
      "image": "assets/products/cledepeau-04.png",
-     "url": "https://www.cledepeau-beaute.com.tw/精萃光采淨透保濕修護露II-#激光修護露-A22607_tw.html",
+     "url": "https://www.cledepeau-beaute.com.tw/%E7%B2%BE%E8%90%83%E5%85%89%E9%87%87%E6%B7%A8%E9%80%8F%E4%BF%9D%E6%BF%95%E4%BF%AE%E8%AD%B7%E9%9C%B2II-%23%E6%BF%80%E5%85%89%E4%BF%AE%E8%AD%B7%E9%9C%B2-A22607_tw.html",
      "hot_shades": [],
      "suitable_audience": [
       "膚況不穩定、想先從化妝水修護屏障的人",
@@ -3394,7 +3400,7 @@
      "name": "妝前乳液",
      "brand": "M.A.C",
      "image": "assets/products/mac-22.png",
-     "url": "https://www.maccosmetics.com.tw/product/13825/967/prep-prime-skin#",
+     "url": "",
      "hot_shades": [],
      "suitable_audience": [],
      "aka": [
@@ -3511,7 +3517,7 @@
      "name": "超奇肌嫩顏花瓣霜",
      "brand": "M.A.C",
      "image": "assets/products/mac-23.png",
-     "url": "https://www.maccosmetics.com.tw/product/13822/108908/hyper-real-skincanvas-balm",
+     "url": "",
      "hot_shades": [],
      "suitable_audience": [],
      "aka": [
@@ -3522,7 +3528,7 @@
      "name": "金緻奢華賦活乳霜經典版",
      "brand": "YSL",
      "image": "assets/products/ysl-24.jpg",
-     "url": "https://www.yslbeauty.com.tw/product/%E9%87%91%E7%B7%BB%E5%A5%A2%E8%8F%AF%E8%B3%A6%E6%B4%BB%E7%B3%BB%E5%88%97/%E9%87%91%E7%B7%BB%E5%A5%A2%E8%8F%AF%E8%B3%A6%E6%B4%BB%E4%B9%B3%E9%9C%9C%E7%B6%93%E5%85%B8%E7%89%88/WW-510235YSL.htmll",
+     "url": "https://www.yslbeauty.com.tw/product/%E9%87%91%E7%B7%BB%E5%A5%A2%E8%8F%AF%E8%B3%A6%E6%B4%BB%E7%B3%BB%E5%88%97/%E9%87%91%E7%B7%BB%E5%A5%A2%E8%8F%AF%E8%B3%A6%E6%B4%BB%E4%B9%B3%E9%9C%9C%E7%B6%93%E5%85%B8%E7%89%88/WW-510235YSL.html",
      "hot_shades": [],
      "suitable_audience": [],
      "aka": [
@@ -3591,7 +3597,7 @@
      "name": "精質乳霜",
      "brand": "肌膚之鑰",
      "image": "assets/products/cledepeau-01.png",
-     "url": "https://www.cledepeau-beaute.com.tw/精質乳霜-15938_tw.html",
+     "url": "https://www.cledepeau-beaute.com.tw/%E7%B2%BE%E8%B3%AA%E4%B9%B3%E9%9C%9C-15938_tw.html",
      "hot_shades": [],
      "suitable_audience": [
       "熟齡肌、重視抗老緊緻效果的人",
@@ -3751,7 +3757,7 @@
      "name": "精萃光采激光晶露",
      "brand": "肌膚之鑰",
      "image": "assets/products/cledepeau-02.png",
-     "url": "https://www.cledepeau-beaute.com.tw/精萃光采激光晶露#激光瓶-A15306_tw.html",
+     "url": "https://www.cledepeau-beaute.com.tw/%E7%B2%BE%E8%90%83%E5%85%89%E9%87%87%E6%BF%80%E5%85%89%E6%99%B6%E9%9C%B2-A15306_tw.html",
      "hot_shades": [],
      "suitable_audience": [
       "肌膚屏障較弱、需要加強修護的人",
@@ -3963,7 +3969,7 @@
      "name": "超未來肌因活性面膜 7片",
      "brand": "蘭蔻",
      "image": "assets/products/lancome-27.jpg",
-     "url": "https://www.lancome.com.tw/%E4%BF%9D%E9%A4%8A/%E8%87%89%E9%83%A8%E4%BF%9D%E9%A4%8A/%E9%9D%A2%E8%86%9C2f%E5%8E%BB%E8%A7%92%E8%B3%AA/A02336-LAC.html",
+     "url": "",
      "hot_shades": [],
      "suitable_audience": [],
      "aka": [
@@ -4036,7 +4042,7 @@
      "name": "迪奧專業後台無瑕粉底刷",
      "brand": "DIOR",
      "image": "assets/products/dior-29.jpg",
-     "url": "https://www.dior.com/zh_tw/beauty/products/%E8%BF%AA%E5%A5%A7%E5%B0%88%E6%A5%AD%E5%BE%8C%E5%8F%B0%E7%84%A1%E7%91%95%E7%B2%89%E5%BA%95%E5%88%B7%E2%80%93%E8%BC%95%E5%BA%A6%E9%81%AE%E7%91%95-Y0996014.html",
+     "url": "",
      "hot_shades": [],
      "suitable_audience": [],
      "aka": [
@@ -4372,7 +4378,7 @@
      "name": "斜面刷",
      "brand": "YSL",
      "image": "assets/products/ysl-31.jpg",
-     "url": "https://www.yslbeauty.com.tw/product/%E5%BD%A9%E5%A6%9D%E5%B7%A5%E5%85%B7/%E6%96%9C%E9%9D%A2%E5%88%B7/278YSL-1.html",
+     "url": "",
      "hot_shades": [],
      "suitable_audience": [],
      "aka": [
@@ -4383,7 +4389,7 @@
      "name": "迪奧專業後台眼線刷",
      "brand": "DIOR",
      "image": "assets/products/dior-31.jpg",
-     "url": "https://www.dior.com/zh_tw/beauty/products/%E8%BF%AA%E5%A5%A7%E5%B0%88%E6%A5%AD%E5%BE%8C%E5%8F%B0%E7%9C%BC%E7%B7%9A%E5%88%B7-Y0996024.html",
+     "url": "",
      "hot_shades": [],
      "suitable_audience": [],
      "aka": [
@@ -4585,7 +4591,7 @@
      "name": "迪奧專業後台唇刷",
      "brand": "DIOR",
      "image": "assets/products/dior-33.jpg",
-     "url": "https://www.dior.com/zh_tw/beauty/products/%E8%BF%AA%E5%A5%A7%E5%B0%88%E6%A5%AD%E5%BE%8C%E5%8F%B0%E5%94%87%E5%88%B7-Y0996026.html",
+     "url": "",
      "hot_shades": [],
      "suitable_audience": [],
      "aka": [
@@ -4709,7 +4715,7 @@
      "name": "慾望巴黎暮光淡香水",
      "brand": "YSL",
      "image": "assets/products/ysl-12.jpg",
-     "url": "https://www.yslbeauty.com.tw/product/%E6%85%BE%E6%9C%9B%E5%B7%B4%E9%BB%8E%E7%B3%BB%E5%88%97/%E6%85%BE%E6%9C%9B%E5%B7%B4%E9%BB%8E%E6%9A%AE%E5%85%89%E6%B7%A1%E9%A6%99%E6%B0%B4/WW-50954YSL.html",
+     "url": "",
      "hot_shades": [],
      "suitable_audience": [],
      "aka": [
@@ -4925,7 +4931,7 @@
      "name": "迪奧專業後台腮紅刷",
      "brand": "DIOR",
      "image": "assets/products/dior-38.webp",
-     "url": "https://www.dior.com/zh_tw/beauty/products/%E8%BF%AA%E5%A5%A7%E5%B0%88%E6%A5%AD%E5%BE%8C%E5%8F%B0%E8%85%AE%E7%B4%85%E5%88%B7-Y0996018.html",
+     "url": "",
      "hot_shades": [],
      "suitable_audience": [],
      "aka": [

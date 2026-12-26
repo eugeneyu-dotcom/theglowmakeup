@@ -19,7 +19,7 @@
     <link rel="canonical" id="canonical-link" href="https://www.theglowmakeup.org/board-landing.html">
     <meta property="og:url" id="og-url" content="https://www.theglowmakeup.org/">
     <script id="canonical-early">/* 在 HTML 解析當下就把 canonical 指向自己，不等 JSON 載入；避免 Googlebot 讀到指向列表頁的錯誤 canonical */
-    (function(){try{var v=new URLSearchParams(location.search).get('item');if(v){var u='https://www.theglowmakeup.org/item-detail.html?item='+encodeURIComponent(v);document.getElementById("canonical-link").href=u;var o=document.getElementById("og-url");if(o)o.setAttribute("content",u);}}catch(e){}})();</script>
+    (function(){try{var v=new URLSearchParams(location.search).get('item');if(v){var u='https://www.theglowmakeup.org/item-detail.html?item='+encodeURIComponent(v)+'&from=board';document.getElementById("canonical-link").href=u;var o=document.getElementById("og-url");if(o)o.setAttribute("content",u);}}catch(e){}})();</script>
     <meta name="description" id="meta-description" content="Glow Makeup 真實社群美妝評分與心得彙整。">
     <!-- AdSense「缺乏價值的內容」改善：商品／分類範本頁內容稀少，先不讓 Google 索引，但保留連結可追蹤（2026-12-08） -->
     <meta name="robots" content="noindex,follow">
@@ -32,7 +32,7 @@
     <link rel="icon" href="/favicon.ico" sizes="48x48">
     <link rel="icon" type="image/png" href="/favicon-192.png" sizes="192x192">
     <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.tailwindcss.com/3.4.17"></script>
     <link rel="stylesheet" href="styles.css?v=71">
     <style>
         .custom-scrollbar::-webkit-scrollbar {
@@ -144,6 +144,10 @@
                                 <a id="product-url" target="_blank" rel="noopener" class="hidden inline-block px-9 py-4.5 bg-[#f2a7b5] text-white font-black rounded-full hover:bg-[#d88a99] transition-all hover:-translate-y-0.5 shadow-[0_6px_20px_rgba(242,167,181,0.3)] text-center text-base tracking-wider">
                                     前往官方看更多
                                 </a>
+                                <!-- 一個品項在官網分成兩款時的第二顆按鈕（2026-12-27）：site-data.json 有填 url2 才顯示，文字用 url_label／url2_label -->
+                                <a id="product-url-2" target="_blank" rel="noopener" class="hidden inline-block px-9 py-4.5 bg-[#f2a7b5] text-white font-black rounded-full hover:bg-[#d88a99] transition-all hover:-translate-y-0.5 shadow-[0_6px_20px_rgba(242,167,181,0.3)] text-center text-base tracking-wider">
+                                    前往官方看更多
+                                </a>
                                 <!-- momo 點點賺推廣連結（2026-12-15）：site-data.json 有填 momo_url 的商品才顯示 -->
                                 <a id="product-momo-url" target="_blank" rel="sponsored nofollow noopener" class="hidden inline-block px-9 py-4.5 bg-white text-[#f2a7b5] border-2 border-[#f2a7b5] font-black rounded-full hover:bg-[#f2a7b5] hover:text-white transition-all hover:-translate-y-0.5 text-center text-base tracking-wider">
                                     到 momo 購買
@@ -206,7 +210,7 @@
     </footer>
 
     <!-- Scripts -->
-    <script src="script.js?v=386"></script>
+    <script src="script.js?v=388"></script>
     <script>
         // Global State & Setup
         // 成分資訊：ingredients-data.json 存各品項查證過的真實 INCI 成分表，
@@ -329,7 +333,7 @@
         window.SCORES_DATA = {};
         async function loadScoresData() {
             try {
-                const res = await fetch('scores-data.json?v=53');
+                const res = await fetch('scores-data.json?v=54');
                 window.SCORES_DATA = await res.json();
             } catch (e) {
                 console.error('scores-data.json 載入失敗', e);
@@ -364,7 +368,7 @@
 
             try {
                 await Promise.all([loadScoresData(), loadIngredientsData()]);
-                const response = await fetch('site-data.json?v=53');
+                const response = await fetch('site-data.json?v=55');
                 const data = await response.json();
 
                 let targetItem = null;
@@ -395,6 +399,7 @@
                     document.getElementById('product-message').classList.remove('hidden');
                     document.getElementById('product-hashtags').innerHTML = '';
                     document.getElementById('product-url')?.classList.add('hidden');
+                    document.getElementById('product-url-2')?.classList.add('hidden');
                     document.getElementById('affiliate-note')?.classList.add('hidden');
                     document.getElementById('panel-title').textContent = '';
                     document.getElementById('panel-desc').textContent = '';
@@ -413,7 +418,14 @@
                 if (targetItem.url) {
                     const urlBtn = document.getElementById('product-url');
                     urlBtn.href = targetItem.url;
+                    if (targetItem.url_label) urlBtn.textContent = targetItem.url_label;
                     urlBtn.classList.remove('hidden');
+                }
+                if (targetItem.url2) {
+                    const urlBtn2 = document.getElementById('product-url-2');
+                    urlBtn2.href = targetItem.url2;
+                    if (targetItem.url2_label) urlBtn2.textContent = targetItem.url2_label;
+                    urlBtn2.classList.remove('hidden');
                 }
                 if (targetItem.momo_url) {
                     const momoBtn = document.getElementById('product-momo-url');
@@ -430,8 +442,8 @@
                 // 也跟 api/item-detail.js 伺服器端輸出的值一致
                 const ogImgSrc = targetItem.image || targetItem.img || '';
                 document.getElementById('og-image')?.setAttribute('content', ogImgSrc ? new URL(ogImgSrc, 'https://www.theglowmakeup.org/').href : '');
-                document.getElementById('canonical-link')?.setAttribute('href', `https://www.theglowmakeup.org/item-detail.html?item=${encodeURIComponent(targetItem.name)}`);
-                (function(){var el=document.getElementById('breadcrumb-jsonld');if(!el)return;var L=[['首頁','https://www.theglowmakeup.org/'],['專櫃美妝','https://www.theglowmakeup.org/board-landing.html']].concat(belongingSubcategoryName?[[belongingSubcategoryName,'https://www.theglowmakeup.org/detail.html?sub='+encodeURIComponent(belongingSubcategoryName)+'&from=board']]:[]).concat([[targetItem.name,'https://www.theglowmakeup.org/item-detail.html?item='+encodeURIComponent(targetItem.name)]]);el.textContent=JSON.stringify({'@context':'https://schema.org','@type':'BreadcrumbList',itemListElement:L.map(function(x,i){return {'@type':'ListItem',position:i+1,name:x[0],item:x[1]};})});})();
+                document.getElementById('canonical-link')?.setAttribute('href', `https://www.theglowmakeup.org/item-detail.html?item=${encodeURIComponent(targetItem.name)}&from=board`);
+                (function(){var el=document.getElementById('breadcrumb-jsonld');if(!el)return;var L=[['首頁','https://www.theglowmakeup.org/'],['專櫃美妝','https://www.theglowmakeup.org/board-landing.html']].concat(belongingSubcategoryName?[[belongingSubcategoryName,'https://www.theglowmakeup.org/detail.html?sub='+encodeURIComponent(belongingSubcategoryName)+'&from=board']]:[]).concat([[targetItem.name,'https://www.theglowmakeup.org/item-detail.html?item='+encodeURIComponent(targetItem.name)+'&from=board']]);el.textContent=JSON.stringify({'@context':'https://schema.org','@type':'BreadcrumbList',itemListElement:L.map(function(x,i){return {'@type':'ListItem',position:i+1,name:x[0],item:x[1]};})});})();
 
                 // 成分資訊（沒有查證過的成分資料就整塊隱藏，見 function 內判斷）
                 renderIngredientsSection(targetItem);
@@ -457,7 +469,7 @@
                             ? new URL(targetItem.image || targetItem.img, 'https://www.theglowmakeup.org/').href
                             : undefined,
                         brand: { '@type': 'Brand', name: targetItem.brand },
-                        url: `https://www.theglowmakeup.org/item-detail.html?item=${encodeURIComponent(targetItem.name)}`,
+                        url: `https://www.theglowmakeup.org/item-detail.html?item=${encodeURIComponent(targetItem.name)}&from=board`,
                     };
                     if (scoreEntry && scoreEntry.composite != null && scoreEntry.mentions) {
                         productSchema.aggregateRating = {

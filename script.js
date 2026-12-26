@@ -38,7 +38,7 @@ async function getArticles() {
     if (!articlesPromise) {
         articlesPromise = (async () => {
             try {
-                const res = await fetch('articles.json?v=363');
+                const res = await fetch('articles.json?v=364');
                 const data = await res.json();
                 articlesCache = (data.articles || []).slice().sort((a, b) => (b.date || '').localeCompare(a.date || ''));
             } catch (err) {
@@ -1237,7 +1237,7 @@ async function getSiteData() {
     if (!siteDataPromise) {
         siteDataPromise = (async () => {
             try {
-                const response = await fetch('site-data.json?v=53');
+                const response = await fetch('site-data.json?v=55');
                 siteDataCache = await response.json();
                 return siteDataCache;
             } catch (err) {
@@ -1255,7 +1255,7 @@ async function getScoresData() {
     if (!scoresDataPromise) {
         scoresDataPromise = (async () => {
             try {
-                const response = await fetch('scores-data.json?v=53');
+                const response = await fetch('scores-data.json?v=54');
                 scoresDataCache = await response.json();
                 return scoresDataCache;
             } catch (err) {
