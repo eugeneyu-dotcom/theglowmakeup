@@ -175,8 +175,14 @@ const ADLINK_ARTICLE_IDS = new Set([
 ]);
 const ADLINK_SNIPPET = '\n    <script>var ConverlyCustomData = {channelId: null};</script>\n    <script async defer src="https://cdn.adotone.com/production/adlinks/f0b976f2907d62dd3d4c17be9ee1d75e53fe0a26c658eb72d4da0e83a2031687.js"></script>\n';
 
+// 文章作者（2026-12-27 使用者指定）；介紹在編輯團隊頁。article.template.html 的 CSR 也有一份，要一起改。
+const AUTHOR = { name: 'Maggie', url: 'editorial-team.html#maggie' };
+// 揭露放在 #article-root 外面，瀏覽器重畫文章時才不會消失
+const AFFILIATE_NOTE = `<p class="mb-4 text-xs text-gray-500 leading-relaxed">本頁部分連結是聯盟行銷連結，透過連結購買時，本站可能獲得佣金，不會增加你的購買價格，也不影響推薦。<a href="terms.html#affiliate" class="underline hover:text-[#f2a7b5]">詳細說明</a></p>\n\n        `;
+
 function renderArticleHtml(template, article) {
     if (ADLINK_ARTICLE_IDS.has(article.id)) {
+        template = template.replace('<div id="article-root">', (m) => AFFILIATE_NOTE + m);
         template = template.replace('</body>', () => `${ADLINK_SNIPPET}</body>`);
     }
     const title = `${article.title} | Glow Makeup`;
@@ -192,7 +198,7 @@ function renderArticleHtml(template, article) {
         description: desc,
         image: image || undefined,
         datePublished: article.date || undefined,
-        author: { '@type': 'Organization', name: 'Glow Makeup' },
+        author: { '@type': 'Person', name: AUTHOR.name, url: `https://www.theglowmakeup.org/${AUTHOR.url}` },
         publisher: { '@type': 'Organization', name: 'Glow Makeup' },
         mainEntityOfPage: canonical,
     });
@@ -222,7 +228,7 @@ function renderArticleHtml(template, article) {
                 <article class="bg-white rounded-[32px] p-8 md:p-12 shadow-sm border border-[#f2a7b5]/10">
                     <span class="bg-[#f2a7b5] text-white px-4 py-1 rounded-full text-xs font-bold tracking-widest">${article.tag ? '#' + escapeHtml(article.tag) : '保養專欄'}</span>
                     <h1 class="text-2xl md:text-4xl font-black text-[#2d2d2d] leading-tight mt-4 mb-2">${escapeHtml(article.title)}</h1>
-                    <p class="text-sm text-gray-400 font-bold mb-8">${dateDisplay}</p>
+                    <p class="text-sm text-gray-400 font-bold mb-8">${dateDisplay}<span class="mx-2">・</span>作者：<a href="${AUTHOR.url}" rel="author" class="text-[#c4677a] hover:underline">${AUTHOR.name}</a></p>
                     <img src="${article.image}" alt="${escapeHtml(article.title)}" class="w-full rounded-3xl mb-8 object-cover max-h-[420px]">
                     <div class="article-body">${article.content}</div>
                 </article>`;

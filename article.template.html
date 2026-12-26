@@ -42,7 +42,13 @@
                 <a href="/" class="brand-logo text-3xl font-black tracking-tighter text-[#f2a7b5] italic">Glow Makeup.</a>
             </div>
             <nav id="desktop-nav" class="hidden lg:flex items-center gap-8 text-xl font-bold h-full">
-                <!-- Dynamically populated from site-data.json via script.js -->
+                <!-- 基本選單；script.js 載入 site-data.json 後會換成完整的下拉選單 -->
+                <a href="news.html" class="nav-link hover:text-[#f2a7b5] h-full flex items-center">最新情報</a>
+                <a href="skincare-blog.html?category=%E6%B4%BB%E5%8B%95" class="nav-link hover:text-[#f2a7b5] h-full flex items-center">活動快訊 &#x25BE;</a>
+                <a href="board-landing.html" class="nav-link hover:text-[#f2a7b5] h-full flex items-center">專櫃美妝 &#x25BE;</a>
+                <a href="drugstore-beauty.html" class="nav-link hover:text-[#f2a7b5] h-full flex items-center">開架美妝 &#x25BE;</a>
+                <a href="review-landing.html" class="nav-link hover:text-[#f2a7b5] h-full flex items-center">精選評比 &#x25BE;</a>
+                <a href="skincare-blog.html" class="nav-link hover:text-[#f2a7b5] h-full flex items-center">美妝文章專欄 &#x25BE;</a>
             </nav>
             <div class="flex items-center gap-6">
                 <div class="search-container">
@@ -65,7 +71,12 @@
             <button id="mobileMenuClose" class="mobile-nav-close" aria-label="關閉選單">&times;</button>
         </div>
         <nav id="mobile-nav-list" class="mobile-nav-list">
-            <!-- Dynamically populated from site-data.json -->
+            <a href="news.html" class="mobile-nav-link">最新情報</a>
+            <a href="skincare-blog.html?category=%E6%B4%BB%E5%8B%95" class="mobile-nav-link">活動快訊</a>
+            <a href="board-landing.html" class="mobile-nav-link">專櫃美妝</a>
+            <a href="drugstore-beauty.html" class="mobile-nav-link">開架美妝</a>
+            <a href="review-landing.html" class="mobile-nav-link">精選評比</a>
+            <a href="skincare-blog.html" class="mobile-nav-link">美妝文章專欄</a>
         </nav>
     </aside>
 
@@ -94,12 +105,12 @@
             <a href="about.html" class="text-gray-500 font-bold hover:text-[#f2a7b5] transition-colors">關於我們</a>
             <a href="editorial-team.html" class="text-gray-500 font-bold hover:text-[#f2a7b5] transition-colors">編輯團隊</a>
             <a href="terms.html" class="text-gray-500 font-bold hover:text-[#f2a7b5] transition-colors">服務條款與免責聲明</a>
-            <a href="privacy-policy.html" class="text-gray-500 font-bold hover:text-[#f2a7b5] transition-colors">安全政策</a>
+            <a href="privacy-policy.html" class="text-gray-500 font-bold hover:text-[#f2a7b5] transition-colors">隱私權政策</a>
         </div>
-        <p class="text-gray-400 text-sm">© 2026 美妝生活誌 - 妳的最美應援團</p>
+        <p class="text-gray-400 text-sm">© 2026 Glow Makeup - 妳的最美應援團</p>
     </footer>
 
-    <script src="script.js?v=384"></script>
+    <script src="script.js?v=385"></script>
     <script>
         function formatDate(d) {
             return (d || '').replace(/-/g, '.');
@@ -138,7 +149,7 @@
                     description: article.excerpt || '',
                     image: article.image ? `https://www.theglowmakeup.org/${article.image}` : undefined,
                     datePublished: article.date || undefined,
-                    author: { '@type': 'Organization', name: 'Glow Makeup' },
+                    author: { '@type': 'Person', name: 'Maggie', url: 'https://www.theglowmakeup.org/editorial-team.html#maggie' },
                     publisher: { '@type': 'Organization', name: 'Glow Makeup' },
                     mainEntityOfPage: `https://www.theglowmakeup.org/article.html?id=${encodeURIComponent(article.id)}`,
                     isPartOf: { '@type': 'Blog', name: '美妝文章專欄', '@id': 'https://www.theglowmakeup.org/skincare-blog.html' },
@@ -177,7 +188,7 @@
                 <article class="bg-white rounded-[32px] p-8 md:p-12 shadow-sm border border-[#f2a7b5]/10">
                     <span class="bg-[#f2a7b5] text-white px-4 py-1 rounded-full text-xs font-bold tracking-widest">${article.tag ? '#' + article.tag : '美妝文章專欄'}</span>
                     <h1 class="text-2xl md:text-4xl font-black text-[#2d2d2d] leading-tight mt-4 mb-2">${article.title}</h1>
-                    <p class="text-sm text-gray-400 font-bold mb-8">${formatDate(article.date)}</p>
+                    <p class="text-sm text-gray-400 font-bold mb-8">${formatDate(article.date)}<span class="mx-2">・</span>作者：<a href="editorial-team.html#maggie" rel="author" class="text-[#c4677a] hover:underline">Maggie</a></p>
                     <img src="${article.image}" alt="${article.title}" class="w-full rounded-3xl mb-8 object-cover max-h-[420px]" onerror="this.src=window.IMG_FALLBACK">
                     <div class="article-body">${article.content}</div>
                     ${shareBar}

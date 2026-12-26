@@ -897,7 +897,7 @@ function renderRankingGrid() {
                 <h3 class="font-black text-xs md:text-sm leading-snug mb-2 line-clamp-2 group-hover:text-[#f2a7b5] transition-colors" title="${e.name}">${e.name}</h3>
                 <div class="flex items-center gap-1.5 text-xs">
                     <span class="text-[#e05a47] font-black">★ ${e.composite.toFixed(1)}</span>
-                    <span class="text-gray-400 text-[11px]">(${e.mentions}則)</span>
+                    <span class="text-gray-400 text-[11px]">(${e.mentions} 次提及)</span>
                 </div>
             </a>
         `;
@@ -1336,8 +1336,8 @@ async function topItemsOverall(limit = 4, minMentions = RANKING_MIN_MENTIONS) {
 function spotlightCardHtml(e, mode) {
     const href = `item-detail.html?item=${encodeURIComponent(e.name)}&from=${mode}`;
     const badge = mode === 'board'
-        ? `<span class="text-xs font-bold text-[#f2a7b5] bg-[#f2a7b5]/10 px-2.5 py-1 rounded-full">🔥 ${e.mentions} 則真實討論</span>`
-        : `<div class="flex items-center gap-1 bg-[#f2a7b5]/10 px-2 py-0.5 rounded-full text-xs font-bold text-[#f2a7b5]"><span>★ ${e.composite.toFixed(1)}</span><span class="text-xs text-gray-500 font-normal">(${e.mentions} 則提及)</span></div>`;
+        ? `<span class="text-xs font-bold text-[#f2a7b5] bg-[#f2a7b5]/10 px-2.5 py-1 rounded-full">🔥 網友提及 ${e.mentions} 次</span>`
+        : `<div class="flex items-center gap-1 bg-[#f2a7b5]/10 px-2 py-0.5 rounded-full text-xs font-bold text-[#f2a7b5]"><span>★ ${e.composite.toFixed(1)}</span><span class="text-xs text-gray-500 font-normal">(${e.mentions} 次提及)</span></div>`;
     const cta = mode === 'board' ? '進入看詳細看板介紹與知識點 ➔' : '查看各項性能指標網友綜合得分 ➔';
     const quote = summaryExcerpt(e, 90)
         || `綜合評分 ${e.composite.toFixed(1)} 分，${e.subcat}類別中的高分之選。`;
@@ -1411,7 +1411,7 @@ async function renderBoardBrands(container, filters) {
             .map(e => ({ ...e, img: findItemImage(siteData, e.subcat, e.brand, e.name) }));
         const shown = expanded ? list : list.slice(0, BOARD_BRAND_PREVIEW);
         container.className = 'grid grid-cols-1 md:grid-cols-2 gap-8';
-        container.innerHTML = `<div class="col-span-full text-center text-xs text-gray-400 font-bold">${escHtml(current)}：${list.length} 款討論量足夠的商品，依真實討論則數排序</div>`
+        container.innerHTML = `<div class="col-span-full text-center text-xs text-gray-400 font-bold">${escHtml(current)}：${list.length} 款討論量足夠的商品，依網友提及次數排序</div>`
             + shown.map(e => spotlightCardHtml(e, 'board')).join('')
             + (list.length > shown.length ? `<div class="col-span-full text-center"><button type="button" id="board-brand-more" class="px-6 py-2 rounded-full text-sm font-black bg-white text-[#f2a7b5] border border-[#f2a7b5]/40 hover:bg-[#f2a7b5] hover:text-white transition-colors">顯示全部 ${list.length} 款 ➔</button></div>` : '');
         const more = document.getElementById('board-brand-more');
@@ -1473,7 +1473,7 @@ async function renderSubcatTop5(containerId, subcat) {
                     <div class="flex-grow w-full">
                         <div class="flex items-center justify-between mb-2">
                             <span class="text-xs font-black text-gray-500 uppercase tracking-widest">${e.brand}</span>
-                            <span class="text-sm font-black text-[#e05a47]">★ ${e.composite.toFixed(1)}（${e.mentions || 0} 則）</span>
+                            <span class="text-sm font-black text-[#e05a47]">★ ${e.composite.toFixed(1)}（${e.mentions || 0} 次提及）</span>
                         </div>
                         <a href="${href}" class="block hover:text-[#f2a7b5] transition-colors"><h2 class="text-2xl font-black mb-6">${e.name}</h2></a>
                         <div class="mt-4 flex justify-start items-center">
@@ -1703,7 +1703,7 @@ function renderBattlePicker() {
                 </div>
                 <span class="text-[10px] font-black tracking-widest text-gray-400 uppercase truncate">${escHtml(e.brand)}</span>
                 <span class="font-black text-xs md:text-sm leading-snug line-clamp-2 text-[#2d2d2d]">${escHtml(e.name)}</span>
-                <span class="text-xs"><span class="text-[#e05a47] font-black">★ ${e.composite.toFixed(1)}</span> <span class="text-gray-400">(${e.mentions || 0}則)</span></span>
+                <span class="text-xs"><span class="text-[#e05a47] font-black">★ ${e.composite.toFixed(1)}</span> <span class="text-gray-400">(${e.mentions || 0} 次提及)</span></span>
                 ${aka.length ? `<span class="text-[11px] text-gray-500 leading-snug">常被叫：${escHtml(aka.join('／'))}</span>` : ''}
                 ${tags.length ? `<span class="flex flex-wrap gap-1 mt-0.5">${tags.map(t => `<span class="text-[10px] font-bold bg-[#fff0f3] text-[#e6a0ad] px-2 py-0.5 rounded-full">${escHtml(t)}</span>`).join('')}</span>` : ''}
             </button>`;
@@ -2259,7 +2259,7 @@ window.addEventListener('DOMContentLoaded', () => {
 });
 
 /* ===== 站內搜尋 =====
-   搜尋框原本全站 10 個頁面都有，但沒有綁任何程式碼，輸入完全沒反應（安全政策卻已
+   搜尋框原本全站 10 個頁面都有，但沒有綁任何程式碼，輸入完全沒反應（隱私權政策卻已
    寫明「僅在你的瀏覽器內即時比對站內既有的商品與文章資料」）。這裡補上實作：純前端
    比對已經載入的 site-data.json 與 articles.json，不送出任何請求。 */
 const SEARCH_MAX_ITEMS = 6;

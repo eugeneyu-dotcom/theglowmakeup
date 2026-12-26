@@ -61,7 +61,13 @@
             </div>
             
             <nav id="desktop-nav" class="hidden lg:flex items-center gap-8 text-xl font-bold h-full">
-                <!-- Dynamically populated from site-data.json via script.js -->
+                <!-- 基本選單；script.js 載入 site-data.json 後會換成完整的下拉選單 -->
+                <a href="news.html" class="nav-link hover:text-[#f2a7b5] h-full flex items-center">最新情報</a>
+                <a href="skincare-blog.html?category=%E6%B4%BB%E5%8B%95" class="nav-link hover:text-[#f2a7b5] h-full flex items-center">活動快訊 &#x25BE;</a>
+                <a href="board-landing.html" class="nav-link hover:text-[#f2a7b5] h-full flex items-center">專櫃美妝 &#x25BE;</a>
+                <a href="drugstore-beauty.html" class="nav-link hover:text-[#f2a7b5] h-full flex items-center">開架美妝 &#x25BE;</a>
+                <a href="review-landing.html" class="nav-link hover:text-[#f2a7b5] h-full flex items-center">精選評比 &#x25BE;</a>
+                <a href="skincare-blog.html" class="nav-link hover:text-[#f2a7b5] h-full flex items-center">美妝文章專欄 &#x25BE;</a>
             </nav>
 
             <div class="flex items-center gap-6">
@@ -85,7 +91,12 @@
             <button id="mobileMenuClose" class="mobile-nav-close" aria-label="關閉選單">&times;</button>
         </div>
         <nav id="mobile-nav-list" class="mobile-nav-list">
-            <!-- Dynamically populated from site-data.json -->
+            <a href="news.html" class="mobile-nav-link">最新情報</a>
+            <a href="skincare-blog.html?category=%E6%B4%BB%E5%8B%95" class="mobile-nav-link">活動快訊</a>
+            <a href="board-landing.html" class="mobile-nav-link">專櫃美妝</a>
+            <a href="drugstore-beauty.html" class="mobile-nav-link">開架美妝</a>
+            <a href="review-landing.html" class="mobile-nav-link">精選評比</a>
+            <a href="skincare-blog.html" class="mobile-nav-link">美妝文章專欄</a>
         </nav>
     </aside>
 
@@ -126,7 +137,7 @@
                                 <h2 class="text-xs font-black text-[#b8912e] uppercase tracking-wider mb-2">💬 網友評價匯總 / Community Verdict</h2>
                                 <p id="review-summary-text" class="text-base text-gray-700 leading-relaxed font-bold"></p>
                                 <dl id="review-points" class="mt-4 space-y-2 text-sm"></dl>
-                                <p class="text-xs text-gray-500 leading-relaxed mt-4">整理自小紅書、Threads、Google 上的公開心得，已排除業配與不相關貼文；次數是各項目被提到的次數，分數滿分 5 分。</p>
+                                <p class="text-xs text-gray-500 leading-relaxed mt-4">整理自小紅書、Threads、Google 上的公開心得，已排除業配與不相關貼文；次數是各項目被提到的次數，分數滿分 5 分。<a href="editorial-team.html#scoring" class="underline hover:text-[#b8912e]">評分怎麼算</a></p>
                             </div>
 
                             <div class="mb-8 flex flex-wrap items-center gap-3">
@@ -138,6 +149,7 @@
                                     到 momo 購買
                                 </a>
                             </div>
+                            <p id="affiliate-note" class="-mt-4 mb-8 text-xs text-gray-500 leading-relaxed">本頁部分連結是聯盟行銷連結，透過連結購買時，本站可能獲得佣金，不會增加你的購買價格，也不影響評分與推薦。<a href="terms.html#affiliate" class="underline hover:text-[#f2a7b5]">詳細說明</a></p>
                         </div>
                         
                         <!-- Context-based Content Section -->
@@ -188,13 +200,13 @@
             <a href="about.html" class="text-gray-500 font-bold hover:text-[#f2a7b5] transition-colors">關於我們</a>
             <a href="editorial-team.html" class="text-gray-500 font-bold hover:text-[#f2a7b5] transition-colors">編輯團隊</a>
             <a href="terms.html" class="text-gray-500 font-bold hover:text-[#f2a7b5] transition-colors">服務條款與免責聲明</a>
-            <a href="privacy-policy.html" class="text-gray-500 font-bold hover:text-[#f2a7b5] transition-colors">安全政策</a>
+            <a href="privacy-policy.html" class="text-gray-500 font-bold hover:text-[#f2a7b5] transition-colors">隱私權政策</a>
         </div>
-        <p class="text-gray-400 text-sm">© 2026 美妝生活誌 - 妳的最美應援團</p>
+        <p class="text-gray-400 text-sm">© 2026 Glow Makeup - 妳的最美應援團</p>
     </footer>
 
     <!-- Scripts -->
-    <script src="script.js?v=384"></script>
+    <script src="script.js?v=385"></script>
     <script>
         // Global State & Setup
         // 成分資訊：ingredients-data.json 存各品項查證過的真實 INCI 成分表，
@@ -383,6 +395,7 @@
                     document.getElementById('product-message').classList.remove('hidden');
                     document.getElementById('product-hashtags').innerHTML = '';
                     document.getElementById('product-url')?.classList.add('hidden');
+                    document.getElementById('affiliate-note')?.classList.add('hidden');
                     document.getElementById('panel-title').textContent = '';
                     document.getElementById('panel-desc').textContent = '';
                     document.getElementById('ratings-container').innerHTML =
@@ -450,7 +463,7 @@
                         productSchema.aggregateRating = {
                             '@type': 'AggregateRating',
                             ratingValue: scoreEntry.composite,
-                            reviewCount: scoreEntry.mentions,
+                            ratingCount: scoreEntry.mentions,
                             bestRating: 5,
                             worstRating: 1,
                         };
@@ -475,7 +488,7 @@
                 const blocks = [];
                 if (scoredIndicators.length > 0) {
                     document.getElementById('panel-desc').textContent =
-                        `滿分 5 分，分數越高代表網友越滿意；下列項目在社群討論中共被提到 ${scoreEntry.mentions || 0} 次，討論太少的項目不列出`;
+                        `滿分 5 分，分數越高代表網友越滿意；下列項目在社群討論中共被提到 ${scoreEntry.mentions || 0} 次；次數越少，分數的參考性越低`;
                     blocks.push(scoredIndicators.map(indName => `
                                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 py-2 border-b border-[#f2a7b5]/5 last:border-b-0">
                                     <span class="text-base font-bold text-[#2d2d2d]">${indName}</span>
@@ -518,7 +531,7 @@
                         relatedGrid.innerHTML = relatedItems.map(item => {
                             const entry = getItemEntry(item);
                             const ratingBlock = (entry && entry.composite != null)
-                                ? `<span class="text-[#d4af37] text-sm font-black">★ ${entry.composite.toFixed(1)}</span><span class="text-xs text-gray-400">(${entry.mentions || 0} 則)</span>`
+                                ? `<span class="text-[#d4af37] text-sm font-black">★ ${entry.composite.toFixed(1)}</span><span class="text-xs text-gray-400">(${entry.mentions || 0} 次提及)</span>`
                                 : `<span class="text-xs font-bold text-gray-300">尚無評分資料</span>`;
                             return `
                             <a href="item-detail.html?item=${encodeURIComponent(item.name)}&from=${fromContext}" class="bg-white p-6 rounded-2xl border border-gray-100 hover:border-[#f2a7b5] hover:shadow-lg transition-all group block">

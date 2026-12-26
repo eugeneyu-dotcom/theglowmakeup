@@ -84,6 +84,9 @@ function gradeOf(score) {
     return { label: '幾乎只有負面', color: '#e05a47' };
 }
 
+// 本頁載入聯盟網 Ad Link，官網與 momo 連結可能是推廣連結，按鈕下方要揭露
+const AFFILIATE_NOTE = `<p class="-mt-4 mb-8 text-xs text-gray-500 leading-relaxed">本頁部分連結是聯盟行銷連結，透過連結購買時，本站可能獲得佣金，不會增加你的購買價格，也不影響評分與推薦。<a href="terms.html#affiliate" class="underline hover:text-[#f2a7b5]">詳細說明</a></p>`;
+
 // 評價重點：跟 script.js 的 AMBIGUOUS_INDICATORS、reviewPoints() 同一套規則，要一起改
 const AMBIGUOUS_INDICATORS = new Set(['吃粉程度', '刷痕殘留度', '厚重度', '沾杯程度', '染唇狀況', '氧化變色率', '油感厚度', '致痘風險', '質地黏膩度', '卸除難易度']);
 function reviewPoints(entry) {
@@ -104,7 +107,7 @@ function reviewPointsHtml(entry) {
 function relatedRating(slug) {
     const e = findScoreEntry(slug);
     return (e && e.composite != null)
-        ? `<span class="text-[#d4af37] text-sm font-black">★ ${Number(e.composite).toFixed(1)}</span>${e.mentions ? `<span class="text-xs text-gray-400">(${escapeHtml(e.mentions)} 則)</span>` : ''}`
+        ? `<span class="text-[#d4af37] text-sm font-black">★ ${Number(e.composite).toFixed(1)}</span>${e.mentions ? `<span class="text-xs text-gray-400">(${escapeHtml(e.mentions)} 次提及)</span>` : ''}`
         : '<span class="text-xs font-bold text-gray-300">尚無評分資料</span>';
 }
 
@@ -220,7 +223,7 @@ function buildMain(p, all, scoreEntry) {
                                 <h2 class="text-xs font-black text-[#b8912e] uppercase tracking-wider mb-2">💬 網友評價匯總 / Community Verdict</h2>
                                 ${scoreEntry.reviewSummary ? `<p class="text-base text-gray-700 leading-relaxed font-bold">${escapeHtml(scoreEntry.reviewSummary)}</p>` : ''}
                                 ${points ? `<dl class="mt-4 space-y-2 text-sm">${points}</dl>` : ''}
-                                <p class="text-xs text-gray-500 leading-relaxed mt-4">整理自小紅書、Threads、Google 上的公開心得，已排除業配與不相關貼文；次數是各項目被提到的次數，分數滿分 5 分。</p>
+                                <p class="text-xs text-gray-500 leading-relaxed mt-4">整理自小紅書、Threads、Google 上的公開心得，已排除業配與不相關貼文；次數是各項目被提到的次數，分數滿分 5 分。<a href="editorial-team.html#scoring" class="underline hover:text-[#b8912e]">評分怎麼算</a></p>
                             </div>`
         : '';
     const related = all.filter((x) => x.slug !== p.slug && x.group === p.group && x.section === p.section).slice(0, 6);
@@ -257,6 +260,7 @@ function buildMain(p, all, scoreEntry) {
                             </div>
                             ${summaryBlock}
                             ${source}
+                            ${source ? AFFILIATE_NOTE : ''}
                             ${panel}
                         </div>
                     </div>

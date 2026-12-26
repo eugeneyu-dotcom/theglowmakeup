@@ -16,14 +16,14 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>關於我們 | Glow Makeup</title>
-    <meta name="description" content="Glow Makeup（美妝生活誌）是寫給台灣讀者的彩妝保養指南：選購比較、使用教學與成分知識，由編輯獨立撰寫，幫你買之前先避開雷點。">
+    <meta name="description" content="Glow Makeup是寫給台灣讀者的彩妝保養指南：選購比較、使用教學與成分知識，由編輯獨立撰寫，幫你買之前先避開雷點。">
     <link rel="canonical" href="https://www.theglowmakeup.org/about.html">
     <meta property="og:title" content="關於我們 | Glow Makeup">
-    <meta property="og:description" content="Glow Makeup（美妝生活誌）是寫給台灣讀者的彩妝保養指南：選購比較、使用教學與成分知識，由編輯獨立撰寫，幫你買之前先避開雷點。">
+    <meta property="og:description" content="Glow Makeup是寫給台灣讀者的彩妝保養指南：選購比較、使用教學與成分知識，由編輯獨立撰寫，幫你買之前先避開雷點。">
     <meta property="og:image" content="https://www.theglowmakeup.org/assets/og-share.jpg">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
-    <meta property="og:image:alt" content="Glow Makeup. 美妝生活誌">
+    <meta property="og:image:alt" content="Glow Makeup">
     <meta property="og:type" content="website">
     <link rel="icon" href="/favicon.ico" sizes="48x48">
     <link rel="icon" type="image/png" href="/favicon-192.png" sizes="192x192">
@@ -41,7 +41,13 @@
             </div>
 
             <nav id="desktop-nav" class="hidden lg:flex items-center gap-8 text-xl font-bold h-full">
-                <!-- Dynamically populated from site-data.json -->
+                <!-- 基本選單；script.js 載入 site-data.json 後會換成完整的下拉選單 -->
+                <a href="news.html" class="nav-link hover:text-[#f2a7b5] h-full flex items-center">最新情報</a>
+                <a href="skincare-blog.html?category=%E6%B4%BB%E5%8B%95" class="nav-link hover:text-[#f2a7b5] h-full flex items-center">活動快訊 &#x25BE;</a>
+                <a href="board-landing.html" class="nav-link hover:text-[#f2a7b5] h-full flex items-center">專櫃美妝 &#x25BE;</a>
+                <a href="drugstore-beauty.html" class="nav-link hover:text-[#f2a7b5] h-full flex items-center">開架美妝 &#x25BE;</a>
+                <a href="review-landing.html" class="nav-link hover:text-[#f2a7b5] h-full flex items-center">精選評比 &#x25BE;</a>
+                <a href="skincare-blog.html" class="nav-link hover:text-[#f2a7b5] h-full flex items-center">美妝文章專欄 &#x25BE;</a>
             </nav>
 
             <div class="flex items-center gap-6">
@@ -65,7 +71,12 @@
             <button id="mobileMenuClose" class="mobile-nav-close" aria-label="關閉選單">&times;</button>
         </div>
         <nav id="mobile-nav-list" class="mobile-nav-list">
-            <!-- Dynamically populated from site-data.json -->
+            <a href="news.html" class="mobile-nav-link">最新情報</a>
+            <a href="skincare-blog.html?category=%E6%B4%BB%E5%8B%95" class="mobile-nav-link">活動快訊</a>
+            <a href="board-landing.html" class="mobile-nav-link">專櫃美妝</a>
+            <a href="drugstore-beauty.html" class="mobile-nav-link">開架美妝</a>
+            <a href="review-landing.html" class="mobile-nav-link">精選評比</a>
+            <a href="skincare-blog.html" class="mobile-nav-link">美妝文章專欄</a>
         </nav>
     </aside>
 
@@ -94,9 +105,9 @@
             </div>
             <!-- Stats overlapping -->
             <div class="max-w-4xl mx-auto -mt-16 md:-mt-20 grid grid-cols-3 gap-3 md:gap-6 relative">
-                <div class="gm-card p-5 md:p-7 text-center"><div class="text-3xl md:text-5xl font-black text-[#2d2d2d]">85<span class="text-[#f2a7b5]">+</span></div><div class="mt-1 text-sm md:text-base font-bold text-gray-500">篇美妝文章</div></div>
-                <div class="gm-card p-5 md:p-7 text-center"><div class="text-3xl md:text-5xl font-black text-[#2d2d2d]">370<span class="text-[#f2a7b5]">+</span></div><div class="mt-1 text-sm md:text-base font-bold text-gray-500">款商品評比</div></div>
-                <div class="gm-card p-5 md:p-7 text-center"><div class="text-3xl md:text-5xl font-black text-[#2d2d2d]">40<span class="text-[#f2a7b5]">+</span></div><div class="mt-1 text-sm md:text-base font-bold text-gray-500">個彩妝保養類別</div></div>
+                <div class="gm-card p-5 md:p-7 text-center"><div class="text-3xl md:text-5xl font-black text-[#2d2d2d]">90<span class="text-[#f2a7b5]">+</span></div><div class="mt-1 text-sm md:text-base font-bold text-gray-500">篇美妝文章</div></div>
+                <div class="gm-card p-5 md:p-7 text-center"><div class="text-3xl md:text-5xl font-black text-[#2d2d2d]">270<span class="text-[#f2a7b5]">+</span></div><div class="mt-1 text-sm md:text-base font-bold text-gray-500">款有評分的商品</div></div>
+                <div class="gm-card p-5 md:p-7 text-center"><div class="text-3xl md:text-5xl font-black text-[#2d2d2d]">35<span class="text-[#f2a7b5]">+</span></div><div class="mt-1 text-sm md:text-base font-bold text-gray-500">個有評分的商品類別</div></div>
             </div>
         </section>
 
@@ -174,7 +185,7 @@
             <ul class="md:col-span-3 space-y-4">
                 <li class="gm-card p-6 flex gap-4"><span class="gm-check" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#c4677a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg></span><div><h3 class="font-black text-lg mb-1">獨立</h3><p class="text-gray-600 leading-relaxed">不接受品牌付費指定排名或改寫評價，推薦結果不受廣告影響。</p></div></li>
                 <li class="gm-card p-6 flex gap-4"><span class="gm-check" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#c4677a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg></span><div><h3 class="font-black text-lg mb-1">優缺點都寫</h3><p class="text-gray-600 leading-relaxed">每款產品都會標出限制與可能踩雷的地方。</p></div></li>
-                <li class="gm-card p-6 flex gap-4"><span class="gm-check" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#c4677a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg></span><div><h3 class="font-black text-lg mb-1">透明的評分方式</h3><p class="text-gray-600 leading-relaxed">商品分數依固定指標（保濕度、持妝度、顯色度等）彙整公開使用回饋計算，排除業配與廣告內容，以工具輔助分類並由編輯檢查。分數是比較用的參考，不是唯一答案。</p></div></li>
+                <li class="gm-card p-6 flex gap-4"><span class="gm-check" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#c4677a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg></span><div><h3 class="font-black text-lg mb-1">透明的評分方式</h3><p class="text-gray-600 leading-relaxed">商品分數依固定指標（保濕度、持妝度、顯色度等）彙整公開使用回饋計算，排除業配與廣告內容，由 AI 協助分類評論、固定公式算分，並由編輯檢查結果。分數是比較用的參考，不是唯一答案。<a href="editorial-team.html#scoring" class="text-[#c4677a] font-bold hover:underline">評分怎麼算</a></p></div></li>
                 <li class="gm-card p-6 flex gap-4"><span class="gm-check" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#c4677a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg></span><div><h3 class="font-black text-lg mb-1">健康資訊僅供參考</h3><p class="text-gray-600 leading-relaxed">不構成醫療建議；敏感、過敏或有皮膚疾病時，請諮詢皮膚科醫師。</p></div></li>
             </ul>
         </section>
@@ -185,7 +196,7 @@
                 <div class="grid md:grid-cols-2 gap-8 md:gap-12 mb-10">
                     <div>
                         <h2 class="font-black text-xl mb-3">廣告與網站經營</h2>
-                        <p class="text-gray-700 leading-relaxed">Glow Makeup 由編輯團隊獨立經營，透過 Google AdSense 刊登廣告來維持營運。廣告由 Google 自動投放，與內容推薦無關。個人資料與 Cookie 的使用方式，請見<a href="privacy-policy.html" class="text-[#c4677a] font-bold hover:underline">安全政策</a>。</p>
+                        <p class="text-gray-700 leading-relaxed">Glow Makeup 由編輯團隊獨立經營，透過 Google AdSense 刊登廣告來維持營運。廣告由 Google 自動投放，與內容推薦無關。部分商品連結是聯盟行銷連結，透過連結購買時，本站可能獲得佣金，不會增加你的購買價格，也不影響評分與推薦。個人資料與 Cookie 的使用方式，請見<a href="privacy-policy.html" class="text-[#c4677a] font-bold hover:underline">隱私權政策</a>。</p>
                     </div>
                     <div>
                         <h2 class="font-black text-xl mb-3">更正與聯絡</h2>
@@ -206,11 +217,11 @@
             <a href="about.html" class="text-gray-500 font-bold hover:text-[#f2a7b5] transition-colors">關於我們</a>
             <a href="editorial-team.html" class="text-gray-500 font-bold hover:text-[#f2a7b5] transition-colors">編輯團隊</a>
             <a href="terms.html" class="text-gray-500 font-bold hover:text-[#f2a7b5] transition-colors">服務條款與免責聲明</a>
-            <a href="privacy-policy.html" class="text-gray-500 font-bold hover:text-[#f2a7b5] transition-colors">安全政策</a>
+            <a href="privacy-policy.html" class="text-gray-500 font-bold hover:text-[#f2a7b5] transition-colors">隱私權政策</a>
         </div>
-        <p class="text-gray-400 text-sm">© 2026 美妝生活誌 - 妳的最美應援團</p>
+        <p class="text-gray-400 text-sm">© 2026 Glow Makeup - 妳的最美應援團</p>
     </footer>
 
-    <script src="script.js?v=384"></script>
+    <script src="script.js?v=385"></script>
 </body>
 </html>
