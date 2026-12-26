@@ -83,7 +83,8 @@ function renderItemHtml(template, item, subcategoryName, scoreEntry) {
     const title = `${fullName} | Glow Makeup`;
     // 跟 CSR 的 seoDesc 用同一句，兩邊要一起改
     const desc = `${fullName} — Glow Makeup 真實社群評分與網友評價重點，購物不踩雷。`;
-    const canonical = `${SITE}/item-detail.html?item=${encodeURIComponent(item.name)}&from=board`;
+    // 不帶 from：from 只決定返回哪個選單，同一款商品只有一個正式網址
+    const canonical = `${SITE}/item-detail.html?item=${encodeURIComponent(item.name)}`;
     const image = absoluteImage(item.image || item.img);
 
     const crumbs = [

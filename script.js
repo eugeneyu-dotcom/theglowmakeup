@@ -1237,7 +1237,7 @@ async function getSiteData() {
     if (!siteDataPromise) {
         siteDataPromise = (async () => {
             try {
-                const response = await fetch('site-data.json?v=52');
+                const response = await fetch('site-data.json?v=53');
                 siteDataCache = await response.json();
                 return siteDataCache;
             } catch (err) {
