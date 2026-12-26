@@ -147,6 +147,17 @@ nav {
     color: var(--text);
 }
 
+/* 手機頁首：logo、搜尋框、選單鈕同一列，搜尋框跟著螢幕寬度縮，避免把選單鈕擠出畫面。
+   220px = 左右留白 32 + logo 約 122 + 間距 24 + 選單鈕 36，再留一點餘裕 */
+@media (max-width: 767px) {
+    .search-container {
+        width: min(200px, calc(100vw - 220px));
+        padding: 10px 12px;
+    }
+    .search-container:focus-within { width: min(280px, calc(100vw - 220px)); }
+    .search-input { margin-left: 6px; min-width: 0; }
+}
+
 /* Animations */
 @keyframes marquee { 0% { transform: translateX(100%); } 100% { transform: translateX(-100%); } }
 .animate-marquee { display: inline-block; white-space: nowrap; animation: marquee 30s linear infinite; }
