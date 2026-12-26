@@ -206,7 +206,7 @@ module.exports = async (req, res) => {
             // canonical / og:url 必須一併改成指向自己或整個拿掉。
             // 變成「已檢索但未建立索引」的雜訊）。頁面內容是「找不到此商品」那一整組畫面。
             res.setHeader('Cache-Control', 'public, max-age=0, s-maxage=60, stale-while-revalidate=600');
-            res.status(404).send(await render(template, ['affiliate-note', 'product-url', 'product-momo-url', 'ingredients-section', 'related-section', 'review-summary-section']));
+            res.status(404).send(await render(template, ['affiliate-note', 'product-url', 'product-url-2', 'product-momo-url', 'ingredients-section', 'related-section', 'review-summary-section']));
             return;
         }
 
@@ -230,7 +230,7 @@ module.exports = async (req, res) => {
         res.setHeader('Cache-Control', 'public, max-age=0, s-maxage=3600, stale-while-revalidate=86400');
         res.status(200).send(await render(
             renderItemHtml(template, hit.item, hit.subcategoryName, scoreEntry),
-            ['product-message', 'product-url', 'product-momo-url', 'ingredients-section']));
+            ['product-message', 'product-url', 'product-url-2', 'product-momo-url', 'ingredients-section']));
     } catch (err) {
         try {
             res.setHeader('Content-Type', 'text/html; charset=utf-8');

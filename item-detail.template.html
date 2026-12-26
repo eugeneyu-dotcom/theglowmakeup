@@ -144,6 +144,10 @@
                                 <a id="product-url" target="_blank" rel="noopener" class="hidden inline-block px-9 py-4.5 bg-[#f2a7b5] text-white font-black rounded-full hover:bg-[#d88a99] transition-all hover:-translate-y-0.5 shadow-[0_6px_20px_rgba(242,167,181,0.3)] text-center text-base tracking-wider">
                                     前往官方看更多
                                 </a>
+                                <!-- 一個品項在官網分成兩款時的第二顆按鈕（2026-12-27）：site-data.json 有填 url2 才顯示，文字用 url_label／url2_label -->
+                                <a id="product-url-2" target="_blank" rel="noopener" class="hidden inline-block px-9 py-4.5 bg-[#f2a7b5] text-white font-black rounded-full hover:bg-[#d88a99] transition-all hover:-translate-y-0.5 shadow-[0_6px_20px_rgba(242,167,181,0.3)] text-center text-base tracking-wider">
+                                    前往官方看更多
+                                </a>
                                 <!-- momo 點點賺推廣連結（2026-12-15）：site-data.json 有填 momo_url 的商品才顯示 -->
                                 <a id="product-momo-url" target="_blank" rel="sponsored nofollow noopener" class="hidden inline-block px-9 py-4.5 bg-white text-[#f2a7b5] border-2 border-[#f2a7b5] font-black rounded-full hover:bg-[#f2a7b5] hover:text-white transition-all hover:-translate-y-0.5 text-center text-base tracking-wider">
                                     到 momo 購買
@@ -206,7 +210,7 @@
     </footer>
 
     <!-- Scripts -->
-    <script src="script.js?v=387"></script>
+    <script src="script.js?v=388"></script>
     <script>
         // Global State & Setup
         // 成分資訊：ingredients-data.json 存各品項查證過的真實 INCI 成分表，
@@ -329,7 +333,7 @@
         window.SCORES_DATA = {};
         async function loadScoresData() {
             try {
-                const res = await fetch('scores-data.json?v=53');
+                const res = await fetch('scores-data.json?v=54');
                 window.SCORES_DATA = await res.json();
             } catch (e) {
                 console.error('scores-data.json 載入失敗', e);
@@ -364,7 +368,7 @@
 
             try {
                 await Promise.all([loadScoresData(), loadIngredientsData()]);
-                const response = await fetch('site-data.json?v=54');
+                const response = await fetch('site-data.json?v=55');
                 const data = await response.json();
 
                 let targetItem = null;
@@ -395,6 +399,7 @@
                     document.getElementById('product-message').classList.remove('hidden');
                     document.getElementById('product-hashtags').innerHTML = '';
                     document.getElementById('product-url')?.classList.add('hidden');
+                    document.getElementById('product-url-2')?.classList.add('hidden');
                     document.getElementById('affiliate-note')?.classList.add('hidden');
                     document.getElementById('panel-title').textContent = '';
                     document.getElementById('panel-desc').textContent = '';
@@ -413,7 +418,14 @@
                 if (targetItem.url) {
                     const urlBtn = document.getElementById('product-url');
                     urlBtn.href = targetItem.url;
+                    if (targetItem.url_label) urlBtn.textContent = targetItem.url_label;
                     urlBtn.classList.remove('hidden');
+                }
+                if (targetItem.url2) {
+                    const urlBtn2 = document.getElementById('product-url-2');
+                    urlBtn2.href = targetItem.url2;
+                    if (targetItem.url2_label) urlBtn2.textContent = targetItem.url2_label;
+                    urlBtn2.classList.remove('hidden');
                 }
                 if (targetItem.momo_url) {
                     const momoBtn = document.getElementById('product-momo-url');

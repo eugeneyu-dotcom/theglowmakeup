@@ -15,7 +15,8 @@ def add(url, where):
 
 for sub, d in json.load(open("site-data.json", encoding="utf-8"))["subcategoryDetails"].items():
     for it in d.get("items", []):
-        add((it.get("url") or "").strip(), f"商品 {sub}/{it['brand']} {it['name']}")
+        for key in ("url", "url2"):
+            add((it.get(key) or "").strip(), f"商品 {sub}/{it['brand']} {it['name']}")
 def walk(o, name):
     if isinstance(o, dict):
         name = o.get("id") or o.get("name") or name
