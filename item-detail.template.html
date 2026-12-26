@@ -19,7 +19,7 @@
     <link rel="canonical" id="canonical-link" href="https://www.theglowmakeup.org/board-landing.html">
     <meta property="og:url" id="og-url" content="https://www.theglowmakeup.org/">
     <script id="canonical-early">/* 在 HTML 解析當下就把 canonical 指向自己，不等 JSON 載入；避免 Googlebot 讀到指向列表頁的錯誤 canonical */
-    (function(){try{var v=new URLSearchParams(location.search).get('item');if(v){var u='https://www.theglowmakeup.org/item-detail.html?item='+encodeURIComponent(v);document.getElementById("canonical-link").href=u;var o=document.getElementById("og-url");if(o)o.setAttribute("content",u);}}catch(e){}})();</script>
+    (function(){try{var v=new URLSearchParams(location.search).get('item');if(v){var u='https://www.theglowmakeup.org/item-detail.html?item='+encodeURIComponent(v)+'&from=board';document.getElementById("canonical-link").href=u;var o=document.getElementById("og-url");if(o)o.setAttribute("content",u);}}catch(e){}})();</script>
     <meta name="description" id="meta-description" content="Glow Makeup 真實社群美妝評分與心得彙整。">
     <!-- AdSense「缺乏價值的內容」改善：商品／分類範本頁內容稀少，先不讓 Google 索引，但保留連結可追蹤（2026-12-08） -->
     <meta name="robots" content="noindex,follow">
@@ -430,8 +430,8 @@
                 // 也跟 api/item-detail.js 伺服器端輸出的值一致
                 const ogImgSrc = targetItem.image || targetItem.img || '';
                 document.getElementById('og-image')?.setAttribute('content', ogImgSrc ? new URL(ogImgSrc, 'https://www.theglowmakeup.org/').href : '');
-                document.getElementById('canonical-link')?.setAttribute('href', `https://www.theglowmakeup.org/item-detail.html?item=${encodeURIComponent(targetItem.name)}`);
-                (function(){var el=document.getElementById('breadcrumb-jsonld');if(!el)return;var L=[['首頁','https://www.theglowmakeup.org/'],['專櫃美妝','https://www.theglowmakeup.org/board-landing.html']].concat(belongingSubcategoryName?[[belongingSubcategoryName,'https://www.theglowmakeup.org/detail.html?sub='+encodeURIComponent(belongingSubcategoryName)+'&from=board']]:[]).concat([[targetItem.name,'https://www.theglowmakeup.org/item-detail.html?item='+encodeURIComponent(targetItem.name)]]);el.textContent=JSON.stringify({'@context':'https://schema.org','@type':'BreadcrumbList',itemListElement:L.map(function(x,i){return {'@type':'ListItem',position:i+1,name:x[0],item:x[1]};})});})();
+                document.getElementById('canonical-link')?.setAttribute('href', `https://www.theglowmakeup.org/item-detail.html?item=${encodeURIComponent(targetItem.name)}&from=board`);
+                (function(){var el=document.getElementById('breadcrumb-jsonld');if(!el)return;var L=[['首頁','https://www.theglowmakeup.org/'],['專櫃美妝','https://www.theglowmakeup.org/board-landing.html']].concat(belongingSubcategoryName?[[belongingSubcategoryName,'https://www.theglowmakeup.org/detail.html?sub='+encodeURIComponent(belongingSubcategoryName)+'&from=board']]:[]).concat([[targetItem.name,'https://www.theglowmakeup.org/item-detail.html?item='+encodeURIComponent(targetItem.name)+'&from=board']]);el.textContent=JSON.stringify({'@context':'https://schema.org','@type':'BreadcrumbList',itemListElement:L.map(function(x,i){return {'@type':'ListItem',position:i+1,name:x[0],item:x[1]};})});})();
 
                 // 成分資訊（沒有查證過的成分資料就整塊隱藏，見 function 內判斷）
                 renderIngredientsSection(targetItem);
@@ -457,7 +457,7 @@
                             ? new URL(targetItem.image || targetItem.img, 'https://www.theglowmakeup.org/').href
                             : undefined,
                         brand: { '@type': 'Brand', name: targetItem.brand },
-                        url: `https://www.theglowmakeup.org/item-detail.html?item=${encodeURIComponent(targetItem.name)}`,
+                        url: `https://www.theglowmakeup.org/item-detail.html?item=${encodeURIComponent(targetItem.name)}&from=board`,
                     };
                     if (scoreEntry && scoreEntry.composite != null && scoreEntry.mentions) {
                         productSchema.aggregateRating = {

@@ -83,8 +83,9 @@ function renderItemHtml(template, item, subcategoryName, scoreEntry) {
     const title = `${fullName} | Glow Makeup`;
     // 跟 CSR 的 seoDesc 用同一句，兩邊要一起改
     const desc = `${fullName} — Glow Makeup 真實社群評分與網友評價重點，購物不踩雷。`;
-    // 不帶 from：from 只決定返回哪個選單，同一款商品只有一個正式網址
-    const canonical = `${SITE}/item-detail.html?item=${encodeURIComponent(item.name)}`;
+    // 正式網址一律用 from=board，跟範本、sitemap 產生器與站內連結一致（from=review 也指回這裡）。
+    // 要拿掉 from 的話，這些地方要一起改並加 301（2026-12-27 還原）
+    const canonical = `${SITE}/item-detail.html?item=${encodeURIComponent(item.name)}&from=board`;
     const image = absoluteImage(item.image || item.img);
 
     const crumbs = [
