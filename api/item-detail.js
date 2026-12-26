@@ -77,6 +77,18 @@ function absoluteImage(raw) {
     }
 }
 
+// 部分文案含官網 HTML 標籤，跟 item-detail.template.html 的 cleanDesc 同一套清理規則，兩邊要一起改
+function cleanDesc(raw) {
+    return String(raw || '')
+        .replace(/<br\s*\/?>/gi, '\n')
+        .replace(/<\/p>/gi, '\n\n')
+        .replace(/<[^>]+>/g, '')
+        .replace(/<[a-zA-Z!/][^<]*$/, '')
+        .replace(/\.{3,}\s*$/, '')
+        .replace(/\n{3,}/g, '\n\n')
+        .trim();
+}
+
 function renderItemHtml(template, item, subcategoryName, scoreEntry) {
     const fullName = `${item.brand} ${item.name}`;
     const title = `${fullName} | Glow Makeup`;
@@ -170,9 +182,7 @@ function renderItemHtml(template, item, subcategoryName, scoreEntry) {
     );
 
     // 可見內容：品牌、商品名（H1）、商品圖、產品特點。
-    // 商品特點只寫 site-data.json 真的有的 desc（已確認 304 個品項全部都有自己的一段），
-    // 刻意不複製 CSR 那組「沒有 desc 時才用」的樣板文字——那段在 304 頁會一模一樣，
-    // 對搜尋引擎是重複內容，留給 CSR 當保險就好。
+    // 商品特點只寫 site-data.json 真的有的專屬 desc；沒有的話整塊維持 hidden，不放套版文字。
     swap(
         '<span id="product-brand" class="text-base font-black tracking-widest text-[#f2a7b5] uppercase mb-3 block">品牌名稱</span>',
         `<span id="product-brand" class="text-base font-black tracking-widest text-[#f2a7b5] uppercase mb-3 block">${escapeHtml(item.brand)}</span>`
@@ -187,10 +197,12 @@ function renderItemHtml(template, item, subcategoryName, scoreEntry) {
             `id="product-image" src="${escapeHtml(item.image || item.img)}" alt="${escapeHtml(fullName)}"`
         );
     }
-    if ((item.desc || '').trim()) {
+    const featureText = cleanDesc(item.desc);
+    if (featureText) {
+        swap('<div id="product-features" class="hidden mb-8', '<div id="product-features" class="mb-8');
         swap(
-            '<p id="product-description" class="text-base text-gray-700 leading-relaxed font-bold">載入中...</p>',
-            `<p id="product-description" class="text-base text-gray-700 leading-relaxed font-bold">${escapeHtml(item.desc)}</p>`
+            '<p id="product-description" class="text-base text-gray-700 leading-relaxed font-bold"></p>',
+            `<p id="product-description" class="text-base text-gray-700 leading-relaxed font-bold whitespace-pre-line">${escapeHtml(featureText)}</p>`
         );
     }
 

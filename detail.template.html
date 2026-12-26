@@ -163,119 +163,8 @@
         <p class="text-gray-400 text-sm">© 2026 美妝生活誌 - 妳的最美應援團</p>
     </footer>
 
-    <script src="script.js?v=381"></script>
+    <script src="script.js?v=382"></script>
     <script>
-        const indicatorDescriptions = {
-            // 底妝 / 彩妝
-            "遮瑕力": "有效修飾斑點與局部瑕疵，呈現自然無瑕膚質。",
-            "保濕度": "深層補水並維持水油平衡，遠離乾燥脫皮與緊繃。",
-            "控油力": "長效吸附多餘油脂，維持清爽不泛油光的細緻妝容。",
-            "持妝度": "抗摩擦、防暗沉，由早到晚維持剛完妝般的完美狀態。",
-            "輕透度": "質地輕盈無負擔，讓肌膚自在呼吸，展現偽素顏光澤。",
-            "厚重度": "評估妝感薄透或粉感明顯程度，幫助精確掌握用量。",
-            "服貼度": "完美融入肌膚紋理，不卡粉、不浮粉，如第二層肌膚般貼合。",
-            "防水抗汗": "耐水耐汗配方，即使面對高溫濕熱環境依然不易脫妝。",
-            "光澤度": "呈現細緻透亮的水光或緞光感，立顯飽滿好氣色。",
-            "成膜度": "快速形成鎖水保護膜，提升妝容持久度與抗轉移力。",
-            "暗沉度": "評估產品經時間推移後膚色的持久白皙度，不易發灰。",
-            "粉質細膩度": "極致微細粉體，服貼不顯毛孔，打造陶瓷般平滑肌。",
-            "修飾毛孔": "瞬間隱形粗大毛孔，平滑肌膚紋理，呈現微焦濾鏡感。",
-            "提亮效果": "自然提亮暗沉部位，喚醒肌膚健康光采。",
-            "顯色度": "飽滿色彩一筆即現，色彩與瓶身呈現高度一致。",
-            "持久度": "長效鎖色不褪色，整日維持迷人迷漾色彩。",
-            "粉質細緻": "極細粉末觸感絲滑，輕盈貼合無負擔。",
-            "暈染度": "延展性極佳，好推開、不結塊，輕鬆暈染出自然層次。",
-            "修飾膚色": "智能修正蠟黃、泛紅等膚色不均，打底更完美。",
-            "隱形毛孔": "修飾凹凸毛孔與細紋，打造平滑絲絨的妝前肌底。",
-            "後續持妝力": "提升後續底妝抓地力，使粉底更加服貼且不易脫落。",
-            "防曬力": "高規格防曬防護，有效阻隔 UVA/UVB 對肌膚的傷害。",
-            "清爽度": "水感輕盈質地，快速吸收不黏膩，零存在感防護。",
-            "泛白程度": "零泛白、無面具感，完美融合所有膚色。",
-            "成膜速度": "擦拭後瞬效成膜，不影響後續上妝速度。",
-            "光澤自然度": "彷彿由內而外散發的微光感，不顯油光、極具高級感。",
-            "噴頭細緻度": "極細密水霧均勻灑落，不易結成水珠破壞妝容。",
-            "滑順度": "絲滑觸感一筆流暢到底，拉畫眼線或眉毛不拉扯眼周。",
-            "抗汗抗水": "頑固防水防汗，夏日戶外也不必擔心眉毛消失。",
-            "防暈染": "強效抗油抗汗防摩擦，遠離熊貓眼尷尬。",
-            "濃密度": "睫毛瞬間濃密豐盈，打造根根分明的電眼效果。",
-            "纖長度": "魔術般延伸睫毛長度，展現自然捲翹延伸感。",
-            "捲翹持久": "強效定型配方，睫毛整天飛翹不塌陷。",
-            "眼影/眼影盤": "眼影好上色且層次豐富，打造深邃大眼。",
-            "飛粉程度": "粉質抓色力佳，塗抹時不易掉落眼周沾染妝容。",
-            "保濕滋潤度": "富含滋養精華，深度撫平乾燥，雙唇水亮有彈性。",
-            "好卸除度": "溫和眼唇卸妝液即可輕鬆卸淨，不易殘留色素。",
-            "修飾唇紋": "瞬效填補乾燥唇紋，打造飽滿豐盈嘟嘟唇。",
-            "不黏膩感": "清爽不黏雙唇，微風吹拂也不黏髮絲的舒適體驗。",
-            
-            // 保養
-            "清潔力": "溫和而深層洗淨毛孔髒污與殘留彩妝，帶走多餘油脂。",
-            "起泡容易度": "加水即起豐盈綿密泡沫，減少摩擦帶給肌膚的負擔。",
-            "洗後保濕度": "洗後肌膚水潤不緊繃，維持健康的角質屏障。",
-            "溫和度": "極致親膚溫和配方，敏感肌與脆弱肌膚亦可安心使用。",
-            "使用後平滑度": "溫和去除老廢角質，肌膚恢復如水煮蛋般柔嫩細緻。",
-            "乳化速度": "遇水秒乳化，不殘留油脂、不易致粉刺，深層淨透。",
-            "洗後清爽度": "清爽不殘留油膜，肌膚大口呼吸，展現透亮感。",
-            "溫和不熏眼": "眼周友善配方，敏感眼周與戴隱形眼鏡者皆不熏眼。",
-            "使用後保濕度": "潔膚同時導入水潤精華，洗後水嫩飽滿。",
-            "不油膩感": "清爽水油平衡，卸後只留保濕不留負擔。",
-            "柔軟度": "觸感極致輕柔，減少與脆弱肌膚的摩擦傷害。",
-            "不起棉絮": "結構緊密耐拉扯，使用時不掉屑、不脫絮。",
-            "吸水力": "優秀的抓水與釋水效能，使擦拭潔膚過程更有效率。",
-            "吸收速度": "輕拍瞬間滲透肌底，開啟肌膚後續保養通道。",
-            "清爽不黏膩": "極佳的清爽質地，即刻吸收，肌膚零負擔。",
-            "保濕潤澤": "深度潤澤荒乾肌，肌膚展現飽滿彈潤的健康光采。",
-            "修護力": "強化肌膚防禦屏障，舒緩不穩定與敏弱泛紅狀況。",
-            "鎖水力": "築起隱形保水屏障，牢牢鎖住水分，持續長效滋養。",
-            "改善膚況": "全面優化膚質，使肌膚更加透亮、平滑且充滿活力。",
-            "不長肉芽": "輕盈好吸收，提供眼周貼心保濕，不形成負擔。",
-            "改善細紋": "有效淡化乾紋與表情紋，重現緊緻平滑的雙眸。",
-            "精華液吸收度": "面膜材質與精華完美契合，高效導入不浪費一滴養分。",
-            
-            // 工具
-            "刷毛柔軟度": "嚴選親膚毛質，觸感如羽毛般輕柔，不刺臉。",
-            "不吃粉程度": "特殊毛流設計，節省粉底用量，將底妝高效釋放於臉部。",
-            "無刷痕度": "輕鬆刷出均勻薄透底妝，告別惱人線條與刷痕。",
-            "好清洗度": "毛質耐洗不易變形，髒污快洗易淨，延長工具壽命。",
-            "抓粉力": "優異的抓粉效能，釋粉均勻，妝色更加均勻自然。",
-            "暈染均勻度": "輕鬆暈散交界線，打造自然無邊界的漸層彩妝。",
-            "拍勻度": "輕彈即可快速拍出均勻服貼的精緻底妝。",
-            "耐用度": "材質強韌有彈性，經得起反覆清洗與日常拍打使用。",
-            "細部描繪度": "筆觸精準細緻，輕鬆勾勒眼尾、眉峰等細節處。",
-            "刷毛彈性": "毛流軟硬適中，回彈力佳，控筆更加精準自如。",
-            "線條流暢度": "出水或筆觸流暢無阻，不卡頓，新手也能畫出完美弧線。",
-            "眼型貼合度": "符合亞洲人眼型弧度設計，一夾完美貼合睫毛根部。",
-            "不夾眼皮": "安全護墊設計，完美防護，告別拉扯與肉痛。",
-            "捲翹持久度": "輕夾即可展現完美太陽花捲翹，定型持久不塌。",
-            "自然度": "仿真毛流排列設計，與真睫毛完美交織，宛若天生。",
-            "梗的柔軟度": "超輕軟隱形梗，配戴舒適無異物感，整天不撐眼。",
-            "重複使用率": "材質柔韌耐洗，經適當清潔可重複多次配戴，CP值高。",
-            "線條描繪度": "扁平精密刷頭，輕鬆勾勒精緻唇峰與唇廓線條。",
-            "均勻度": "上色均勻滑順，不留筆刷紋理，暈染出飽滿色澤。",
-            
-            // 香氛
-            "香氣持久度": "長效留香配方，讓迷人氣息伴隨一整天。",
-            "前中後調層次": "隨時間自然蛻變的嗅覺樂章，展現多層次的香氣魅力。",
-            "擴香度": "優雅展現迷人氣場而不打擾旁人的完美擴散力。",
-            "不暈香程度": "氣味柔和自然，即使在密閉空間也舒適不致暈眩。"
-        };
-
-        const categoryKnowledge = {
-            "粉底液": [
-                { title: "✨ 完美色號與質地挑選法", content: "選色時建議塗抹於下巴與頸部交界處，在自然光下觀察最無分界感的色號即為完美色。乾性肌膚建議搭配高保濕妝前乳，油性肌膚則推薦以粉底刷少量多次疊加。" },
-                { title: "⏱️ 上妝工具的妝效差異", content: "使用美妝蛋上妝能呈現薄透保濕的水光感；若想達到高遮瑕的精緻霧面妝效，使用傳統扁平或圓頭粉底刷以逆毛孔方向輕刷，能達到最棒的拋光隱形效果。" }
-            ],
-            "遮瑕膏": [
-                { title: "🎨 輕薄不卡紋的遮瑕手法", content: "遮瑕膏應少量多次使用。眼下暗沉或黑眼圈建議選擇微橘色調的遮瑕進行校色，再疊加與膚色相近的色號。切忌直接塗抹在眼下細紋處，應在邊緣處推開。" }
-            ]
-        };
-
-        function getCategoryKnowledge(subName) {
-            return categoryKnowledge[subName] || [
-                { title: `✨ 專業 ${subName} 挑選心法`, content: `挑選 ${subName} 時，建議深入評估質地、觸感與個人膚質的契合度。新手推薦從溫和配方或經典明星款入手，並注意保存期限與衛生清潔。` },
-                { title: `💡 專家級 ${subName} 搭配技巧`, content: `在使用 ${subName} 時，建議搭配相應護膚打底或專業輔助工具，以循序漸進的塗抹方式疊加，可顯著提升使用效果並降低肌膚負擔。` }
-            ];
-        }
-
         // 真實評分資料（來自 AI_Scores.csv → scores-data.json）
         window.SCORES_DATA = {};
         async function loadScoresData() {
@@ -306,9 +195,6 @@
         function renderTopDashboard(sub, details) {
             const dashboardContainer = document.getElementById('top-dashboard');
             if (!dashboardContainer) return;
-            let tags = ["社群推薦", "成分溫和"];
-            const kPoints = getCategoryKnowledge(sub);
-
             // 真實統計：這個子分類已評分品項的累積提及則數與平均綜合分（沒資料就誠實顯示，不捏造數字）
             const items = (details && details.items) || [];
             const entries = items.map(it => getItemEntry(it)).filter(e => e && e.composite != null);
@@ -322,20 +208,32 @@
                 </div>
             ` : '';
 
+            // 右欄：這個分類綜合分最高的 3 款（至少 5 則討論才列入），優點取自該商品分數最高的指標
+            const top = items.map(it => ({ it, e: getItemEntry(it) }))
+                .filter(x => x.e && x.e.composite != null && (x.e.mentions || 0) >= 5)
+                .sort((a, b) => (b.e.composite - a.e.composite) || (b.e.mentions - a.e.mentions)).slice(0, 3);
+            const topBlock = top.length ? `
+                    <div class="flex flex-col gap-4 justify-center">
+                        <p class="text-xl font-black text-[#2d2d2d]">🏆 ${sub}綜合分最高的 ${top.length} 款</p>
+                        ${top.map(({ it, e }) => {
+                            const best = topIndicators(e, 2)
+                                .map(([n, s]) => `${n} ${s.toFixed(1)}`).join('、');
+                            return `<a href="item-detail.html?item=${encodeURIComponent(it.name)}&from=board" class="p-4 bg-white/95 rounded-2xl border border-[#f2a7b5]/20 hover:border-[#f2a7b5] transition-colors block">
+                                <span class="flex justify-between gap-3"><span class="text-base font-black">${it.brand} ${it.name}</span><span class="text-[#e05a47] font-black text-sm whitespace-nowrap">★ ${e.composite.toFixed(1)}</span></span>
+                                <span class="text-xs text-gray-600 block mt-1">${e.mentions} 則討論${best ? `，網友最滿意：${best}` : ''}</span></a>`;
+                        }).join('')}
+                    </div>` : '';
+
             dashboardContainer.innerHTML = `
-                <div class="relative z-10 grid grid-cols-1 lg:grid-cols-2 gap-10">
+                <div class="relative z-10 grid grid-cols-1 ${topBlock ? 'lg:grid-cols-2' : ''} gap-10">
                     <div class="flex flex-col justify-between gap-6">
                         <div>
                             <div class="flex items-center gap-3 mb-4"><span class="text-3xl">📈</span><p class="brand-logo text-2xl font-black italic text-[#2d2d2d]">Glow Makeup 社群評分總覽</p></div>
-                            <div class="flex flex-wrap gap-2 mb-6">${tags.map(t => `<span class="px-3.5 py-1.5 bg-[#2d2d2d] text-white text-xs font-bold rounded-full">#${t}</span>`).join('')}</div>
-                            <p class="text-gray-600 leading-relaxed text-sm font-bold">「<span class="text-[#f2a7b5]">${sub}</span>」社群真實評論數據彙整。</p>
+                            <p class="text-gray-600 leading-relaxed text-sm font-bold">「<span class="text-[#f2a7b5]">${sub}</span>」收錄 ${items.length} 款專櫃商品，其中 ${entries.length} 款已有網友評分。</p>
                         </div>
                         ${statBlock}
                     </div>
-                    <div class="flex flex-col gap-6 justify-center">
-                        <p class="brand-logo text-xl font-black italic text-[#2d2d2d] flex items-center gap-2"><span>🎓</span> 專家指標</p>
-                        <div class="flex flex-col gap-4">${kPoints.map(point => `<div class="p-6 bg-white/95 rounded-2xl border border-[#f2a7b5]/20"><div class="flex items-center gap-3 mb-2"><span class="text-lg text-[#f2a7b5]">💡</span><span class="text-base font-black">${point.title}</span></div><p class="text-xs text-gray-700 pl-12">${point.content}</p></div>`).join('')}</div>
-                    </div>
+                    ${topBlock}
                 </div>`;
         }
 
@@ -381,7 +279,7 @@
 
             try {
                 await loadScoresData();
-                const response = await fetch('site-data.json?v=50');
+                const response = await fetch('site-data.json?v=51');
                 const data = await response.json();
 
                 const details = data.subcategoryDetails?.[sub];
@@ -595,7 +493,7 @@
                                         </table>
                                     </div>
                                     <div class="text-center text-xl md:text-2xl font-black text-white bg-gradient-to-r from-[#e05a47] to-[#f2a7b5] py-6 px-8 rounded-3xl border-2 border-[#fff]/20 shadow-[0_12px_40px_rgba(224,90,71,0.15)] mt-8 leading-relaxed">
-                                        📊 本頁評鑑資料由 Glow Makeup 爬蟲大數據自動分析 1,200+ 篇社群真實使用心得後產出。點選商品名稱或圖片可查看該商品完整的真實網友心得。
+                                        📊 本頁${sub}評分整理自 ${displayItems.reduce((n, it) => n + (getItemEntry(it)?.mentions || 0), 0).toLocaleString()} 則社群討論。點選商品名稱或圖片可查看該商品完整的真實網友心得。
                                     </div>
                                 `;
                             } else {

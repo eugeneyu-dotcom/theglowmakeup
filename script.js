@@ -1275,7 +1275,7 @@ async function getSiteData() {
     if (!siteDataPromise) {
         siteDataPromise = (async () => {
             try {
-                const response = await fetch('site-data.json?v=50');
+                const response = await fetch('site-data.json?v=51');
                 siteDataCache = await response.json();
                 return siteDataCache;
             } catch (err) {
@@ -1729,7 +1729,7 @@ function renderBattlePicker() {
         const isMine = mine && key === battleKey(mine);
         const isOther = other && key === battleKey(other);
         const site = findSiteItem(siteData, e.subcat, e.brand, e.name) || {};
-        const tags = (site.hashtags || []).slice(0, 3);
+        const tags = topIndicatorNames(e);
         const aka = (site.aka || []).slice(0, 2);
         const stateCls = isMine ? 'border-[#f2a7b5] bg-[#fff9f5]' : isOther ? 'border-gray-100 opacity-50 cursor-not-allowed' : 'border-gray-100 hover:border-[#f2a7b5] hover:shadow-md';
         const badge = isMine ? '<span class="absolute top-2 left-2 text-[10px] font-black bg-[#f2a7b5] text-white px-2 py-0.5 rounded-full">目前選擇</span>'
@@ -1748,6 +1748,17 @@ function renderBattlePicker() {
             </button>`;
     }).join('') || '<p class="col-span-full text-center text-sm text-gray-400 py-10">這個品牌在此分類目前沒有評分商品</p>';
 }
+
+// 商品標籤：由真實評分算出來（3.7 分以上、分數最高的幾項），不用人工填的固定標籤。
+// 分數高一律代表評價好，但下列名稱單獨顯示會被看反（例如「致痘風險 5.0」），不拿來當標籤。
+// item-detail / detail 範本也共用這支。
+const AMBIGUOUS_INDICATORS = new Set(['吃粉程度', '刷痕殘留度', '厚重度', '沾杯程度', '染唇狀況', '氧化變色率', '油感厚度', '致痘風險', '質地黏膩度', '卸除難易度']);
+function topIndicators(entry, limit = 3) {
+    return Object.entries((entry && entry.indicators) || {})
+        .filter(([n, s]) => s >= 3.7 && !AMBIGUOUS_INDICATORS.has(n))
+        .sort((a, b) => b[1] - a[1]).slice(0, limit);
+}
+function topIndicatorNames(entry) { return topIndicators(entry).map(([n]) => n); }
 
 // 真實社群好感度（依綜合分換算）+ 真實指標強弱項標籤 + 真實代表心得
 function initSentimentAnalysis(side, item) {
@@ -2293,7 +2304,7 @@ function normalizeSearchText(s) {
 
 async function buildSearchIndex() {
     if (searchIndexCache) return searchIndexCache;
-    const [siteData, articles, scoredSubcats] = await Promise.all([getSiteData(), getArticles(), getScoredSubcats()]);
+    const [siteData, articles, scoredSubcats, scores] = await Promise.all([getSiteData(), getArticles(), getScoredSubcats(), getScoresData()]);
     const items = [];
     if (siteData && siteData.subcategoryDetails) {
         Object.entries(siteData.subcategoryDetails).forEach(([subcat, detail]) => {
@@ -2304,7 +2315,7 @@ async function buildSearchIndex() {
                     name: it.name, brand: it.brand, subcat,
                     image: it.image,
                     url: `item-detail.html?item=${encodeURIComponent(it.name)}&from=board`,
-                    hay: normalizeSearchText(`${it.brand} ${it.name} ${subcat} ${(it.hashtags || []).join(' ')}`),
+                    hay: normalizeSearchText(`${it.brand} ${it.name} ${subcat} ${topIndicatorNames((scores || {})[`${it.brand}||${it.name}`]).join(' ')}`),
                 });
             });
         });

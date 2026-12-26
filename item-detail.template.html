@@ -116,10 +116,10 @@
                                 <!-- Hashtags loaded dynamically -->
                             </div>
 
-                            <!-- Product Description Section (Product Features) -->
-                            <div class="mb-8 p-6 bg-[#fff9f5] rounded-3xl border border-[#f2a7b5]/10">
+                            <!-- 產品特點：site-data.json 有這款專屬的 desc 才顯示，沒有就整塊隱藏，不放套版文字 -->
+                            <div id="product-features" class="hidden mb-8 p-6 bg-[#fff9f5] rounded-3xl border border-[#f2a7b5]/10">
                                 <h2 class="text-xs font-black text-gray-400 uppercase tracking-wider mb-2">✦ 產品特點 / Product Features</h2>
-                                <p id="product-description" class="text-base text-gray-700 leading-relaxed font-bold">載入中...</p>
+                                <p id="product-description" class="text-base text-gray-700 leading-relaxed font-bold"></p>
                             </div>
 
                             <!-- 網友評價匯總：把這個品項所有真實社群評論匯整成一段短評，兩極評價/子款差異會如實反映，
@@ -142,9 +142,9 @@
                         </div>
                         
                         <!-- Context-based Content Section -->
-                        <div class="border-t border-gray-100 pt-8">
-                            <h2 id="panel-title" class="text-2xl font-black text-[#2d2d2d] mb-1.5">社群互動評比</h2>
-                            <p id="panel-desc" class="text-sm text-gray-500 mb-6">點擊星星來為各項效能指標進行評分</p>
+                        <div id="ratings-panel" class="hidden border-t border-gray-100 pt-8">
+                            <h2 id="panel-title" class="text-2xl font-black text-[#2d2d2d] mb-1.5">網友評分細項</h2>
+                            <p id="panel-desc" class="text-sm text-gray-500 mb-6"></p>
                             
                             <div id="ratings-container" class="space-y-5">
                                 <!-- Dynamically populated ratings OR board details -->
@@ -210,40 +210,9 @@
     </footer>
 
     <!-- Scripts -->
-    <script src="script.js?v=381"></script>
+    <script src="script.js?v=382"></script>
     <script>
         // Global State & Setup
-        window.selectedSkinVal = 'fair';
-        window.selectedStyleVal = 'natural';
-        window.isMakeupGlobal = true;
-
-        const MAKEUP_SUBCATEGORIES = [
-            "粉底液", "遮瑕膏", "氣墊粉餅", "蜜粉", "腮紅", "妝前乳", "防曬乳", "打亮/修容", "定妝噴霧",
-            "眉筆", "眼線筆", "睫毛膏", "眼影/眼影盤", "唇膏", "唇蜜", "唇釉", "護唇膏"
-        ];
-
-        // Dynamic Details Helper with Domain Fallbacks
-        function getItemEnrichedDetails(item, isMakeup) {
-            const defaultTags = isMakeup ? ["高效彩妝", "輕盈透光", "持久控油", "自然無瑕"] : ["深層修護", "溫和保濕", "強效防禦", "亮顏嫩膚"];
-            const defaultShades = ["#01 象牙亮白", "#02 自然裸膚", "#03 柔和蜜桃"];
-            const defaultAdvantages = ["密集滲透修護肌底，喚醒肌膚深層活力", "溫和安全修護配方，修復屏障並長效鎖水", "提升後續保養吸收力，令肌膚重現水光透亮"];
-            const defaultAudience = isMakeup ? 
-                ["追求全天候精緻無瑕妝容者", "一般及混合性膚質適用", "偏好薄透自然、呼吸感底妝的時尚人群"] : 
-                ["乾燥缺水、暗沉粗糙之各類肌膚", "敏弱易泛紅、換季乾癢不適者", "喜愛溫和純淨保養、追求高效護膚者"];
-
-            const defaultDesc = isMakeup ? 
-                `這款明星單品以極緻細膩的質地與革命性配方著稱。不僅能修飾斑點與局部瑕疵，呈現自然無瑕膚質，更長效吸附多餘油脂，維持清爽不泛油光的細緻妝容。` : 
-                `高效保養精華，蘊含多重活性修護因子與保濕成分，能快速滲透角質層，長效鎖水並強化肌膚屏障，修護不穩定與敏弱狀況，展現健康透亮光澤。`;
-
-            return {
-                desc: item.desc || defaultDesc,
-                hashtags: (item.hashtags && item.hashtags.length > 0) ? item.hashtags : defaultTags,
-                hot_shades: (item.hot_shades && item.hot_shades.length > 0) ? item.hot_shades : defaultShades,
-                advantages: (item.advantages && item.advantages.length > 0) ? item.advantages : defaultAdvantages,
-                suitable_audience: (item.suitable_audience && item.suitable_audience.length > 0) ? item.suitable_audience : defaultAudience
-            };
-        }
-
         // 成分資訊：ingredients-data.json 存各品項查證過的真實 INCI 成分表，
         // ingredient_warnings.json 是已個別查證來源的成分警示對照表（孕婦/哺乳期/敏感肌等）。
         // 比對邏輯純字串比對，不用 AI 臨場判斷風險——原則跟評分系統「LLM 做語言理解、
@@ -467,7 +436,7 @@
 
             try {
                 await Promise.all([loadScoresData(), loadIngredientsData()]);
-                const response = await fetch('site-data.json?v=50');
+                const response = await fetch('site-data.json?v=51');
                 const data = await response.json();
 
                 let targetItem = null;
@@ -492,6 +461,8 @@
                     document.title = '找不到此商品 | Glow Makeup';
                     document.getElementById('product-name').textContent = '找不到此商品';
                     document.getElementById('product-brand').textContent = '';
+                    document.getElementById('product-features').classList.remove('hidden');
+                    document.getElementById('ratings-panel').classList.remove('hidden');
                     document.getElementById('product-description').textContent =
                         `很抱歉，我們目前沒有「${itemName}」的相關資料，商品連結可能有誤或已下架。`;
                     document.getElementById('product-hashtags').innerHTML = '';
@@ -505,9 +476,6 @@
                     document.getElementById('related-section')?.classList.add('hidden');
                     return;
                 }
-
-                // Determine if it is a makeup item
-                window.isMakeupGlobal = MAKEUP_SUBCATEGORIES.includes(belongingSubcategoryName);
 
                 // Populate product base views
                 document.getElementById('product-image').src = targetItem.image || targetItem.img || window.IMG_FALLBACK;
@@ -539,17 +507,14 @@
                 // 成分資訊（沒有查證過的成分資料就整塊隱藏，見 function 內判斷）
                 renderIngredientsSection(targetItem);
 
-                // Get dynamic enriched details (desc, hashtags, hot_shades, advantages, suitable_audience)
-                const enrichedDetails = getItemEnrichedDetails(targetItem, window.isMakeupGlobal);
-
-                // Render dynamic description and hashtags (always visible)
+                // 產品特點：只顯示這款商品專屬的 desc
                 // 原始商品文案有些直接是官網 HTML（含 <p>、<br>、style 屬性等），
                 // 用 textContent 塞進去會把標籤原封不動當純文字顯示出來，
                 // 所以先把段落/換行標籤轉成真正的換行，再把其餘標籤整個剝掉；
                 // 部分來源文案在擷取時被截斷，會留下沒有 ">" 收尾的殘缺標籤（例如
                 // 結尾是 "<br..."），一般的標籤 regex 抓不到，所以最後再補一次
                 // 「字串結尾殘缺標籤」與「殘留刪節號」的清除
-                let cleanDesc = enrichedDetails.desc
+                let cleanDesc = (targetItem.desc || '')
                     .replace(/<br\s*\/?>/gi, '\n')
                     .replace(/<\/p>/gi, '\n\n')
                     .replace(/<[^>]+>/g, '')
@@ -560,6 +525,7 @@
                 const descEl = document.getElementById('product-description');
                 descEl.textContent = cleanDesc;
                 descEl.classList.add('whitespace-pre-line');
+                document.getElementById('product-features').classList.toggle('hidden', !cleanDesc);
 
                 // 網友評價匯總：由真實評論人工彙整而成，只有這個品項真的有匯總資料才顯示，
                 // 沒有的品項（尚未彙整/評論量不足）整塊隱藏，不用假內容填版面
@@ -599,129 +565,52 @@
                     // scoreEntry 沒有真實評分資料時，schema-jsonld 保持空白，不輸出 Product schema
                 }
 
-                const hashtagsContainer = document.getElementById('product-hashtags');
-                if (hashtagsContainer && enrichedDetails.hashtags) {
-                    hashtagsContainer.innerHTML = enrichedDetails.hashtags.map(tag => `
+                // 標籤：由真實評分算出來（3.7 分以上、最高的 3 項），不是人工填的固定標籤
+                const chips = topIndicators(scoreEntry);
+                document.getElementById('product-hashtags').innerHTML = chips.map(([name, s]) => `
                         <span class="px-3.5 py-1.5 bg-[#f2a7b5]/10 text-[#f2a7b5] border border-[#f2a7b5]/20 text-xs font-black rounded-full select-none">
-                            #${tag.replace('#', '').trim()}
+                            ${name} ${s.toFixed(1)}
                         </span>
                     `).join('');
-                }
 
-                const ratingsContainer = document.getElementById('ratings-container');
-                const panelTitle = document.getElementById('panel-title');
-                const panelDesc = document.getElementById('panel-desc');
-
-                if (fromContext === 'board') {
-                    // --- BOARD MODE (美妝看板): Show Highlight Card for Hot Shades / Advantages & Target Audience ---
-                    panelTitle.textContent = "美妝知識與特色介紹";
-                    panelDesc.textContent = "匯整本商品的社群產品定位介紹與熱門推薦、適合對象";
-
-                    let highlightHtml = "";
-                    if (window.isMakeupGlobal) {
-                        highlightHtml = `
-                            <div class="relative p-0.5 rounded-[24px] bg-gradient-to-tr from-[#f2a7b5] via-[#d88a99] to-[#d4af37] shadow-md">
-                                <div class="bg-white rounded-[22px] p-6 space-y-6">
-                                    <!-- Hot Shades -->
-                                    <div>
-                                        <h3 class="font-black text-lg text-[#2d2d2d] mb-3 flex items-center gap-2">
-                                            <span class="text-[#f2a7b5]">💄</span> 熱門推薦色號 / Hot Shades
-                                        </h3>
-                                        <div class="flex flex-wrap gap-2">
-                                            ${enrichedDetails.hot_shades.map(shade => `
-                                                <span class="px-3 py-1.5 bg-[#f2a7b5]/5 border border-[#f2a7b5]/20 text-[#2d2d2d] text-sm font-bold rounded-full flex items-center gap-1.5 hover:border-[#f2a7b5] transition-all cursor-default">
-                                                    <span class="w-2 h-2 rounded-full bg-[#f2a7b5] animate-pulse"></span> ${shade}
-                                                </span>
-                                            `).join('')}
-                                        </div>
-                                    </div>
-
-                                    <!-- Suitable Audience -->
-                                    <div class="border-t border-gray-100 pt-5">
-                                        <h3 class="font-black text-lg text-[#2d2d2d] mb-3 flex items-center gap-2">
-                                            <span class="text-[#f2a7b5]">🎯</span> 適用人群 / Target Audience
-                                        </h3>
-                                        <ul class="space-y-2">
-                                            ${enrichedDetails.suitable_audience.map(aud => `
-                                                <li class="flex items-start gap-2 text-sm text-[#666666] font-bold">
-                                                    <span class="text-[#f2a7b5] text-base select-none">✔</span>
-                                                    <span class="leading-relaxed">${aud}</span>
-                                                </li>
-                                            `).join('')}
-                                        </ul>
-                                    </div>
-                                </div>
-                            </div>
-                        `;
-                    } else {
-                        highlightHtml = `
-                            <div class="relative p-0.5 rounded-[24px] bg-gradient-to-tr from-[#f2a7b5] via-[#d88a99] to-[#d4af37] shadow-md">
-                                <div class="bg-white rounded-[22px] p-6 space-y-6">
-                                    <!-- Core Advantages -->
-                                    <div>
-                                        <h3 class="font-black text-lg text-[#2d2d2d] mb-3 flex items-center gap-2">
-                                            <span class="text-[#f2a7b5]">✨</span> 產品優勢亮點 / Core Advantages
-                                        </h3>
-                                        <ul class="space-y-2">
-                                            ${enrichedDetails.advantages.map(adv => `
-                                                <li class="flex items-start gap-2 text-sm text-[#666666] font-bold">
-                                                    <span class="text-[#f2a7b5] text-base select-none">✦</span>
-                                                    <span class="leading-relaxed">${adv}</span>
-                                                </li>
-                                            `).join('')}
-                                        </ul>
-                                    </div>
-
-                                    <!-- Suitable Audience -->
-                                    <div class="border-t border-gray-100 pt-5">
-                                        <h3 class="font-black text-lg text-[#2d2d2d] mb-3 flex items-center gap-2">
-                                            <span class="text-[#f2a7b5]">🎯</span> 適用人群 / Target Audience
-                                        </h3>
-                                        <ul class="space-y-2">
-                                            ${enrichedDetails.suitable_audience.map(aud => `
-                                                <li class="flex items-start gap-2 text-sm text-[#666666] font-bold">
-                                                    <span class="text-[#f2a7b5] text-base select-none">✔</span>
-                                                    <span class="leading-relaxed">${aud}</span>
-                                                </li>
-                                            `).join('')}
-                                        </ul>
-                                    </div>
-                                </div>
-                            </div>
-                        `;
-                    }
-
-                    ratingsContainer.innerHTML = highlightHtml;
-
-                } else {
-                    // --- REVIEW MODE (精選評比): Show Netizen Ratings with star symbols ---
-                    panelTitle.textContent = "網友綜合評鑑分數";
-                    panelDesc.textContent = "匯整社群百萬網友對本產品的各類指標平均分數統計 (唯讀報告)";
-
-                    // 只顯示這個品項真的有資料的指標（沒資料的整項不顯示）
-                    const scoredIndicators = (belongingSubcategory.indicators || [])
-                        .filter(indName => getNetizenScore(targetItem, indName) != null);
-
-                    if (scoredIndicators.length > 0) {
-                        ratingsContainer.innerHTML = scoredIndicators.map((indName, idx) => {
-                            const score = getNetizenScore(targetItem, indName);
-                            return `
+                // 評分細項＋專屬的適合對象／色號：都是這款商品自己的資料，沒有就不顯示
+                const scoredIndicators = (belongingSubcategory.indicators || [])
+                    .filter(indName => getNetizenScore(targetItem, indName) != null);
+                const blocks = [];
+                if (scoredIndicators.length > 0) {
+                    document.getElementById('panel-desc').textContent =
+                        `整理自 ${scoreEntry.mentions || 0} 則社群討論，滿分 5 分，分數越高代表網友越滿意；沒有人提到的項目不列出`;
+                    blocks.push(scoredIndicators.map(indName => `
                                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 py-2 border-b border-[#f2a7b5]/5 last:border-b-0">
                                     <span class="text-base font-bold text-[#2d2d2d]">${indName}</span>
                                     <div class="flex items-center gap-1">
-                                        ${renderScore(score)}<span class="text-xs font-bold text-gray-400">/ 5.0</span>
+                                        ${renderScore(getNetizenScore(targetItem, indName))}<span class="text-xs font-bold text-gray-400">/ 5.0</span>
                                     </div>
                                 </div>
-                            `;
-                        }).join('') + `
-                            <div class="text-center text-base font-black text-[#e05a47] bg-[#f2a7b5]/10 py-5 px-6 rounded-3xl border-2 border-[#f2a7b5]/20 shadow-[0_8px_30px_rgba(242,167,181,0.06)] mt-6 leading-relaxed">
-                                📊 本頁評鑑資料由 Glow Makeup 爬蟲大數據自動分析 1,200+ 篇社群真實使用心得後產出。
-                            </div>
-                        `;
-                    } else {
-                        ratingsContainer.innerHTML = '<div class="text-gray-400 text-sm py-4">此商品尚無足夠社群評分資料</div>';
-                    }
+                            `).join(''));
+                } else {
+                    document.getElementById('panel-title').textContent = '挑選參考';
                 }
+                if ((targetItem.hot_shades || []).length > 0) {
+                    blocks.push(`
+                        <div class="border-t border-gray-100 pt-5">
+                            <h3 class="font-black text-lg text-[#2d2d2d] mb-3">💄 熱門色號</h3>
+                            <div class="flex flex-wrap gap-2">
+                                ${targetItem.hot_shades.map(shade => `<span class="px-3 py-1.5 bg-[#f2a7b5]/5 border border-[#f2a7b5]/20 text-[#2d2d2d] text-sm font-bold rounded-full">${shade}</span>`).join('')}
+                            </div>
+                        </div>`);
+                }
+                if ((targetItem.suitable_audience || []).length > 0) {
+                    blocks.push(`
+                        <div class="border-t border-gray-100 pt-5">
+                            <h3 class="font-black text-lg text-[#2d2d2d] mb-3">🎯 適合誰</h3>
+                            <ul class="space-y-2">
+                                ${targetItem.suitable_audience.map(aud => `<li class="flex items-start gap-2 text-sm text-[#666666] font-bold"><span class="text-[#f2a7b5] text-base select-none">✔</span><span class="leading-relaxed">${aud}</span></li>`).join('')}
+                            </ul>
+                        </div>`);
+                }
+                document.getElementById('ratings-container').innerHTML = blocks.join('');
+                document.getElementById('ratings-panel').classList.toggle('hidden', blocks.length === 0);
 
                 // Filter related items in the same subcategory
                 const subcategoryItems = belongingSubcategory.items || [];
