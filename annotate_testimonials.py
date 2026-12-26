@@ -1,5 +1,8 @@
 # -*- coding: utf-8 -*-
-"""心得卡片專用的評論標記工具（不碰分數）。
+"""評論標記工具（不碰分數）：標記「這則評論是不是真的在講這個商品」。
+
+⚠️ 2026-12-26 起前台不再顯示網友貼文（心得卡片已移除），標記結果改供撰寫 reviewSummary
+  （網友評價匯總）時挑選可信評論用；預設跳過已有 reviewSummary 的品項。以下為原始背景說明。
 
 背景：前台「真實網友心得」卡片只收 routed_reviews.json 裡有 item_id 的評論，而只有
 小紅書會經過路由，所以 Threads/Google 的評論進不了候選池——即使那些品項的分數本來
@@ -163,8 +166,8 @@ def do_prepare(subcats, include_scored):
             continue                       # 沒有分數的品項前台不會顯示，不用標
         if subcats and m["subcat"] not in subcats:
             continue
-        if not include_scored and scores[key].get("testimonials"):
-            continue                       # 已經有卡片了，預設跳過
+        if not include_scored and scores[key].get("reviewSummary"):
+            continue                       # 已經有評價匯總了，預設跳過
         if url in store.get(key, {}):
             continue                       # 標過了，不重複送
         bucket = out.setdefault(key, {

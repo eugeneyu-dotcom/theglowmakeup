@@ -314,7 +314,7 @@ async function renderWeeklyNews() {
         ${below.length ? `<div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-6">${below.map((a, i) => small(a, i + 4)).join('')}</div>` : ''}`;
 }
 
-// 最新情報下方的兩個區塊：本月新品（new-products.json，與首頁「美妝新品快報」同源）、網友怎麼說（scores-data.json 的真實心得）。
+// 最新情報下方的兩個區塊：本月新品（new-products.json，與首頁「美妝新品快報」同源）、網友怎麼說（scores-data.json 的 reviewSummary，本站自己寫的重點整理）。
 // 資料抓不到或空的時候整個區塊隱藏，不留空標題。
 function escHtml(s) {
     return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -369,28 +369,51 @@ async function renderNewsNewProducts() {
     }
 }
 
-// 網友怎麼說的卡片 HTML（候選池版與後備版共用）
+// 評價匯總的節錄：在 max 字內切到最後一個完整句子，第一句就超過才截斷加「…」。
+// reviewSummary 是本站依評論內容寫的整理，不是貼文原文（2026-12-26 起全站不再轉貼網友貼文）。
+function summaryExcerpt(entry, max) {
+    const text = ((entry && entry.reviewSummary) || '').replace(/\s+/g, ' ').trim();
+    if (text.length <= max) return text;
+    const head = text.slice(0, max);
+    const end = Math.max(head.lastIndexOf('。'), head.lastIndexOf('！'), head.lastIndexOf('？'));
+    return end > 15 ? head.slice(0, end + 1) : head.slice(0, max - 1) + '…';
+}
+
+// 評價重點：全部由 scores-data.json 算出來。最多人討論＝被提到次數最多的 3 項；
+// 評價較好＝4 分以上最高的 3 項；評價較低＝未滿 3.5 分最低的 2 項。
+// 名稱單獨看會被誤解的指標（AMBIGUOUS_INDICATORS）不列入好壞兩列。
+// ⚠️ api/item-detail.js、api/drugstore-detail.js 有同一套規則，要一起改。
+function reviewPoints(entry) {
+    if (!entry || entry.composite == null) return [];
+    const rated = Object.entries(entry.indicators || {}).filter(([n]) => !AMBIGUOUS_INDICATORS.has(n));
+    const talked = Object.entries(entry.indicatorMentions || {}).filter(([, n]) => n > 0)
+        .sort((a, b) => b[1] - a[1]).slice(0, 3).map(([n, c]) => `${n}（${c} 次）`);
+    const good = rated.filter(([, v]) => v >= 4).sort((a, b) => b[1] - a[1]).slice(0, 3).map(([n, v]) => `${n} ${v.toFixed(1)}`);
+    const weak = rated.filter(([, v]) => v < 3.5).sort((a, b) => a[1] - b[1]).slice(0, 2).map(([n, v]) => `${n} ${v.toFixed(1)}`);
+    return [['最多人討論', talked], ['評價較好', good], ['評價較低', weak]].filter(([, list]) => list.length);
+}
+
+// 網友怎麼說的卡片 HTML
 function renderVoiceCards(grid, picks, siteData) {
-    grid.innerHTML = picks.map(({ e, t }) => {
+    grid.innerHTML = picks.map(e => {
         const img = findItemImage(siteData, e.subcat, e.brand, e.name);
-        const text = t.text.replace(/\s+/g, ' ').trim();
         return `
             <a href="item-detail.html?item=${encodeURIComponent(e.name)}&from=review" class="bg-white rounded-2xl p-5 border border-[#f2a7b5]/15 shadow-sm hover:shadow-lg transition-all flex flex-col gap-4">
-                <p class="text-gray-700 leading-relaxed text-sm flex-grow">「${escHtml(text.length > 110 ? text.slice(0, 110) + '…' : text)}」</p>
+                <p class="text-gray-700 leading-relaxed text-sm flex-grow">${escHtml(summaryExcerpt(e, 110))}</p>
                 <div class="flex items-center gap-3 border-t border-[#f2a7b5]/15 pt-4">
                     ${img ? `<img ${thumbAttrs(img)} alt="${escHtml(e.brand)}" loading="lazy" decoding="async" class="w-12 h-12 object-contain rounded-lg bg-[#fff9f5] p-1 shrink-0">` : ''}
                     <div class="min-w-0">
                         <span class="text-[10px] font-black tracking-widest text-gray-400 uppercase">${escHtml(e.brand)}</span>
                         <div class="font-black text-sm leading-snug line-clamp-1">${escHtml(e.name)}</div>
-                        <span class="text-xs font-bold text-[#f2a7b5]">★ ${e.composite.toFixed(1)} · ${escHtml(t.platform || '網友')}真實心得</span>
+                        <span class="text-xs font-bold text-[#f2a7b5]">★ ${e.composite.toFixed(1)} · 評價重點</span>
                     </div>
                 </div>
             </a>`;
     }).join('');
 }
 
-// 網友怎麼說：候選池 voices-pool.json 由 build_voices_pool.py 在建置階段產出（已過品項門檻、語氣、商品比對篩選），
-// 前端只負責依「台北時間的日期」決定今天顯示哪 6 則。
+// 網友怎麼說：從 scores-data.json 挑「綜合分 3.8 以上、評論量夠、有評價匯總」的商品，
+// 依「台北時間的日期」決定今天顯示哪 6 款，內容是評價匯總的節錄。
 // 刻意不用隨機：同一天所有訪客與搜尋引擎看到的內容都一樣、隔天自動換一批；
 // 也不產生任何網址參數或新頁面，每張卡片仍連到原本的商品頁。
 // dayNumber 只給預覽／測試用（呼叫 renderNewsVoices(天數) 看不同日子的組合），正式頁面不傳。
@@ -410,20 +433,10 @@ async function renderNewsVoices(dayNumber) {
     const grid = document.getElementById('news-voices');
     if (!section || !grid) return;
     try {
-        const [scores, siteData, pool] = await Promise.all([
-            getScoresData(), getSiteData(),
-            fetch('voices-pool.json?v=1').then(r => r.ok ? r.json() : null).catch(() => null)
-        ]);
-        // 池抓不到或空的 → 退回只看 scores-data.json 的舊做法，頁面不會變空
-        if (!Array.isArray(pool) || pool.length === 0) return renderNewsVoicesFromScores();
-        const cands = [];
-        pool.forEach(t => {
-            const e = (scores || {})[`${t.brand}||${t.name}`];
-            // 品項分數與評論量以 scores-data.json 為準（池是建置當下的快照，分數後來掉下去就不該再顯示）
-            if (!e || e.composite == null || e.composite < 3.8 || (e.mentions || 0) < RANKING_MIN_MENTIONS) return;
-            cands.push({ e, t });
-        });
-        if (cands.length === 0) return renderNewsVoicesFromScores();
+        const [scores, siteData] = await Promise.all([getScoresData(), getSiteData()]);
+        const cands = Object.values(scores || {}).filter(e => e.composite != null && e.composite >= 3.8
+            && (e.mentions || 0) >= RANKING_MIN_MENTIONS && e.reviewSummary);
+        if (cands.length === 0) { section.remove(); return; }
 
         const day = dayNumber == null ? taipeiDayNumber(new Date()) : dayNumber;
         const rnd = seededRng(Math.imul(day, 2654435761) ^ 0x9E3779B9);
@@ -431,74 +444,23 @@ async function renderNewsVoices(dayNumber) {
             const j = Math.floor(rnd() * (i + 1));
             [cands[i], cands[j]] = [cands[j], cands[i]];
         }
-        // 先湊「不同子分類、同品項 1 則、同品牌最多 2 則」；湊不滿 6 則再放寬子分類限制
+        // 先湊「不同子分類、同品牌最多 2 款」；湊不滿 6 則再放寬子分類限制
         const SHOWN = 6, picks = [];
-        const usedSub = new Set(), usedItem = new Set(), brandCount = {};
+        const usedSub = new Set(), brandCount = {};
         const fill = relaxSub => {
             for (const x of cands) {
                 if (picks.length >= SHOWN) break;
-                if (picks.includes(x) || usedItem.has(x.e.name) || (brandCount[x.e.brand] || 0) >= 2) continue;
-                if (!relaxSub && usedSub.has(x.e.subcat)) continue;
-                picks.push(x); usedSub.add(x.e.subcat); usedItem.add(x.e.name);
-                brandCount[x.e.brand] = (brandCount[x.e.brand] || 0) + 1;
+                if (picks.includes(x) || (brandCount[x.brand] || 0) >= 2) continue;
+                if (!relaxSub && usedSub.has(x.subcat)) continue;
+                picks.push(x); usedSub.add(x.subcat);
+                brandCount[x.brand] = (brandCount[x.brand] || 0) + 1;
             }
         };
         fill(false);
         if (picks.length < SHOWN) fill(true);
         renderVoiceCards(grid, picks, siteData);
     } catch (err) {
-        console.error('網友心得載入失敗', err);
-        section.remove();
-    }
-}
-
-// 後備版（原本的做法）：只用 scores-data.json 每品項存的 3 則代表心得，依月份輪替起點。
-// 挑「綜合分 3.8 以上、評論量夠、心得 40～300 字、提到該商品、語氣正面、不含 # 標籤堆疊的廣告式文案」的真實心得，
-// 同一子分類只取一則、同一品牌最多兩則，依按讚數排序。
-async function renderNewsVoicesFromScores() {
-    const section = document.getElementById('news-voices-section');
-    const grid = document.getElementById('news-voices');
-    if (!section || !grid) return;
-    try {
-        const [scores, siteData] = await Promise.all([getScoresData(), getSiteData()]);
-        const pool = [];
-        Object.values(scores || {}).forEach(e => {
-            if (e.composite == null || e.composite < 3.8 || (e.mentions || 0) < RANKING_MIN_MENTIONS) return;
-            // 綜合分門檻 3.8（對應「還不錯」以上）；符合條件的心得本來就少，4.0 只剩 5 則，放寬到 3.8 才湊得出多則。
-            // 心得要「在講這個商品」（提到品牌或商品名四字詞）、語氣正面（跟旁邊顯示的高分一致），
-            // 且不是 # 標籤堆疊的廣告式文案；寧可少放，也不要放一則負評配高分
-            const coreName = (e.name || '').toLowerCase().replace(/[^\w\u4e00-\u9fff]/g, '');
-            // 品牌或商品名出現在前 50 字內：節錄只取前 110 字，商品名出現太晚的話，讀者看到的會是在講別款的前半段
-            const mentionsItem = x => {
-                const lx = x.toLowerCase();
-                const hits = [lx.indexOf((e.brand || '').toLowerCase())];
-                for (let i = 0; i + 4 <= coreName.length; i++) hits.push(lx.indexOf(coreName.slice(i, i + 4)));
-                return hits.some(h => h >= 0 && h <= 50);
-            };
-            const NEG = /不回購|不推薦|不建議|踩雷|雷品|失望|惡心|欠我|一般般|粉質算一般|不愛|不喜歡|無功無過|過敏|退貨|難用|不好用|不太|沒什麼效果|沒啥效果|拔乾|搓泥|卡粉|平替|有沒有|代購|正品|現貨|下單|私訊|私聊|團購|預購|限時|優惠|來啦/;
-            const POS = /回購|好用|喜歡|很愛|巨愛|大愛|推薦|驚豔|驚為|不錯|很好|滿意|舒服|細膩|寶藏|好聞|治癒|本命/;
-            const ts = (e.testimonials && e.testimonials.length ? e.testimonials : (e.testimonial ? [e.testimonial] : []))
-                .filter(t => t && t.text && t.text.length >= 40 && t.text.length <= 300 && t.text.indexOf('#') === -1
-                    && mentionsItem(t.text) && POS.test(t.text) && !NEG.test(t.text));
-            if (ts.length === 0) return;
-            ts.sort((a, b) => (b.likes || 0) - (a.likes || 0));
-            pool.push({ e, t: ts[0] });
-        });
-        pool.sort((a, b) => (b.t.likes || 0) - (a.t.likes || 0));
-        const bySub = new Set(), brandCount = {};
-        const uniq = pool.filter(x => {
-            if (bySub.has(x.e.subcat) || (brandCount[x.e.brand] || 0) >= 2) return false;
-            bySub.add(x.e.subcat); brandCount[x.e.brand] = (brandCount[x.e.brand] || 0) + 1; return true;
-        });
-        if (uniq.length === 0) { section.remove(); return; }
-        const tp = new Date(Date.now() + 8 * 3600 * 1000);
-        const SHOWN = 6;
-        const offset = (tp.getUTCFullYear() * 12 + tp.getUTCMonth()) * 3 % uniq.length;
-        const picks = [];
-        for (let i = 0; i < Math.min(SHOWN, uniq.length); i++) picks.push(uniq[(offset + i) % uniq.length]);
-        renderVoiceCards(grid, picks, siteData);
-    } catch (err) {
-        console.error('網友心得載入失敗', err);
+        console.error('網友評價載入失敗', err);
         section.remove();
     }
 }
@@ -1250,7 +1212,7 @@ async function initHomeQuizVisibility() {
     }));
 }
 
-// 5. Cruel Battle 殘酷擂台（真實資料版：composite/indicators/testimonial 全部來自 scores-data.json）
+// 5. Cruel Battle 殘酷擂台（真實資料版：composite/indicators/reviewSummary 全部來自 scores-data.json）
 
 // 殘酷擂台：分類按鈕與可選商品全部由 scores-data.json 自動產生（有真實綜合分的品項才能上擂台，
 // 至少 2 個才會有該分類）。下面這幾個分類固定排最前面，並用原本的標題；其餘依品項數由多到少排。
@@ -1275,7 +1237,7 @@ async function getSiteData() {
     if (!siteDataPromise) {
         siteDataPromise = (async () => {
             try {
-                const response = await fetch('site-data.json?v=51');
+                const response = await fetch('site-data.json?v=52');
                 siteDataCache = await response.json();
                 return siteDataCache;
             } catch (err) {
@@ -1293,7 +1255,7 @@ async function getScoresData() {
     if (!scoresDataPromise) {
         scoresDataPromise = (async () => {
             try {
-                const response = await fetch('scores-data.json?v=51');
+                const response = await fetch('scores-data.json?v=52');
                 scoresDataCache = await response.json();
                 return scoresDataCache;
             } catch (err) {
@@ -1377,9 +1339,8 @@ function spotlightCardHtml(e, mode) {
         ? `<span class="text-xs font-bold text-[#f2a7b5] bg-[#f2a7b5]/10 px-2.5 py-1 rounded-full">🔥 ${e.mentions} 則真實討論</span>`
         : `<div class="flex items-center gap-1 bg-[#f2a7b5]/10 px-2 py-0.5 rounded-full text-xs font-bold text-[#f2a7b5]"><span>★ ${e.composite.toFixed(1)}</span><span class="text-xs text-gray-500 font-normal">(${e.mentions} 則提及)</span></div>`;
     const cta = mode === 'board' ? '進入看詳細看板介紹與知識點 ➔' : '查看各項性能指標網友綜合得分 ➔';
-    const quote = e.testimonial
-        ? `「${e.testimonial.text.slice(0, 70)}${e.testimonial.text.length > 70 ? '…' : ''}」`
-        : `真實社群綜合評分 ${e.composite.toFixed(1)} 分，${e.subcat}類別中的高分之選。`;
+    const quote = summaryExcerpt(e, 90)
+        || `綜合評分 ${e.composite.toFixed(1)} 分，${e.subcat}類別中的高分之選。`;
     return `
         <a href="${href}" class="bg-white rounded-[32px] p-6 border border-[#f2a7b5]/10 shadow-sm hover:shadow-lg transition-all group flex flex-col sm:flex-row gap-6 items-stretch">
             <div class="w-full sm:w-2/5 aspect-square sm:aspect-auto bg-[#fff9f5] rounded-2xl p-4 overflow-hidden flex items-center justify-center border border-[#f2a7b5]/10 shrink-0">
@@ -1392,7 +1353,7 @@ function spotlightCardHtml(e, mode) {
                         ${badge}
                     </div>
                     <h2 class="font-black text-xl text-[#2d2d2d] group-hover:text-[#f2a7b5] transition-colors mb-2">${e.name}</h2>
-                    <p class="text-xs text-gray-500 leading-relaxed line-clamp-3">${quote}</p>
+                    <p class="text-xs text-gray-500 leading-relaxed line-clamp-3">${escHtml(quote)}</p>
                 </div>
                 <span class="text-xs font-bold text-[#f2a7b5] mt-4 flex items-center gap-1 group-hover:translate-x-1 transition-transform">${cta}</span>
             </div>
@@ -1758,6 +1719,13 @@ function topIndicators(entry, limit = 3) {
         .filter(([n, s]) => s >= 3.7 && !AMBIGUOUS_INDICATORS.has(n))
         .sort((a, b) => b[1] - a[1]).slice(0, limit);
 }
+// 有綜合分的商品才列在分類頁、搜尋與相關商品（沒評分的頁面沒有內容可看；有評分後會自動出現）。
+// 評分檔載入失敗時一律視為有，避免整頁變空。
+function isRatedItem(item, scores) {
+    if (!scores || Object.keys(scores).length === 0) return true;
+    const entry = scores[`${item.brand}||${item.name}`];
+    return Boolean(entry) && entry.composite != null;
+}
 function topIndicatorNames(entry) { return topIndicators(entry).map(([n]) => n); }
 
 // 真實社群好感度（依綜合分換算）+ 真實指標強弱項標籤 + 真實代表心得
@@ -1775,7 +1743,8 @@ function initSentimentAnalysis(side, item) {
 
     const chartUrl = `https://quickchart.io/chart?c={type:'pie',data:{labels:['好感度','其餘'],datasets:[{data:[${favorability},${unfavorability}],backgroundColor:['%23f2a7b5','%23eeeeee']}]},options:{legend:{display:false}}}`;
 
-    const quote = item.testimonial ? `<p class="text-xs text-gray-700 italic leading-relaxed px-1">「${item.testimonial.text.slice(0, 60)}${item.testimonial.text.length > 60 ? '…' : ''}」</p>` : '';
+    const excerpt = summaryExcerpt(item, 80);
+    const quote = excerpt ? `<p class="text-xs text-gray-700 leading-relaxed px-1">${escHtml(excerpt)}</p>` : '';
 
     panel.innerHTML = `
         <div class="animate-fade-in flex flex-col gap-4 h-full">
@@ -2309,7 +2278,7 @@ async function buildSearchIndex() {
     if (siteData && siteData.subcategoryDetails) {
         Object.entries(siteData.subcategoryDetails).forEach(([subcat, detail]) => {
             if (scoredSubcats && !scoredSubcats.has(subcat)) return;   // 還沒有評分的分類不列入搜尋
-            (detail.items || []).forEach(it => {
+            (detail.items || []).filter(it => isRatedItem(it, scores)).forEach(it => {
                 items.push({
                     type: 'item',
                     name: it.name, brand: it.brand, subcat,

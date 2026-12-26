@@ -77,23 +77,27 @@ function absoluteImage(raw) {
     }
 }
 
-// 部分文案含官網 HTML 標籤，跟 item-detail.template.html 的 cleanDesc 同一套清理規則，兩邊要一起改
-function cleanDesc(raw) {
-    return String(raw || '')
-        .replace(/<br\s*\/?>/gi, '\n')
-        .replace(/<\/p>/gi, '\n\n')
-        .replace(/<[^>]+>/g, '')
-        .replace(/<[a-zA-Z!/][^<]*$/, '')
-        .replace(/\.{3,}\s*$/, '')
-        .replace(/\n{3,}/g, '\n\n')
-        .trim();
+// 評價重點：跟 script.js 的 AMBIGUOUS_INDICATORS、reviewPoints() 同一套規則，要一起改
+const AMBIGUOUS_INDICATORS = new Set(['吃粉程度', '刷痕殘留度', '厚重度', '沾杯程度', '染唇狀況', '氧化變色率', '油感厚度', '致痘風險', '質地黏膩度', '卸除難易度']);
+function reviewPoints(entry) {
+    if (!entry || entry.composite == null) return [];
+    const rated = Object.entries(entry.indicators || {}).filter(([n]) => !AMBIGUOUS_INDICATORS.has(n));
+    const talked = Object.entries(entry.indicatorMentions || {}).filter(([, n]) => n > 0)
+        .sort((a, b) => b[1] - a[1]).slice(0, 3).map(([n, c]) => `${n}（${c} 次）`);
+    const good = rated.filter(([, v]) => v >= 4).sort((a, b) => b[1] - a[1]).slice(0, 3).map(([n, v]) => `${n} ${v.toFixed(1)}`);
+    const weak = rated.filter(([, v]) => v < 3.5).sort((a, b) => a[1] - b[1]).slice(0, 2).map(([n, v]) => `${n} ${v.toFixed(1)}`);
+    return [['最多人討論', talked], ['評價較好', good], ['評價較低', weak]].filter(([, list]) => list.length);
+}
+function reviewPointsHtml(entry) {
+    return reviewPoints(entry).map(([label, list]) =>
+        `<div class="flex gap-3"><dt class="shrink-0 w-20 font-black text-[#b8912e]">${label}</dt><dd class="font-bold text-gray-700">${escapeHtml(list.join('、'))}</dd></div>`).join('');
 }
 
 function renderItemHtml(template, item, subcategoryName, scoreEntry) {
     const fullName = `${item.brand} ${item.name}`;
     const title = `${fullName} | Glow Makeup`;
     // 跟 CSR 的 seoDesc 用同一句，兩邊要一起改
-    const desc = `${fullName} — Glow Makeup 真實社群評分與網友心得，購物不踩雷。`;
+    const desc = `${fullName} — Glow Makeup 真實社群評分與網友評價重點，購物不踩雷。`;
     const canonical = `${SITE}/item-detail.html?item=${encodeURIComponent(item.name)}&from=board`;
     const image = absoluteImage(item.image || item.img);
 
@@ -181,8 +185,7 @@ function renderItemHtml(template, item, subcategoryName, scoreEntry) {
         `<script type="application/ld+json" id="breadcrumb-jsonld">${breadcrumbSchema}</script>`
     );
 
-    // 可見內容：品牌、商品名（H1）、商品圖、產品特點。
-    // 商品特點只寫 site-data.json 真的有的專屬 desc；沒有的話整塊維持 hidden，不放套版文字。
+    // 可見內容：品牌、商品名（H1）、商品圖、網友評價匯總與評價重點（不轉貼網友貼文）。
     swap(
         '<span id="product-brand" class="text-base font-black tracking-widest text-[#f2a7b5] uppercase mb-3 block">品牌名稱</span>',
         `<span id="product-brand" class="text-base font-black tracking-widest text-[#f2a7b5] uppercase mb-3 block">${escapeHtml(item.brand)}</span>`
@@ -197,12 +200,17 @@ function renderItemHtml(template, item, subcategoryName, scoreEntry) {
             `id="product-image" src="${escapeHtml(item.image || item.img)}" alt="${escapeHtml(fullName)}"`
         );
     }
-    const featureText = cleanDesc(item.desc);
-    if (featureText) {
-        swap('<div id="product-features" class="hidden mb-8', '<div id="product-features" class="mb-8');
+    const summary = (scoreEntry && scoreEntry.reviewSummary) || '';
+    const points = reviewPointsHtml(scoreEntry);
+    if (summary || points) {
+        swap('<div id="review-summary-section" class="hidden mb-8', '<div id="review-summary-section" class="mb-8');
         swap(
-            '<p id="product-description" class="text-base text-gray-700 leading-relaxed font-bold"></p>',
-            `<p id="product-description" class="text-base text-gray-700 leading-relaxed font-bold whitespace-pre-line">${escapeHtml(featureText)}</p>`
+            '<p id="review-summary-text" class="text-base text-gray-700 leading-relaxed font-bold"></p>',
+            `<p id="review-summary-text" class="text-base text-gray-700 leading-relaxed font-bold">${escapeHtml(summary)}</p>`
+        );
+        swap(
+            '<dl id="review-points" class="mt-4 space-y-2 text-sm"></dl>',
+            `<dl id="review-points" class="mt-4 space-y-2 text-sm">${points}</dl>`
         );
     }
 
@@ -235,10 +243,18 @@ module.exports = async (req, res) => {
 
         let scoreEntry = null;
         try {
-            const scores = readJson('scores-data.json');
-            scoreEntry = scores[`${hit.item.brand}||${hit.item.name}`] || null;
+            scoreEntry = readJson('scores-data.json')[`${hit.item.brand}||${hit.item.name}`] || null;
+            if (!scoreEntry || scoreEntry.composite == null) {
+                // 還沒有評分的商品沒有內容可看（2026-12-26 AdSense 改善）：列表與搜尋都不列出，
+                // 舊網址與文章裡的連結用暫時轉址帶到所屬分類。用 302，有評分後這個網址會自動恢復。
+                // 分類本身也沒評分時，api/detail.js 會再帶到專櫃美妝。
+                res.setHeader('Cache-Control', 'public, max-age=0, s-maxage=60, stale-while-revalidate=600');
+                res.setHeader('Location', `/detail.html?sub=${encodeURIComponent(hit.subcategoryName)}&from=board`);
+                res.status(302).end();
+                return;
+            }
         } catch (err) {
-            // 評分檔讀不到只影響 Product schema 的星等，其餘 meta 照常輸出
+            // 評分檔讀不到只影響評分與評價區塊，其餘照常輸出
             scoreEntry = null;
         }
 

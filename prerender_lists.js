@@ -14,7 +14,7 @@
 //   node prerender_lists.js          → 更新各頁
 //   node prerender_lists.js --check  → 只檢查，有過期的頁面就 exit 1
 //
-// 刻意不預先輸出的區塊：最新情報的「本月新品」「網友怎麼說」（每天輪替／網友心得彙整，交給前端）。
+// 刻意不預先輸出的區塊：最新情報的「本月新品」「網友怎麼說」（每天輪替，交給前端）。
 
 const fs = require('fs');
 const path = require('path');

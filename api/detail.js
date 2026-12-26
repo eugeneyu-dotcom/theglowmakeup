@@ -73,7 +73,7 @@ function renderDetailHtml(template, sub, fromContext, details) {
     // 跟 detail.template.html 裡 DOMContentLoaded 的寫法保持一致，兩邊要一起改
     const modeLabel = fromContext === 'review' ? '精選評比' : '專櫃美妝';
     const title = `${sub}${modeLabel} | Glow Makeup`;
-    const desc = `Glow Makeup ${modeLabel}：${sub}真實社群評分與網友心得彙整，購物不踩雷。`;
+    const desc = `Glow Makeup ${modeLabel}：${sub}真實社群評分與網友評價重點，購物不踩雷。`;
     // canonical 一律用 from=board，跟前端與 sitemap.xml 的寫法一致（review 模式不另開網址）
     const canonical = `${SITE}/detail.html?sub=${encodeURIComponent(sub)}&from=board`;
     const image = firstImage(details);

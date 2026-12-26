@@ -101,7 +101,7 @@
                 <!-- Main Product Card -->
                 <div class="bg-white rounded-[32px] p-8 md:p-12 shadow-sm border border-[#f2a7b5]/10 flex flex-col md:flex-row gap-12 items-stretch">
                     <!-- Left Side: Image -->
-                    <div class="w-full md:w-1/2 flex items-center justify-center bg-[#fff9f5] rounded-3xl p-8 overflow-hidden group border border-[#f2a7b5]/5 min-h-[300px]">
+                    <div class="w-full md:w-1/2 md:self-start flex items-center justify-center bg-[#fff9f5] rounded-3xl p-8 overflow-hidden group border border-[#f2a7b5]/5 min-h-[300px]">
                         <img id="product-image" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBTAA7" alt="載入中..." class="max-w-full max-h-[450px] object-contain rounded-2xl group-hover:scale-105 transition-transform duration-500">
                     </div>
                     
@@ -116,18 +116,17 @@
                                 <!-- Hashtags loaded dynamically -->
                             </div>
 
-                            <!-- 產品特點：site-data.json 有這款專屬的 desc 才顯示，沒有就整塊隱藏，不放套版文字 -->
-                            <div id="product-features" class="hidden mb-8 p-6 bg-[#fff9f5] rounded-3xl border border-[#f2a7b5]/10">
-                                <h2 class="text-xs font-black text-gray-400 uppercase tracking-wider mb-2">✦ 產品特點 / Product Features</h2>
-                                <p id="product-description" class="text-base text-gray-700 leading-relaxed font-bold"></p>
-                            </div>
+                            <!-- 只有查無此商品時才會顯示 -->
+                            <p id="product-message" class="hidden mb-8 text-base text-gray-700 leading-relaxed font-bold"></p>
 
-                            <!-- 網友評價匯總：把這個品項所有真實社群評論匯整成一段短評，兩極評價/子款差異會如實反映，
-                                 沒有真實評論可匯總時整塊隱藏（見下方 DOMContentLoaded 內對 scoreEntry.reviewSummary 的判斷）
-                                 配色刻意用金色系跟上方「產品特點」的粉色系區隔，方便一眼分辨兩塊內容不同 -->
-                            <div id="review-summary-section" class="mb-8 p-6 bg-[#fdf6e6] rounded-3xl border border-[#d4af37]/20 hidden">
+                            <!-- 網友評價匯總：本站依公開評論寫的重點整理，加上由評分資料算出的評價重點。
+                                 不轉貼網友貼文。伺服器端由 api/item-detail.js 先寫入，前端再畫一次同樣內容；
+                                 沒有匯總也沒有重點時整塊隱藏 -->
+                            <div id="review-summary-section" class="hidden mb-8 p-6 bg-[#fdf6e6] rounded-3xl border border-[#d4af37]/20">
                                 <h2 class="text-xs font-black text-[#b8912e] uppercase tracking-wider mb-2">💬 網友評價匯總 / Community Verdict</h2>
                                 <p id="review-summary-text" class="text-base text-gray-700 leading-relaxed font-bold"></p>
+                                <dl id="review-points" class="mt-4 space-y-2 text-sm"></dl>
+                                <p class="text-xs text-gray-500 leading-relaxed mt-4">整理自小紅書、Threads、Google 上的公開心得，已排除業配與不相關貼文；次數是各項目被提到的次數，分數滿分 5 分。</p>
                             </div>
 
                             <div class="mb-8 flex flex-wrap items-center gap-3">
@@ -171,20 +170,6 @@
                     </div>
                 </div>
 
-                <!-- 💬 真實網友心得 / User Testimonials -->
-                <div id="testimonials-section" class="bg-white rounded-[32px] p-8 md:p-12 shadow-sm border border-[#f2a7b5]/10">
-                    <div class="flex items-center gap-3 mb-8 border-b border-gray-100 pb-5">
-                        <span class="text-3xl">💬</span>
-                        <div>
-                            <h2 class="text-2xl md:text-3xl font-black text-[#2d2d2d] italic">真實網友心得 <span class="text-[#f2a7b5] not-italic text-lg">User Testimonials</span></h2>
-                            <p class="text-sm text-gray-500 font-bold">精選多則最有可信力的社群真實評論，帳號已馬賽克保護隱私</p>
-                        </div>
-                    </div>
-                    <div id="testimonials-grid" class="grid grid-cols-1 md:grid-cols-2 gap-5">
-                        <div class="text-gray-400 text-sm">載入中...</div>
-                    </div>
-                </div>
-
                 <!-- Related Items Section -->
                 <section id="related-section">
                     <h2 class="text-2xl font-black mb-6 italic">Related Items / <span class="text-[#f2a7b5] text-lg not-italic">同類熱門單品</span></h2>
@@ -210,7 +195,7 @@
     </footer>
 
     <!-- Scripts -->
-    <script src="script.js?v=382"></script>
+    <script src="script.js?v=383"></script>
     <script>
         // Global State & Setup
         // 成分資訊：ingredients-data.json 存各品項查證過的真實 INCI 成分表，
@@ -333,7 +318,7 @@
         window.SCORES_DATA = {};
         async function loadScoresData() {
             try {
-                const res = await fetch('scores-data.json?v=51');
+                const res = await fetch('scores-data.json?v=52');
                 window.SCORES_DATA = await res.json();
             } catch (e) {
                 console.error('scores-data.json 載入失敗', e);
@@ -350,74 +335,6 @@
             if (e && e.indicators && e.indicators[indName] != null) return e.indicators[indName];
             return null;
         }
-        // 多篇真實使用者心得（帳號已馬賽克）
-        function renderTestimonials(item) {
-            const grid = document.getElementById('testimonials-grid');
-            if (!grid) return;
-            const e = getItemEntry(item);
-            const list = (e && e.testimonials && e.testimonials.length > 0)
-                ? e.testimonials
-                : (e && e.testimonial ? [e.testimonial] : []);
-            if (list.length === 0) {
-                grid.innerHTML = '<div class="text-gray-400 text-sm col-span-full py-4">此商品尚無足夠社群心得資料</div>';
-                return;
-            }
-            grid.innerHTML = list.map(t => {
-                const platColor = t.platform === '小紅書' ? 'bg-[#fde2e4] text-[#e05a47]'
-                    : t.platform === 'Threads' ? 'bg-[#2d2d2d] text-white'
-                    : 'bg-blue-50 text-blue-500';
-                return `
-                    <div class="bg-[#fff9f5] rounded-2xl p-5 border border-[#f2a7b5]/10">
-                        <div class="flex items-center gap-2 mb-2.5">
-                            <span class="text-[10px] font-black px-2 py-0.5 rounded-full ${platColor}">${t.platform}</span>
-                            <span class="text-xs font-bold text-gray-500">@${t.author}</span>
-                            ${t.likes ? `<span class="text-[10px] text-gray-400 font-bold ml-auto whitespace-nowrap">👍 ${t.likes.toLocaleString()}</span>` : ''}
-                        </div>
-                        <p class="tm-text text-sm text-gray-600 leading-relaxed" style="display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;">「${t.text}」</p>
-                        <button type="button" class="tm-toggle hidden mt-2 text-xs font-black text-[#f2a7b5] hover:underline">展開全文 ▾</button>
-                    </div>
-                `;
-            }).join('');
-
-            // 文字放寬到 300 字後預設收合 4 行，只有真的被截到才顯示「展開全文」。
-            // 溢出判斷要等版面與字體就緒才準，而且單次檢查不可靠（字體載入、圖片撐開版面都會改變行高），
-            // 所以用 ResizeObserver 持續重評估；已展開的卡片不再改動按鈕。
-            const evaluateToggle = (p) => {
-                const btn = p.parentElement.querySelector('.tm-toggle');
-                if (!btn || p.dataset.expanded === '1') return;
-                if (p.scrollHeight - p.clientHeight > 2) {
-                    btn.classList.remove('hidden');
-                    if (!btn.dataset.wired) {
-                        btn.dataset.wired = '1';
-                        btn.addEventListener('click', () => {
-                            if (p.dataset.expanded === '1') {
-                                p.dataset.expanded = '0';
-                                p.style.display = '-webkit-box';
-                                p.style.webkitLineClamp = '4';
-                                btn.textContent = '展開全文 ▾';
-                            } else {
-                                p.dataset.expanded = '1';
-                                p.style.webkitLineClamp = '';
-                                p.style.display = 'block';
-                                btn.textContent = '收合 ▴';
-                            }
-                        });
-                    }
-                }
-            };
-            const paras = Array.from(grid.querySelectorAll('.tm-text'));
-            const evaluateAll = () => paras.forEach(evaluateToggle);
-            if (typeof ResizeObserver !== 'undefined') {
-                const ro = new ResizeObserver(evaluateAll);
-                paras.forEach(p => ro.observe(p));
-            }
-            evaluateAll();
-            requestAnimationFrame(() => requestAnimationFrame(evaluateAll));
-            if (document.fonts && document.fonts.ready) document.fonts.ready.then(evaluateAll);
-            window.addEventListener('load', evaluateAll);
-            setTimeout(evaluateAll, 600);
-        }
-
         // 依 CLAUDE.md 評分分級：4.5+優秀/4.0-4.5不錯可用/3.5-4普通/3-3.5負面居多/<3幾乎負面，套對應顏色
         function renderScore(score) {
             const color = score < 3.0 ? "#e05a47" : score < 3.5 ? "#e29547" : score < 4.0 ? "#6b7280" : score < 4.5 ? "#f2a7b5" : "#d4af37";
@@ -436,7 +353,7 @@
 
             try {
                 await Promise.all([loadScoresData(), loadIngredientsData()]);
-                const response = await fetch('site-data.json?v=51');
+                const response = await fetch('site-data.json?v=52');
                 const data = await response.json();
 
                 let targetItem = null;
@@ -461,17 +378,16 @@
                     document.title = '找不到此商品 | Glow Makeup';
                     document.getElementById('product-name').textContent = '找不到此商品';
                     document.getElementById('product-brand').textContent = '';
-                    document.getElementById('product-features').classList.remove('hidden');
                     document.getElementById('ratings-panel').classList.remove('hidden');
-                    document.getElementById('product-description').textContent =
+                    document.getElementById('product-message').textContent =
                         `很抱歉，我們目前沒有「${itemName}」的相關資料，商品連結可能有誤或已下架。`;
+                    document.getElementById('product-message').classList.remove('hidden');
                     document.getElementById('product-hashtags').innerHTML = '';
                     document.getElementById('product-url').classList.add('hidden');
                     document.getElementById('panel-title').textContent = '';
                     document.getElementById('panel-desc').textContent = '';
                     document.getElementById('ratings-container').innerHTML =
                         '<a href="/" class="text-[#f2a7b5] font-bold text-sm">← 回首頁看看其他商品</a>';
-                    document.getElementById('testimonials-section')?.classList.add('hidden');
                     document.getElementById('ingredients-section')?.classList.add('hidden');
                     document.getElementById('related-section')?.classList.add('hidden');
                     return;
@@ -490,7 +406,7 @@
                 }
 
                 document.title = `${targetItem.brand} ${targetItem.name} | Glow Makeup`;
-                const seoDesc = `${targetItem.brand} ${targetItem.name} — Glow Makeup 真實社群評分與網友心得，購物不踩雷。`;
+                const seoDesc = `${targetItem.brand} ${targetItem.name} — Glow Makeup 真實社群評分與網友評價重點，購物不踩雷。`;
                 document.getElementById('meta-description')?.setAttribute('content', seoDesc);
                 document.getElementById('og-title')?.setAttribute('content', `${targetItem.brand} ${targetItem.name} | Glow Makeup`);
                 document.getElementById('og-description')?.setAttribute('content', seoDesc);
@@ -501,42 +417,17 @@
                 document.getElementById('canonical-link')?.setAttribute('href', `https://www.theglowmakeup.org/item-detail.html?item=${encodeURIComponent(targetItem.name)}&from=board`);
                 (function(){var el=document.getElementById('breadcrumb-jsonld');if(!el)return;var L=[['首頁','https://www.theglowmakeup.org/'],['專櫃美妝','https://www.theglowmakeup.org/board-landing.html']].concat(belongingSubcategoryName?[[belongingSubcategoryName,'https://www.theglowmakeup.org/detail.html?sub='+encodeURIComponent(belongingSubcategoryName)+'&from=board']]:[]).concat([[targetItem.name,'https://www.theglowmakeup.org/item-detail.html?item='+encodeURIComponent(targetItem.name)+'&from=board']]);el.textContent=JSON.stringify({'@context':'https://schema.org','@type':'BreadcrumbList',itemListElement:L.map(function(x,i){return {'@type':'ListItem',position:i+1,name:x[0],item:x[1]};})});})();
 
-                // 真實網友心得（多篇，取代原本評比對照表最後一欄的做法）
-                renderTestimonials(targetItem);
-
                 // 成分資訊（沒有查證過的成分資料就整塊隱藏，見 function 內判斷）
                 renderIngredientsSection(targetItem);
 
-                // 產品特點：只顯示這款商品專屬的 desc
-                // 原始商品文案有些直接是官網 HTML（含 <p>、<br>、style 屬性等），
-                // 用 textContent 塞進去會把標籤原封不動當純文字顯示出來，
-                // 所以先把段落/換行標籤轉成真正的換行，再把其餘標籤整個剝掉；
-                // 部分來源文案在擷取時被截斷，會留下沒有 ">" 收尾的殘缺標籤（例如
-                // 結尾是 "<br..."），一般的標籤 regex 抓不到，所以最後再補一次
-                // 「字串結尾殘缺標籤」與「殘留刪節號」的清除
-                let cleanDesc = (targetItem.desc || '')
-                    .replace(/<br\s*\/?>/gi, '\n')
-                    .replace(/<\/p>/gi, '\n\n')
-                    .replace(/<[^>]+>/g, '')
-                    .replace(/<[a-zA-Z!/][^<]*$/, '')
-                    .replace(/\.{3,}\s*$/, '')
-                    .replace(/\n{3,}/g, '\n\n')
-                    .trim();
-                const descEl = document.getElementById('product-description');
-                descEl.textContent = cleanDesc;
-                descEl.classList.add('whitespace-pre-line');
-                document.getElementById('product-features').classList.toggle('hidden', !cleanDesc);
-
-                // 網友評價匯總：由真實評論人工彙整而成，只有這個品項真的有匯總資料才顯示，
-                // 沒有的品項（尚未彙整/評論量不足）整塊隱藏，不用假內容填版面
+                // 網友評價匯總＋評價重點（重點由評分資料算出，規則見 script.js reviewPoints）
                 const scoreEntry = getItemEntry(targetItem);
-                const reviewSummarySection = document.getElementById('review-summary-section');
-                if (scoreEntry && scoreEntry.reviewSummary) {
-                    document.getElementById('review-summary-text').textContent = scoreEntry.reviewSummary;
-                    reviewSummarySection?.classList.remove('hidden');
-                } else {
-                    reviewSummarySection?.classList.add('hidden');
-                }
+                const summary = (scoreEntry && scoreEntry.reviewSummary) || '';
+                const points = reviewPoints(scoreEntry);
+                document.getElementById('review-summary-text').textContent = summary;
+                document.getElementById('review-points').innerHTML = points.map(([label, list]) =>
+                    `<div class="flex gap-3"><dt class="shrink-0 w-20 font-black text-[#b8912e]">${label}</dt><dd class="font-bold text-gray-700">${list.join('、')}</dd></div>`).join('');
+                document.getElementById('review-summary-section').classList.toggle('hidden', !summary && points.length === 0);
 
                 // Product schema：只在真的有真實評分資料時才加 aggregateRating，
                 // 沒有評分的品項不能捏造星等，寧可不加 schema 也不要塞假資料
@@ -579,7 +470,7 @@
                 const blocks = [];
                 if (scoredIndicators.length > 0) {
                     document.getElementById('panel-desc').textContent =
-                        `整理自 ${scoreEntry.mentions || 0} 則社群討論，滿分 5 分，分數越高代表網友越滿意；沒有人提到的項目不列出`;
+                        `滿分 5 分，分數越高代表網友越滿意；下列項目在社群討論中共被提到 ${scoreEntry.mentions || 0} 次，討論太少的項目不列出`;
                     blocks.push(scoredIndicators.map(indName => `
                                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 py-2 border-b border-[#f2a7b5]/5 last:border-b-0">
                                     <span class="text-base font-bold text-[#2d2d2d]">${indName}</span>
@@ -614,7 +505,7 @@
 
                 // Filter related items in the same subcategory
                 const subcategoryItems = belongingSubcategory.items || [];
-                const relatedItems = subcategoryItems.filter(item => item.name.trim() !== itemName.trim());
+                const relatedItems = subcategoryItems.filter(item => item.name.trim() !== itemName.trim() && isRatedItem(item, window.SCORES_DATA));
 
                 function renderRelatedItems() {
                     const relatedGrid = document.getElementById('related-grid');

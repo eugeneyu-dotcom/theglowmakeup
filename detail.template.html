@@ -163,13 +163,13 @@
         <p class="text-gray-400 text-sm">© 2026 美妝生活誌 - 妳的最美應援團</p>
     </footer>
 
-    <script src="script.js?v=382"></script>
+    <script src="script.js?v=383"></script>
     <script>
         // 真實評分資料（來自 AI_Scores.csv → scores-data.json）
         window.SCORES_DATA = {};
         async function loadScoresData() {
             try {
-                const res = await fetch('scores-data.json?v=51');
+                const res = await fetch('scores-data.json?v=52');
                 window.SCORES_DATA = await res.json();
             } catch (e) {
                 console.error('scores-data.json 載入失敗', e);
@@ -229,7 +229,7 @@
                     <div class="flex flex-col justify-between gap-6">
                         <div>
                             <div class="flex items-center gap-3 mb-4"><span class="text-3xl">📈</span><p class="brand-logo text-2xl font-black italic text-[#2d2d2d]">Glow Makeup 社群評分總覽</p></div>
-                            <p class="text-gray-600 leading-relaxed text-sm font-bold">「<span class="text-[#f2a7b5]">${sub}</span>」收錄 ${items.length} 款專櫃商品，其中 ${entries.length} 款已有網友評分。</p>
+                            <p class="text-gray-600 leading-relaxed text-sm font-bold">「<span class="text-[#f2a7b5]">${sub}</span>」目前整理了 ${entries.length} 款已有網友評分的專櫃商品。</p>
                         </div>
                         ${statBlock}
                     </div>
@@ -270,7 +270,7 @@
             const modeLabel = fromContext === 'review' ? '精選評比' : '專櫃美妝';
             document.getElementById('page-title').textContent = `${modeLabel}：${sub}`;
             document.title = `${sub}${modeLabel} | Glow Makeup`;
-            const seoDesc = `Glow Makeup ${modeLabel}：${sub}真實社群評分與網友心得彙整，購物不踩雷。`;
+            const seoDesc = `Glow Makeup ${modeLabel}：${sub}真實社群評分與網友評價重點，購物不踩雷。`;
             document.getElementById('meta-description').setAttribute('content', seoDesc);
             document.getElementById('og-title').setAttribute('content', `${sub}${modeLabel} | Glow Makeup`);
             document.getElementById('og-description').setAttribute('content', seoDesc);
@@ -279,7 +279,7 @@
 
             try {
                 await loadScoresData();
-                const response = await fetch('site-data.json?v=51');
+                const response = await fetch('site-data.json?v=52');
                 const data = await response.json();
 
                 const details = data.subcategoryDetails?.[sub];
@@ -291,6 +291,8 @@
                     return;
                 }
                 if (details) {
+                    // 還沒有評分的商品不列出，有評分後自動出現（規則見 script.js isRatedItem）
+                    details.items = (details.items || []).filter(it => isRatedItem(it, window.SCORES_DATA));
                     const ogImageItem = (details.items || []).find(it => it.image || it.img);
                     if (ogImageItem) {
                         const ogImageUrl = ogImageItem.image || ogImageItem.img;
@@ -300,7 +302,7 @@
                     const selectedBrands = new Set();
 
                     // Generate unique brands list from items if details.brands is empty
-                    let brands = details.brands || [];
+                    let brands = (details.brands || []).filter(b => details.items.some(it => it.brand === b));
                     if (brands.length === 0 && details.items) {
                         const uniqueBrands = new Set(details.items.map(item => item.brand).filter(Boolean));
                         brands = Array.from(uniqueBrands);
@@ -493,7 +495,7 @@
                                         </table>
                                     </div>
                                     <div class="text-center text-xl md:text-2xl font-black text-white bg-gradient-to-r from-[#e05a47] to-[#f2a7b5] py-6 px-8 rounded-3xl border-2 border-[#fff]/20 shadow-[0_12px_40px_rgba(224,90,71,0.15)] mt-8 leading-relaxed">
-                                        📊 本頁${sub}評分整理自 ${displayItems.reduce((n, it) => n + (getItemEntry(it)?.mentions || 0), 0).toLocaleString()} 則社群討論。點選商品名稱或圖片可查看該商品完整的真實網友心得。
+                                        📊 本頁${sub}評分整理自 ${displayItems.reduce((n, it) => n + (getItemEntry(it)?.mentions || 0), 0).toLocaleString()} 則社群討論。點選商品名稱或圖片可看該商品的網友評價重點。
                                     </div>
                                 `;
                             } else {

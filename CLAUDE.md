@@ -32,7 +32,12 @@
 
 **評論來源分布**（`standardized_reviews.json` 全體，非僅已評分品項）：
 Threads 約 57%、小紅書約 37%、Google（含 Dcard/IG/General）約 6%。
-⚠️ 前台「真實網友心得」卡片幾乎全部來自小紅書。2026-09-14 已做過完整調查並修掉管線缺口，
+⚠️ **2026-12-26 起前台不再顯示網友貼文**（AdSense「低價值內容」改善）：心得卡片、`voices-pool.json`、
+`testimonial(s)` 欄位都已移除，公開 JSON 也不得再放貼文原文。商品頁改顯示 `reviewSummary`（自己寫的
+匯總）＋由評分資料算出的評價重點；新評分的品項要補寫 `reviewSummary`。以下是當時心得卡片的調查紀錄，
+留作評論來源與標記檔的背景參考：
+
+前台「真實網友心得」卡片幾乎全部來自小紅書。2026-09-14 已做過完整調查並修掉管線缺口，
 結論與原先的假設不同，**不要再依「把 Threads/Google 納入候選池就好」這個方向重做**：
 
 - **回推品項沒有問題**：Threads 的 `search_keyword` 100% 有值，而且就是 `scrape_threads.py`
@@ -155,7 +160,7 @@ Glow Up/
 ├── test_google.py              ← Google SerpAPI 爬蟲
 ├── test_xhs.py                 ← 小紅書 Apify 爬蟲（備用）
 ├── clean_data.py               ← 廣告過濾（送 Claude 評分前先跑）
-├── annotate_testimonials.py    ← 心得卡片專用評論標記（不碰分數，見下方說明）
+├── annotate_testimonials.py    ← 評論標記（不碰分數，供撰寫 reviewSummary 挑評論）
 ├── score_reviews.py            ← Claude 評分主程式
 └── generate_article_image.py   ← 保養專欄文章封面圖生圖工具（見下方說明）
 ```

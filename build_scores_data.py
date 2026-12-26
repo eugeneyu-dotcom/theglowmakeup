@@ -1,14 +1,12 @@
 """
 產生前端用的 scores-data.json：
-- 每個「有綜合評分」的品項 → 真實 AI_Scores 分數（綜合分 + 各指標分 + mentions）
-- 附上該品項「最有可信力的一則評論」：優先小紅書、內容足夠長、讚數高，帳號馬賽克
-前端 detail.html 讀此檔，取代原本用名稱雜湊假造的分數。
+- 每個「有綜合評分」的品項 → 真實 AI_Scores 分數（綜合分 + 各指標分 + 各指標被提到的次數）
+- 保留人工／agent 寫的 reviewSummary（網友評價匯總）
+⚠️ 這兩份 JSON 是公開網址，2026-12-26 起不再輸出網友貼文原文（AdSense「低價值內容」改善）。
+  原始貼文只留在 routed_reviews.json 等不部署的檔案裡算分用，不要再加回 testimonial 欄位。
 用法：/usr/bin/python3 build_scores_data.py
 """
 import csv, io, json, os, re
-
-# 心得卡文字上限（2026-09-24 由 120 放寬）：來源評論中位數 212 字，120 字會讓 69% 卡片被截斷
-TESTIMONIAL_MAX_CHARS = 300
 
 try:
     import opencc
@@ -83,28 +81,6 @@ def clean_xhs_text(text):
     text = _UNICODE_EMOJI_RE.sub("", text)
     text = re.sub(r"[ \t]{2,}", " ", text)
     return text.strip()
-
-
-def mask_author(name):
-    name = (name or "").strip()
-    if not name:
-        return "匿名用戶"
-    # 拉丁文保留前2字、中文保留前1字，其餘遮蔽
-    keep = 2 if re.match(r"^[A-Za-z0-9_.]+$", name[:2]) else 1
-    if len(name) <= keep:
-        return name + "***"
-    return name[:keep] + "*" * min(3, len(name) - keep)
-
-
-def platform_label(p):
-    p = p or ""
-    if "小紅書" in p or "Xiaohongshu" in p:
-        return "小紅書"
-    if "Threads" in p:
-        return "Threads"
-    if "Google" in p:
-        return "Google"
-    return p or "網路社群"
 
 
 def load_item_ids():
@@ -212,133 +188,7 @@ def annotation_rejects_testimonial(ann_store, brand, item_name, url):
     return a.get("is_ad", False) or a.get("product_match") == "mismatch"
 
 
-# Google 搜尋摘要的殘留雜訊：Dcard 的圖片佔位符 megapx、摘要被截斷的尾巴「...」、
-# 以及開頭重複貼上的標題片段。這些是抓取格式造成的，不是網友真的寫的字。
-# megapx 是 Dcard 的圖片佔位符；「為你推薦」「延伸閱讀」等是 Google/站方的介面字，
-# 會被一起抓進摘要，但不是網友寫的內容。
-_GOOGLE_NOISE_RE = re.compile(r"\bmegapx\b\.?", re.IGNORECASE)
-_GOOGLE_CHROME_RE = re.compile(r"\s*(?:\.{3,}\s*)?(?:為你推薦|延伸閱讀|相關文章|更多內容)[.。]?\s*$")
-
-
-def clean_google_text(text):
-    text = _GOOGLE_NOISE_RE.sub(" ", text)
-    text = re.sub(r"\s{2,}", " ", text).strip()
-    for _ in range(2):                                    # 介面字可能疊在省略號後面
-        text = _GOOGLE_CHROME_RE.sub("", text).strip()
-    text = re.sub(r"[.。]?\s*\.{3,}\s*$", "…", text)     # 結尾的 ... → …
-    # 摘要常從句中切起，開頭殘留標點；去掉後若首字仍是標點就再去一次
-    text = re.sub(r"^[\s.、,，。！？!?：:；;·\-–—]+", "", text)
-    return text.strip()
-
-
-def _non_hashtag_len(c):
-    """去掉 #標籤 後的實質文字長度（判斷是不是純標籤貼文）。"""
-    stripped = re.sub(r"#[^\s#]+", "", c)
-    return len(stripped.strip())
-
-
-def _clean_likes(v):
-    """讚數 sanitize：落在 2015~2030 的多半是年份被誤讀，歸零。"""
-    try:
-        v = int(v or 0)
-    except (ValueError, TypeError):
-        return 0
-    if 2015 <= v <= 2030:
-        return 0
-    return max(0, v)
-
-
-def pick_testimonials(reviews, n=3, keep_non_xhs=2):
-    """從一個品項的 routed 評論裡挑最多 n 則有代表性的評論（供產品頁 1~3 則展示，增加可信度）：
-    實質文字足夠、非純標籤、優先小紅書、讚數高；依內容前綴去重避免同則重複貼文洗版。
-    另外保留最多 keep_non_xhs 則 Threads/Google 心得（見下方註解）。"""
-    def ok(r):
-        c = (r.get("content") or "").strip()
-        if len(c) < 30 or len(c) > 400:
-            return False
-        if "【圖片內文】" in c:
-            return False
-        if _non_hashtag_len(c) < 25:   # 幾乎都是 #標籤 的貼文跳過
-            return False
-        return True
-
-    cands = [r for r in reviews if ok(r)]
-    if not cands:
-        cands = [r for r in reviews if (r.get("content") or "").strip()]
-    if not cands:
-        return []
-
-    def rank(r):
-        plat = r.get("platform") or ""
-        is_xhs = 1 if ("小紅書" in plat) else 0
-        c = (r.get("content") or "")
-        substantial = 1 if _non_hashtag_len(c) >= 40 else 0
-        return (is_xhs, substantial, _clean_likes(r.get("likes")))
-
-    ranked = sorted(cands, key=rank, reverse=True)
-    out = []
-    seen_prefix = set()
-
-    def take(r):
-        """通過前綴去重就轉成卡片並加進 out，回傳有沒有真的加入。"""
-        text = (r.get("content") or "").strip().replace("\n", " ")
-        plat_raw = r.get("platform") or ""
-        if "小紅書" in plat_raw:
-            text = clean_xhs_text(text)
-        elif "Google" in plat_raw:
-            text = clean_google_text(text)
-        credit = bool(r.get("credit_author"))  # 使用者指定要完整標注來源帳號的心得（如 @imteacherkyla 圖上心得轉錄）
-        if credit:
-            text = re.sub(r"^【[^】]*】", "", text).strip()
-        prefix = text[:40]
-        if prefix in seen_prefix:
-            return False
-        seen_prefix.add(prefix)
-        # 心得卡字數上限。原本 120 字導致 69% 的卡片被截斷（來源評論中位數 212 字），
-        # 放寬到 300 字後約 64% 的評論可完整顯示；前端預設收合、超過門檻才顯示「展開」。
-        if len(text) > TESTIMONIAL_MAX_CHARS:
-            text = text[:TESTIMONIAL_MAX_CHARS - 2] + "…"
-        out.append({
-            "platform": platform_label(r.get("platform")),
-            "author": r.get("author", "").lstrip("@") if credit else mask_author(r.get("author")),
-            "likes": _clean_likes(r.get("likes")),
-            "text": text,
-        })
-        return True
-
-    for r in ranked:
-        if len(out) >= n:
-            break
-        take(r)
-
-    # 非小紅書（Threads/Google）的候選即使排在 n 名之外也保留。
-    # rank() 把 is_xhs 當第一排序鍵，所以只要某品項湊得出 n 則小紅書，
-    # Threads/Google 就永遠擠不進來——2026-09-17 修好小紅書路由後，
-    # 6 個唇部品項的 8 則 Threads/Google 卡片就是這樣靜默消失的。
-    # 這批候選在 main() 已經過 annotation_allows_testimonial 明確放行
-    # （必須被 LLM 標記為 product_match=match 且非業配），數量極少、
-    # 品質有背書，沒有理由因為排序規則被丟掉。
-    # 2026-11-26：頁面要同時看得到小紅書／Threads／Google 三個社群。
-    # 先讓每個尚未出現的社群（Threads、Google）各拿一則最高排名的，名額還有剩才補同社群的。
-    shown_plats = {c["platform"] for c in out}
-    n_other = 0
-    for want_new in (True, False):
-        for r in ranked:
-            if n_other >= keep_non_xhs:
-                break
-            if "小紅書" in (r.get("platform") or ""):
-                continue
-            lab = platform_label(r.get("platform"))
-            if want_new and lab in shown_plats:
-                continue
-            if take(r):
-                n_other += 1
-                shown_plats.add(lab)
-    return out
-
-
 def main():
-    item_ids = load_item_ids()
 
     # 這份檔案每次都是從 AI_Scores.csv 重新算出來的，但 reviewSummary（網友評價匯總）是
     # 人工/agent 額外補寫、不是從 CSV 算出來的欄位，重建時如果不先讀舊檔就會被整個蓋掉
@@ -352,26 +202,6 @@ def main():
             for k, v in old_data.items():
                 if v.get("reviewSummary"):
                     old_summaries[k] = v["reviewSummary"]
-
-    # 分組 routed 評論 by item_id
-    with open(ROUTED, encoding="utf-8") as f:
-        routed = json.load(f)
-    by_item_id = {}
-    # 沒有 item_id 的 Threads/Google 評論：用 search_keyword 回推品項，先放旁邊，
-    # 等下確認有 LLM 標記背書才併進候選池（見 annotation_allows_testimonial）。
-    kw_to_iid = load_keyword_to_item_id()
-    ann_store = load_annotations()
-    by_item_id_unrouted = {}
-    for r in routed:
-        iid = str(r.get("item_id", "")).strip()
-        if iid:
-            by_item_id.setdefault(iid, []).append(r)
-            continue
-        if not ann_store:
-            continue
-        guess = kw_to_iid.get(_normalize_keyword(r.get("search_keyword")))
-        if guess:
-            by_item_id_unrouted.setdefault(guess, []).append(r)
 
     # 讀 AI_Scores
     with open(AI, encoding="utf-8") as f:
@@ -410,7 +240,7 @@ def main():
             "brand": brand, "name": name,
             "subcat": r.get("Subcategories", "").strip(),
             "composite": None, "indicators": {}, "mentions": 0,
-            "testimonial": None, "testimonials": [],
+            "indicatorMentions": {},
             **({"channel": held[(brand, name)]} if (brand, name) in held else {}),
             **({"reviewSummary": old_summaries[key]} if key in old_summaries else {}),
         })
@@ -425,48 +255,14 @@ def main():
             # mentions 累計各指標被提及次數，作為「這個分數有多少評論撐著」的證據量。
             # 綜合評分列本身沒有 Mentions，所以只能從各指標列加總。
             try:
-                entry["mentions"] += int(float(r.get("Mentions", 0) or 0))
+                n = int(float(r.get("Mentions", 0) or 0))
+                entry["mentions"] += n
+                entry["indicatorMentions"][ind] = entry["indicatorMentions"].get(ind, 0) + n
             except ValueError:
                 pass
 
-    # 只保留有綜合評分的品項，並補上代表評論
-    out = {}
-    n_test = 0
-    n_extra = n_extra_items = 0
-    for key, e in data.items():
-        if e["composite"] is None:
-            continue
-        iid = item_ids.get((e["brand"], e["name"]))
-        # 已路由（小紅書）的評論本來直接進池，完全沒過業配檢核——手動存檔時代還好，
-        # 改成自動抓取之後，品牌行銷稿會直接被印成「真實網友心得」（實際發生過：
-        # NARS 4色眼彩盤的高龍島業配文上了卡片）。這裡補上檢核，但只排除「有標記
-        # 且被判為業配／商品不符」的，沒標記的維持原樣——否則尚未標記過的品項
-        # （標記檔目前只涵蓋一部分）會整批失去心得卡片。
-        pool = [r for r in by_item_id.get(iid, [])
-                if not annotation_rejects_testimonial(ann_store, e["brand"], e["name"],
-                                                      r.get("url"))] if iid else []
-        if iid:
-            # routed_reviews.json 目前同一則貼文有多列重複（同 url），這裡順手去重，
-            # 免得統計數字把重複列也算成不同評論
-            extra, seen_extra = [], set()
-            for r in by_item_id_unrouted.get(iid, []):
-                url = (r.get("url") or "").strip()
-                if url in seen_extra:
-                    continue
-                if annotation_allows_testimonial(ann_store, e["brand"], e["name"], url):
-                    seen_extra.add(url)
-                    extra.append(r)
-            if extra:
-                pool.extend(extra)
-                n_extra_items += 1
-                n_extra += len(extra)
-        if pool:
-            ts = pick_testimonials(pool)
-            if ts:
-                e["testimonials"] = ts
-                e["testimonial"] = ts[0]   # 向下相容：舊版單篇欄位仍保留給 Cruel Battle 等用途
-                n_test += 1
-        out[key] = e
+    # 只保留有綜合評分的品項
+    out = {k: e for k, e in data.items() if e["composite"] is not None}
 
     # 專櫃／開架分流：有 channel 的進 drugstore-scores.json，其餘進 scores-data.json
     out_ds = {k: v for k, v in out.items() if v.get("channel")}
@@ -486,15 +282,11 @@ def main():
     with open(DS_SUM, "w", encoding="utf-8") as f:
         json.dump({v["slug"]: v["composite"] for v in out_ds.values() if v.get("slug")},
                   f, ensure_ascii=False, indent=1, sort_keys=True)
-    n_test = sum(1 for v in out.values() if v.get("testimonials"))
-    print(f"✅ drugstore-scores.json：{len(out_ds)} 個開架品項有真實綜合分，其中 "
-          f"{sum(1 for v in out_ds.values() if v.get('testimonials'))} 個附上代表評論")
-    print(f"✅ scores-data.json：{len(out)} 個品項有真實綜合分，其中 {n_test} 個附上代表評論")
-    if n_extra:
-        print(f"   ↳ 其中 {n_extra} 則來自 Threads/Google（{n_extra_items} 個品項），"
-              f"皆通過 review_annotations.json 的 product_match 檢核")
-    elif ann_store:
-        print("   ↳ Threads/Google 目前沒有任何評論通過標記檢核（標記檔涵蓋範圍還小是正常的）")
+    print(f"✅ drugstore-scores.json：{len(out_ds)} 個開架品項有真實綜合分")
+    print(f"✅ scores-data.json：{len(out)} 個品項有真實綜合分")
+    missing = [k for k, v in {**out, **out_ds}.items() if not v.get("reviewSummary")]
+    if missing:
+        print(f"⚠️ {len(missing)} 個品項還沒有 reviewSummary（商品頁只會顯示評分重點）：" + "、".join(missing))
 
 
 if __name__ == "__main__":
