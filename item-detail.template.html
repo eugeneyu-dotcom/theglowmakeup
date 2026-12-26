@@ -102,7 +102,7 @@
                 <div class="bg-white rounded-[32px] p-8 md:p-12 shadow-sm border border-[#f2a7b5]/10 flex flex-col md:flex-row gap-12 items-stretch">
                     <!-- Left Side: Image -->
                     <div class="w-full md:w-1/2 md:self-start flex items-center justify-center bg-[#fff9f5] rounded-3xl p-8 overflow-hidden group border border-[#f2a7b5]/5 min-h-[300px]">
-                        <img id="product-image" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBTAA7" alt="載入中..." class="max-w-full max-h-[450px] object-contain rounded-2xl group-hover:scale-105 transition-transform duration-500">
+                        <img id="product-image" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBTAA7" alt="" class="max-w-full max-h-[450px] object-contain rounded-2xl group-hover:scale-105 transition-transform duration-500">
                     </div>
                     
                     <!-- Right Side: Content -->
@@ -130,11 +130,11 @@
                             </div>
 
                             <div class="mb-8 flex flex-wrap items-center gap-3">
-                                <a id="product-url" href="#" target="_blank" class="inline-block px-9 py-4.5 bg-[#f2a7b5] text-white font-black rounded-full hover:bg-[#d88a99] transition-all hover:-translate-y-0.5 shadow-[0_6px_20px_rgba(242,167,181,0.3)] text-center text-base tracking-wider">
+                                <a id="product-url" target="_blank" rel="noopener" class="hidden inline-block px-9 py-4.5 bg-[#f2a7b5] text-white font-black rounded-full hover:bg-[#d88a99] transition-all hover:-translate-y-0.5 shadow-[0_6px_20px_rgba(242,167,181,0.3)] text-center text-base tracking-wider">
                                     前往官方看更多
                                 </a>
                                 <!-- momo 點點賺推廣連結（2026-12-15）：site-data.json 有填 momo_url 的商品才顯示 -->
-                                <a id="product-momo-url" href="#" target="_blank" rel="sponsored nofollow noopener" class="hidden inline-block px-9 py-4.5 bg-white text-[#f2a7b5] border-2 border-[#f2a7b5] font-black rounded-full hover:bg-[#f2a7b5] hover:text-white transition-all hover:-translate-y-0.5 text-center text-base tracking-wider">
+                                <a id="product-momo-url" target="_blank" rel="sponsored nofollow noopener" class="hidden inline-block px-9 py-4.5 bg-white text-[#f2a7b5] border-2 border-[#f2a7b5] font-black rounded-full hover:bg-[#f2a7b5] hover:text-white transition-all hover:-translate-y-0.5 text-center text-base tracking-wider">
                                     到 momo 購買
                                 </a>
                             </div>
@@ -175,7 +175,6 @@
                     <h2 class="text-2xl font-black mb-6 italic">Related Items / <span class="text-[#f2a7b5] text-lg not-italic">同類熱門單品</span></h2>
                     <div id="related-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                         <!-- Dynamically populated related items cards, filtered by sidebar brands -->
-                        <div class="text-gray-400 text-sm">載入中...</div>
                     </div>
                 </section>
         </div>
@@ -195,7 +194,7 @@
     </footer>
 
     <!-- Scripts -->
-    <script src="script.js?v=383"></script>
+    <script src="script.js?v=384"></script>
     <script>
         // Global State & Setup
         // 成分資訊：ingredients-data.json 存各品項查證過的真實 INCI 成分表，
@@ -318,7 +317,7 @@
         window.SCORES_DATA = {};
         async function loadScoresData() {
             try {
-                const res = await fetch('scores-data.json?v=52');
+                const res = await fetch('scores-data.json?v=53');
                 window.SCORES_DATA = await res.json();
             } catch (e) {
                 console.error('scores-data.json 載入失敗', e);
@@ -344,7 +343,7 @@
         document.addEventListener('DOMContentLoaded', async () => {
             const params = new URLSearchParams(window.location.search);
             const itemName = params.get('item');
-            const fromContext = params.get('from') || 'board'; // board = 美妝看板, review = 精選評比
+            const fromContext = params.get('from') === 'review' ? 'review' : 'board'; // 只接受這兩個值（會寫進連結，不能原樣輸出網址參數）
             
             if (!itemName) {
                 document.getElementById('product-name').textContent = '未指定商品';
@@ -383,7 +382,7 @@
                         `很抱歉，我們目前沒有「${itemName}」的相關資料，商品連結可能有誤或已下架。`;
                     document.getElementById('product-message').classList.remove('hidden');
                     document.getElementById('product-hashtags').innerHTML = '';
-                    document.getElementById('product-url').classList.add('hidden');
+                    document.getElementById('product-url')?.classList.add('hidden');
                     document.getElementById('panel-title').textContent = '';
                     document.getElementById('panel-desc').textContent = '';
                     document.getElementById('ratings-container').innerHTML =
@@ -398,7 +397,11 @@
                 document.getElementById('product-image').alt = targetItem.name;
                 document.getElementById('product-brand').textContent = targetItem.brand;
                 document.getElementById('product-name').textContent = targetItem.name;
-                document.getElementById('product-url').href = targetItem.url || "#";
+                if (targetItem.url) {
+                    const urlBtn = document.getElementById('product-url');
+                    urlBtn.href = targetItem.url;
+                    urlBtn.classList.remove('hidden');
+                }
                 if (targetItem.momo_url) {
                     const momoBtn = document.getElementById('product-momo-url');
                     momoBtn.href = targetItem.momo_url;
@@ -465,8 +468,10 @@
                     `).join('');
 
                 // 評分細項＋專屬的適合對象／色號：都是這款商品自己的資料，沒有就不顯示
-                const scoredIndicators = (belongingSubcategory.indicators || [])
+                let scoredIndicators = (belongingSubcategory.indicators || [])
                     .filter(indName => getNetizenScore(targetItem, indName) != null);
+                // 商品擺放的分類和評分時的分類不同（例如放在唇釉、以唇油指標評分）時，改列它自己有分數的項目
+                if (scoredIndicators.length === 0) scoredIndicators = Object.keys(scoreEntry?.indicators || {});
                 const blocks = [];
                 if (scoredIndicators.length > 0) {
                     document.getElementById('panel-desc').textContent =
@@ -518,7 +523,7 @@
                             return `
                             <a href="item-detail.html?item=${encodeURIComponent(item.name)}&from=${fromContext}" class="bg-white p-6 rounded-2xl border border-gray-100 hover:border-[#f2a7b5] hover:shadow-lg transition-all group block">
                                 <div class="aspect-square bg-gray-50 rounded-xl mb-4 p-4 overflow-hidden">
-                                    <img src="${item.image || item.img || window.IMG_FALLBACK}" class="w-full h-full object-contain group-hover:scale-110 transition-transform duration-500">
+                                    <img src="${item.image || item.img || window.IMG_FALLBACK}" class="w-full h-full object-contain group-hover:scale-110 transition-transform duration-500" alt="${item.brand} ${item.name}" loading="lazy">
                                 </div>
                                 <h3 class="font-bold text-lg mb-1 group-hover:text-[#f2a7b5] transition-colors">${item.name}</h3>
                                 <p class="text-sm text-gray-500 mb-3">${item.brand}</p>
@@ -529,7 +534,7 @@
                         `;
                         }).join('');
                     } else {
-                        relatedGrid.innerHTML = '<div class="text-gray-400 text-sm col-span-full py-8 text-center bg-white rounded-3xl border border-gray-100">暫無相關商品</div>';
+                        document.getElementById('related-section').classList.add('hidden');
                     }
                 }
 

@@ -20,6 +20,7 @@
 
 const fs = require('fs');
 const path = require('path');
+const { renderPage } = require('./_ssr');
 
 const SITE = 'https://www.theglowmakeup.org';
 
@@ -129,13 +130,7 @@ function renderDetailHtml(template, sub, fromContext, details) {
             `id="og-image" content="${escapeHtml(image)}">`
         );
     }
-    // 可見內容：H1。商品清單與評比表仍由前端渲染（資料量大、且有排序/篩選互動），
-    // 這支 function 只負責把「這一頁是什麼」寫進伺服器回傳的 HTML。
-    swap(
-        '<h1 id="page-title" class="text-4xl font-black italic relative z-10">載入中...</h1>',
-        `<h1 id="page-title" class="text-4xl font-black italic relative z-10">${escapeHtml(modeLabel + '：' + sub)}</h1>`
-    );
-
+    // 可見內容（H1、評分總覽、品牌、商品清單或評比表）由 _ssr.js 跑範本自己的程式寫入
     return html;
 }
 
@@ -146,7 +141,7 @@ module.exports = async (req, res) => {
         const raw = q.sub;
         const sub = (typeof raw === 'string' ? raw : Array.isArray(raw) ? raw[0] : '').trim();
         const fromRaw = q.from;
-        const fromContext = (typeof fromRaw === 'string' ? fromRaw : 'board') || 'board';
+        const fromContext = fromRaw === 'review' ? 'review' : 'board';
 
         res.setHeader('Content-Type', 'text/html; charset=utf-8');
 
@@ -172,7 +167,15 @@ module.exports = async (req, res) => {
         }
 
         res.setHeader('Cache-Control', 'public, max-age=0, s-maxage=3600, stale-while-revalidate=86400');
-        res.status(200).send(renderDetailHtml(template, sub, fromContext, details));
+        const page = renderDetailHtml(template, sub, fromContext, details);
+        try {
+            res.status(200).send(await renderPage(page, 'detail.template.html',
+                `?sub=${encodeURIComponent(sub)}&from=${fromContext}`,
+                ['all-products-section', 'review-table-section']));
+        } catch (err) {
+            console.error(err);          // 渲染失敗：退回只改好 head 的版本，內容由瀏覽器畫
+            res.status(200).send(page);
+        }
     } catch (err) {
         try {
             res.setHeader('Content-Type', 'text/html; charset=utf-8');

@@ -10,28 +10,47 @@
 // 照常重畫（篩選、展開等互動不受影響），因為是同一支函式，畫面不會跳。
 //
 // 什麼時候要跑：articles.json、scores-data.json、site-data.json、drugstore-products.json、
-// drugstore-score-summary.json 有更新後。generate_sitemap.py 跑完會自動呼叫這支。
+// drugstore-score-summary.json、new-products.json 有更新後。generate_sitemap.py 跑完會自動呼叫這支。
 //   node prerender_lists.js          → 更新各頁
 //   node prerender_lists.js --check  → 只檢查，有過期的頁面就 exit 1
 //
-// 刻意不預先輸出的區塊：最新情報的「本月新品」「網友怎麼說」（每天輪替，交給前端）。
+// 會隨日期變動的區塊：
+//   - 最新情報「網友怎麼說」每天輪替 6 款。這裡固定用 VOICES_DAY 那天的選法，內容才不會每天過期；
+//     瀏覽器載入後會換成當天的 6 款。
+//   - 首頁「Olive Young 新品」只列近 3 個月登錄的商品，跨月後 --check 可能回報過期，重跑即可。
+// hideWhenEmpty：容器沒有內容時，把外層區塊加上 hidden（有內容就拿掉），不留空標題或空按鈕。
 
 const fs = require('fs');
 const path = require('path');
 const vm = require('vm');
 
 const ROOT = __dirname;
+const VOICES_DAY = 20815;
 
 // 每頁要建立哪些容器、呼叫哪些 render 函式、把哪些容器的結果寫回 HTML
 const PAGES = [
     {
-        // 首頁（2026-12-10）：最新文章、新品快報、熱門榜單、跑馬燈。殘酷擂台（雷達圖、左右聲量）交給前端。
+        // 首頁：輪播、跑馬燈、新品快報、熱門榜單、最新文章；2026-12-27 起殘酷擂台預設的那一組也寫進 HTML。
         file: 'index.html',
-        ids: ['marquee-content', 'new-products-row', 'new-products-grid', 'new-products-count', 'new-products-toggle-btn',
+        ids: ['mainSlider', 'sliderDots', 'marquee-content',
+              'new-products-row', 'new-products-grid', 'new-products-count', 'new-products-toggle-btn',
               'new-products-drug-row', 'new-products-drug-grid', 'new-products-drug-count', 'new-products-drug-toggle-btn',
-              'latest-articles-grid', 'ranking-tabs', 'rankings-grid'],
-        run: 'Promise.all([renderMarquee(), renderNewProducts(), renderLatestArticlesSection(), initRankings()])',
-        inject: ['marquee-content', 'new-products-grid', 'latest-articles-grid', 'ranking-tabs', 'rankings-grid'],
+              'latest-articles-grid', 'ranking-tabs', 'rankings-grid',
+              'battle-tabs', 'battle-title', 'battle-item-left', 'battle-item-right',
+              'sentiment-left', 'sentiment-right', 'battle-radar-container'],
+        run: 'Promise.all([initSlider(), renderMarquee(), renderNewProducts(), renderLatestArticlesSection(), initRankings(), initBattle()])',
+        inject: ['mainSlider', 'sliderDots', 'marquee-content',
+                 'new-products-grid', 'new-products-count', 'new-products-toggle-btn',
+                 'new-products-drug-grid', 'new-products-drug-count', 'new-products-drug-toggle-btn',
+                 'latest-articles-grid', 'ranking-tabs', 'rankings-grid',
+                 'battle-tabs', 'battle-title', 'battle-item-left', 'battle-item-right',
+                 'sentiment-left', 'sentiment-right', 'battle-radar-container'],
+        hideWhenEmpty: {
+            'new-products-toggle-btn': 'new-products-toggle-wrap',
+            'new-products-drug-grid': 'new-products-drug-row',
+            'new-products-drug-toggle-btn': 'new-products-drug-toggle-wrap',
+        },
+        optional: ['new-products-drug-count'],
     },
     {
         file: 'skincare-blog.html',
@@ -41,9 +60,10 @@ const PAGES = [
     },
     {
         file: 'news.html',
-        ids: ['weekly-news'],
-        run: 'renderWeeklyNews()',
-        inject: ['weekly-news'],
+        ids: ['weekly-news', 'news-new-products-section', 'news-new-products', 'news-voices-section', 'news-voices'],
+        run: `Promise.all([renderWeeklyNews(), renderNewsNewProducts(), renderNewsVoices(${VOICES_DAY})])`,
+        inject: ['weekly-news', 'news-new-products', 'news-voices'],
+        hideWhenEmpty: { 'news-new-products': 'news-new-products-section', 'news-voices': 'news-voices-section' },
     },
     {
         file: 'board-landing.html',
@@ -97,9 +117,16 @@ class FakeElement {
         this.dataset = {};
         this.classList = { add() {}, remove() {}, toggle() {}, contains() { return false; } };
         this.children = [];
-        this.textContent = '';
         this._parent = null;
     }
+    get textContent() { return this._text || ''; }
+    set textContent(v) {
+        this._text = String(v);
+        this.innerHTML = this._text.replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
+    }
+    get innerText() { return this.textContent; }
+    set innerText(v) { this.textContent = v; }
+    remove() {}
     // 首頁新品快報的 fillNewProductsRow() 會讀 toggleBtn.parentElement
     get parentElement() { return this._parent || (this._parent = new FakeElement('')); }
     querySelector() { return null; }
@@ -150,6 +177,16 @@ function makeContext(ids) {
     return { ctx: vm.createContext(ctx), elements };
 }
 
+// 依有沒有內容，切換外層區塊開頭標籤的 hidden
+function setHidden(html, id, hidden) {
+    const re = new RegExp(`(<[a-z0-9]+\\b[^>]*\\bid="${escapeRe(id)}"[^>]*\\bclass=")([^"]*)(")`);
+    if (!re.test(html)) throw new Error(`找不到 #${id}（id 要寫在 class 前面）`);
+    return html.replace(re, (m, a, cls, b) => {
+        const list = cls.split(/\s+/).filter(c => c && c !== 'hidden');
+        return a + (hidden ? ['hidden', ...list] : list).join(' ') + b;
+    });
+}
+
 function escapeRe(s) { return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }
 
 async function renderPage(page, scriptSrc) {
@@ -160,7 +197,8 @@ async function renderPage(page, scriptSrc) {
     for (const id of page.inject) {
         let html = elements[id].innerHTML.trim();
         if (TRANSFORMS[id]) html = TRANSFORMS[id](html);
-        if (!html) throw new Error(`${page.file}: #${id} 沒有畫出任何內容`);
+        const mayBeEmpty = (page.hideWhenEmpty && page.hideWhenEmpty[id]) || (page.optional || []).includes(id);
+        if (!html && !mayBeEmpty) throw new Error(`${page.file}: #${id} 沒有畫出任何內容`);
         out[id] = html;
     }
     return out;
@@ -181,6 +219,7 @@ async function main() {
             if (!re.test(html)) throw new Error(`${page.file}: 找不到 <!--prerender:${id}--> 標記`);
             html = html.replace(re, (m, a, b) => `${a}\n${inner}\n${b}`);
         }
+        for (const [id, wrapId] of Object.entries(page.hideWhenEmpty || {})) html = setHidden(html, wrapId, !rendered[id]);
         if (html !== original) {
             stale.push(page.file);
             if (!check) fs.writeFileSync(file, html);

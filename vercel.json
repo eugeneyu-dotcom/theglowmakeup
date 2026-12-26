@@ -23,10 +23,10 @@
       "includeFiles": "{article.template.html,articles.json}"
     },
     "api/item-detail.js": {
-      "includeFiles": "{item-detail.template.html,site-data.json,scores-data.json}"
+      "includeFiles": "{item-detail.template.html,script.js,site-data.json,scores-data.json,ingredients-data.json,ingredient_warnings.json}"
     },
     "api/detail.js": {
-      "includeFiles": "{detail.template.html,site-data.json,scores-data.json}"
+      "includeFiles": "{detail.template.html,script.js,site-data.json,scores-data.json}"
     },
     "api/drugstore-detail.js": {
       "includeFiles": "{drugstore-detail.template.html,drugstore-products.json,drugstore-scores.json,drugstore-score-map.json}"

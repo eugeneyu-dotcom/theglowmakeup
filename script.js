@@ -1255,7 +1255,7 @@ async function getScoresData() {
     if (!scoresDataPromise) {
         scoresDataPromise = (async () => {
             try {
-                const response = await fetch('scores-data.json?v=52');
+                const response = await fetch('scores-data.json?v=53');
                 scoresDataCache = await response.json();
                 return scoresDataCache;
             } catch (err) {
@@ -1515,7 +1515,7 @@ async function initBattle() {
     track.querySelectorAll('.battle-btn').forEach(btn => {
         btn.addEventListener('click', () => switchBattle(btn.dataset.subcat, btn));
     });
-    switchBattle(subs[0], track.querySelector('.battle-btn'));
+    return switchBattle(subs[0], track.querySelector('.battle-btn'));
 }
 
 function scrollBattleTabs(direction) {
@@ -1557,7 +1557,7 @@ async function switchBattle(subcat, el) {
     battleState.left = items[0];
     battleState.right = items[1];
     document.getElementById('battle-cards-row')?.classList.remove('hidden');
-    renderBattle();
+    return renderBattle();
 }
 
 function onBattleSelect(side, key) {
@@ -1571,21 +1571,21 @@ function onBattleSelect(side, key) {
 function renderBattle() {
     const { subcat, left, right } = battleState;
     if (!left || !right) return;
-    const leftCard = document.querySelector('#battle-center .group:first-child');
-    const rightCard = document.querySelector('#battle-center .group:last-child');
-    [[leftCard, left], [rightCard, right]].forEach(([card, item]) => {
-        const img = card.querySelector('img');
+    [['left', left], ['right', right]].forEach(([side, item]) => {
+        const box = document.getElementById(`battle-item-${side}`);
+        if (!box) return;
         const full = item.img || '';
         const thumb = thumbOf(full);
-        img.onerror = null;
-        if (thumb !== full) img.onerror = () => { img.onerror = null; img.src = full; };
-        img.src = thumb;
-        img.alt = `${item.brand} ${item.name}`;
-        card.querySelector('p').innerText = `${item.brand} ${item.name}`;
+        const fallback = thumb !== full ? ` onerror="this.onerror=null;this.src='${escHtml(full)}'"` : '';
+        box.innerHTML = `
+            <div class="aspect-square p-1 md:p-3">
+                <img src="${escHtml(thumb)}"${fallback} alt="${escHtml(`${item.brand} ${item.name}`)}" class="w-full h-full object-contain">
+            </div>
+            <p class="font-black text-sm md:text-base text-[#2d2d2d] leading-snug mt-3 flex-grow">${escHtml(`${item.brand} ${item.name}`)}</p>`;
     });
     initSentimentAnalysis('left', left);
     initSentimentAnalysis('right', right);
-    updateBattleRadarChart(subcat, left, right);
+    return updateBattleRadarChart(subcat, left, right);   // 回傳 Promise，prerender_lists.js 要等雷達圖畫完
 }
 
 // ===== 殘酷擂台：商品選擇器（縮圖卡片）=====

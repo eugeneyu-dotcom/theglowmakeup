@@ -27,6 +27,7 @@
 
 const fs = require('fs');
 const path = require('path');
+const { renderPage } = require('./_ssr');
 
 const SITE = 'https://www.theglowmakeup.org';
 
@@ -75,22 +76,6 @@ function absoluteImage(raw) {
     } catch (err) {
         return '';
     }
-}
-
-// 評價重點：跟 script.js 的 AMBIGUOUS_INDICATORS、reviewPoints() 同一套規則，要一起改
-const AMBIGUOUS_INDICATORS = new Set(['吃粉程度', '刷痕殘留度', '厚重度', '沾杯程度', '染唇狀況', '氧化變色率', '油感厚度', '致痘風險', '質地黏膩度', '卸除難易度']);
-function reviewPoints(entry) {
-    if (!entry || entry.composite == null) return [];
-    const rated = Object.entries(entry.indicators || {}).filter(([n]) => !AMBIGUOUS_INDICATORS.has(n));
-    const talked = Object.entries(entry.indicatorMentions || {}).filter(([, n]) => n > 0)
-        .sort((a, b) => b[1] - a[1]).slice(0, 3).map(([n, c]) => `${n}（${c} 次）`);
-    const good = rated.filter(([, v]) => v >= 4).sort((a, b) => b[1] - a[1]).slice(0, 3).map(([n, v]) => `${n} ${v.toFixed(1)}`);
-    const weak = rated.filter(([, v]) => v < 3.5).sort((a, b) => a[1] - b[1]).slice(0, 2).map(([n, v]) => `${n} ${v.toFixed(1)}`);
-    return [['最多人討論', talked], ['評價較好', good], ['評價較低', weak]].filter(([, list]) => list.length);
-}
-function reviewPointsHtml(entry) {
-    return reviewPoints(entry).map(([label, list]) =>
-        `<div class="flex gap-3"><dt class="shrink-0 w-20 font-black text-[#b8912e]">${label}</dt><dd class="font-bold text-gray-700">${escapeHtml(list.join('、'))}</dd></div>`).join('');
 }
 
 function renderItemHtml(template, item, subcategoryName, scoreEntry) {
@@ -185,35 +170,7 @@ function renderItemHtml(template, item, subcategoryName, scoreEntry) {
         `<script type="application/ld+json" id="breadcrumb-jsonld">${breadcrumbSchema}</script>`
     );
 
-    // 可見內容：品牌、商品名（H1）、商品圖、網友評價匯總與評價重點（不轉貼網友貼文）。
-    swap(
-        '<span id="product-brand" class="text-base font-black tracking-widest text-[#f2a7b5] uppercase mb-3 block">品牌名稱</span>',
-        `<span id="product-brand" class="text-base font-black tracking-widest text-[#f2a7b5] uppercase mb-3 block">${escapeHtml(item.brand)}</span>`
-    );
-    swap(
-        '<h1 id="product-name" class="text-3xl md:text-4xl font-black text-[#2d2d2d] leading-tight mb-2">商品名稱</h1>',
-        `<h1 id="product-name" class="text-3xl md:text-4xl font-black text-[#2d2d2d] leading-tight mb-2">${escapeHtml(item.name)}</h1>`
-    );
-    if (item.image || item.img) {
-        swap(
-            'id="product-image" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBTAA7" alt="載入中..."',
-            `id="product-image" src="${escapeHtml(item.image || item.img)}" alt="${escapeHtml(fullName)}"`
-        );
-    }
-    const summary = (scoreEntry && scoreEntry.reviewSummary) || '';
-    const points = reviewPointsHtml(scoreEntry);
-    if (summary || points) {
-        swap('<div id="review-summary-section" class="hidden mb-8', '<div id="review-summary-section" class="mb-8');
-        swap(
-            '<p id="review-summary-text" class="text-base text-gray-700 leading-relaxed font-bold"></p>',
-            `<p id="review-summary-text" class="text-base text-gray-700 leading-relaxed font-bold">${escapeHtml(summary)}</p>`
-        );
-        swap(
-            '<dl id="review-points" class="mt-4 space-y-2 text-sm"></dl>',
-            `<dl id="review-points" class="mt-4 space-y-2 text-sm">${points}</dl>`
-        );
-    }
-
+    // 可見內容（品牌、商品名、圖、評價匯總、評分、成分、相關商品）由 _ssr.js 跑範本自己的程式寫入
     return html;
 }
 
@@ -222,22 +179,32 @@ module.exports = async (req, res) => {
         const template = readTemplate();
         const raw = req.query && req.query.item;
         const itemName = typeof raw === 'string' ? raw : Array.isArray(raw) ? raw[0] : '';
+        const from = req.query && req.query.from === 'review' ? 'review' : 'board';
+        const search = `?item=${encodeURIComponent(itemName || '')}&from=${from}`;
+        // 渲染失敗就退回只改好 head 的版本，內容由瀏覽器畫，不要讓頁面掛掉
+        const render = async (html, prune) => {
+            try {
+                return await renderPage(html, 'item-detail.template.html', search, prune);
+            } catch (err) {
+                console.error(err);
+                return html;
+            }
+        };
         const hit = findItem(readJson('site-data.json'), itemName);
 
         res.setHeader('Content-Type', 'text/html; charset=utf-8');
 
         if (!hit) {
             // 查無此商品：回 404，讓 Google 正確判斷這不是一個真實頁面（避免軟 404
-            // ⚠️ 這個 404 是這條路徑唯一的防線：送出去的是「未改寫的原始範本」，
+            // ⚠️ 這個 404 是這條路徑唯一的防線：送出去的 head 是「未改寫的原始範本」，
             // 裡面的 canonical 仍指向 board-landing.html、og:url 仍指向首頁。回 404 時
             // Google 直接丟棄整頁、不採信 canonical，所以沒差；但若日後有人把這裡改成
             // 回 200（例如覺得 404 體驗不好），這批不存在的網址就會變成「宣告自己是
             // board-landing.html 複本」的可索引頁面，比沒改之前更糟。要改成 200 的話，
             // canonical / og:url 必須一併改成指向自己或整個拿掉。
-            // 變成「已檢索但未建立索引」的雜訊）。頁面內容仍照舊由 CSR 補上
-            // 「找不到此商品」那一整組畫面，使用者看到的東西不變。
+            // 變成「已檢索但未建立索引」的雜訊）。頁面內容是「找不到此商品」那一整組畫面。
             res.setHeader('Cache-Control', 'public, max-age=0, s-maxage=60, stale-while-revalidate=600');
-            res.status(404).send(template);
+            res.status(404).send(await render(template, ['product-url', 'product-momo-url', 'ingredients-section', 'related-section', 'review-summary-section']));
             return;
         }
 
@@ -259,7 +226,9 @@ module.exports = async (req, res) => {
         }
 
         res.setHeader('Cache-Control', 'public, max-age=0, s-maxage=3600, stale-while-revalidate=86400');
-        res.status(200).send(renderItemHtml(template, hit.item, hit.subcategoryName, scoreEntry));
+        res.status(200).send(await render(
+            renderItemHtml(template, hit.item, hit.subcategoryName, scoreEntry),
+            ['product-message', 'product-url', 'product-momo-url', 'ingredients-section']));
     } catch (err) {
         try {
             res.setHeader('Content-Type', 'text/html; charset=utf-8');
