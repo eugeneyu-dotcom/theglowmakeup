@@ -163,7 +163,7 @@
         <p class="text-gray-400 text-sm">© 2026 美妝生活誌 - 妳的最美應援團</p>
     </footer>
 
-    <script src="script.js?v=380"></script>
+    <script src="script.js?v=381"></script>
     <script>
         const indicatorDescriptions = {
             // 底妝 / 彩妝
@@ -320,11 +320,7 @@
                     <div class="flex justify-between items-center mb-4"><span class="text-base font-black">累積真實社群評論：${totalMentions.toLocaleString()} 則</span><span class="text-[#e05a47] font-black text-xs">平均 ★${avgComposite.toFixed(1)}</span></div>
                     <div class="w-full h-3 bg-gray-100 rounded-full flex overflow-hidden"><div class="h-full bg-gradient-to-r from-[#f2a7b5] to-[#e05a47]" style="width: ${Math.round((avgComposite / 5) * 100)}%"></div></div>
                 </div>
-            ` : `
-                <div class="bg-white/85 backdrop-blur-md rounded-2xl p-6 border border-[#f2a7b5]/10 shadow-sm">
-                    <span class="text-sm font-bold text-gray-400">此分類評分資料建置中，敬請期待</span>
-                </div>
-            `;
+            ` : '';
 
             dashboardContainer.innerHTML = `
                 <div class="relative z-10 grid grid-cols-1 lg:grid-cols-2 gap-10">
@@ -389,6 +385,13 @@
                 const data = await response.json();
 
                 const details = data.subcategoryDetails?.[sub];
+                // 整個分類都還沒有評分：不顯示空頁，帶回專櫃美妝首頁（正式站由 api/detail.js 先轉址，
+                // 這裡是備援）。評分檔載入失敗（空物件）時不轉，避免誤傷正常分類。
+                if (details && Object.keys(window.SCORES_DATA).length > 0
+                    && !(details.items || []).some(it => getItemEntry(it)?.composite != null)) {
+                    window.location.replace('board-landing.html');
+                    return;
+                }
                 if (details) {
                     const ogImageItem = (details.items || []).find(it => it.image || it.img);
                     if (ogImageItem) {
@@ -612,6 +615,9 @@
                                 return mb - ma;
                             });
                             const topMentionItems = sortedByMentions.filter(item => {
+                                // 沒有評分資料的商品不標「近期熱門」
+                                const entry = getItemEntry(item);
+                                if (!entry || entry.composite == null || !entry.mentions) return false;
                                 if (selectedBrands.size === 0) return true;
                                 return selectedBrands.has(item.brand);
                             }).slice(0, 3);

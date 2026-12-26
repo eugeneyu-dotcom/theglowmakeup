@@ -38,7 +38,7 @@ async function getArticles() {
     if (!articlesPromise) {
         articlesPromise = (async () => {
             try {
-                const res = await fetch('articles.json?v=362');
+                const res = await fetch('articles.json?v=363');
                 const data = await res.json();
                 articlesCache = (data.articles || []).slice().sort((a, b) => (b.date || '').localeCompare(a.date || ''));
             } catch (err) {
@@ -196,7 +196,7 @@ async function renderNewProducts() {
         const data = await res.json();
         const products = data.products || [];
         if (products.length === 0) {
-            grid.innerHTML = '<div class="text-gray-400 text-sm">新品資訊整理中</div>';
+            grid.innerHTML = '<div class="text-gray-400 text-sm">目前沒有新品資訊</div>';
             return;
         }
         fillNewProductsRow('new-products', products.filter(p => (p.group || 'counter') === 'counter'));
@@ -546,7 +546,7 @@ async function renderDrugstore() {
     const dsScoreColor = (s) => s >= 4.5 ? '#d4af37' : s >= 4.0 ? '#f2a7b5' : s >= 3.5 ? '#6b7280' : s >= 3.0 ? '#e29547' : '#e05a47';
     if (products.length === 0) {
         filters.innerHTML = '';
-        list.innerHTML = '<div class="text-center text-gray-400 text-sm py-12">商品整理中，敬請期待</div>';
+        list.innerHTML = '<div class="text-center text-gray-400 text-sm py-12">商品暫時無法顯示，請重新整理頁面</div>';
         return;
     }
     const st = window.drugstoreState;
@@ -633,7 +633,7 @@ async function renderDrugstore() {
                 ? `<button type="button" data-jump-toggle class="ds-jump-chip ds-jump-toggle">${showAll ? '收合 ▲' : `展開全部 ${jumpBrands.length} 個品牌 ▼`}</button>` : '';
             jumpBar = `<div class="ds-jump-bar"><div class="ds-jump-inner"><span class="ds-jump-label">快速找品牌</span>${chips}${toggle}</div></div>`;
         }
-        list.innerHTML = jumpBar + (blocks || '<div class="text-center text-gray-400 text-sm py-12">這個分類商品整理中，敬請期待</div>');
+        list.innerHTML = jumpBar + (blocks || '<div class="text-center text-gray-400 text-sm py-12">這個分類目前沒有商品</div>');
         const jt = list.querySelector('[data-jump-toggle]');
         if (jt) jt.addEventListener('click', () => { st.jumpOpen = !st.jumpOpen; draw(); });
         list.querySelectorAll('a[data-jump]').forEach(a => a.addEventListener('click', e => {
@@ -868,7 +868,7 @@ async function initRankings() {
         .sort((a, b) => bySubcat[b].length - bySubcat[a].length);
 
     if (categories.length === 0) {
-        grid.innerHTML = '<div class="text-gray-400 text-sm">評分資料累積中，敬請期待</div>';
+        grid.innerHTML = '<div class="text-gray-400 text-sm">評分暫時無法顯示，請重新整理頁面</div>';
         if (tabsEl) tabsEl.innerHTML = '';
         return;
     }
@@ -1031,7 +1031,7 @@ const HOME_QUIZ_CONFIG = {
             const matched = articles.filter(a => (a.concerns || []).includes(value)).slice(0, 3);
             const list = matched.length
                 ? matched.map(a => `<a href="${a.url}" class="text-[#f2a7b5] font-bold block mt-2">${a.title} ➔</a>`).join('')
-                : '<p class="text-gray-400 text-sm mt-2">此主題文章準備中</p>';
+                : '<p class="text-gray-400 text-sm mt-2">目前沒有符合的文章</p>';
             return {
                 title: `為妳推薦：「${value}」相關文章`,
                 html: `${list}<br><a href="skincare-blog.html" class="text-[#f2a7b5] font-bold">查看全部保養文章 ➔</a>`
@@ -1060,7 +1060,7 @@ const HOME_QUIZ_CONFIG = {
                     const score = e.indicators[pp.indicator];
                     return `<a href="item-detail.html?item=${encodeURIComponent(e.name)}&from=board" class="text-[#f2a7b5] font-bold block mt-2">${e.brand} ${e.name}（${pp.indicator} ${score.toFixed(1)} <span class="text-gray-400 font-normal text-xs">‧總分 ${e.composite.toFixed(1)}</span>）➔</a>`;
                 }).join('')
-                : '<p class="text-gray-400 text-sm mt-2">此分類評分資料建置中</p>';
+                : '<p class="text-gray-400 text-sm mt-2">目前沒有符合的商品</p>';
 
             // 結果下方附相關文章，承接「還想多了解一點」的訪客；沒有可用文章的組合直接不顯示這區塊，
             // 不放「準備中」佔位（商品推薦本身已是完整結果，不需要為了硬塞文章而顯得像未完成）
@@ -1092,7 +1092,7 @@ const HOME_QUIZ_CONFIG = {
             const items = await topItemsForSubcat(value, 2);
             const list = items.length
                 ? items.map(e => `<a href="item-detail.html?item=${encodeURIComponent(e.name)}&from=board" class="text-[#f2a7b5] font-bold block mt-2">${e.brand} ${e.name}（★${e.composite.toFixed(1)}）➔</a>`).join('')
-                : '<p class="text-gray-400 text-sm mt-2">此分類評分資料建置中</p>';
+                : '<p class="text-gray-400 text-sm mt-2">目前沒有符合的商品</p>';
             return { title: `為妳推薦：社群高分「${value}」`, html: `依真實社群評分，這幾款最受好評：${list}` };
         }
     }
@@ -1169,7 +1169,7 @@ async function renderQuizStep2(category) {
                 <h3 class="font-bold text-lg">${opt}</h3>
             </div>
         `).join('')
-        : '<p class="text-gray-400 text-sm">此類別評分資料建置中，敬請期待</p>';
+        : '<p class="text-gray-400 text-sm">目前沒有符合的選項，請改選其他類別</p>';
     step2.classList.remove('hidden');
 }
 
@@ -1462,7 +1462,7 @@ async function renderBoardBrands(container, filters) {
 async function renderSpotlightCardsInto(container, mode) {
     const items = await topItemsOverall(4);
     if (items.length === 0) {
-        container.innerHTML = '<div class="col-span-full text-center text-gray-400 text-sm py-12">評分資料建置中，敬請期待</div>';
+        container.innerHTML = '<div class="col-span-full text-center text-gray-400 text-sm py-12">評分暫時無法顯示，請重新整理頁面</div>';
         return;
     }
     container.innerHTML = items.map(e => spotlightCardHtml(e, mode)).join('');
@@ -1482,7 +1482,7 @@ async function renderSubcatTop5(containerId, subcat) {
     if (!container) return;
     const [items, siteData] = await Promise.all([topItemsForSubcat(subcat, 5), getSiteData()]);
     if (items.length === 0) {
-        container.innerHTML = '<div class="text-center text-gray-400 text-sm py-12">此分類評分資料建置中，敬請期待</div>';
+        container.innerHTML = '<div class="text-center text-gray-400 text-sm py-12">評分暫時無法顯示，請重新整理頁面</div>';
         return;
     }
     const indicators = siteData?.subcategoryDetails?.[subcat]?.indicators || Object.keys(items[0].indicators || {});
@@ -1540,7 +1540,7 @@ async function initBattle() {
     });
     const subs = Object.keys(bySub).filter(s => bySub[s].length >= 2);
     if (subs.length === 0) {
-        track.innerHTML = '<div class="text-gray-400 text-sm py-2">評分資料累積中，敬請期待</div>';
+        track.innerHTML = '<div class="text-gray-400 text-sm py-2">評分暫時無法顯示，請重新整理頁面</div>';
         return;
     }
     subs.sort((a, b) => {
@@ -1583,10 +1583,10 @@ async function switchBattle(subcat, el) {
 
     if (items.length < 2) {
         document.getElementById('battle-cards-row')?.classList.add('hidden');
-        document.getElementById('battle-radar-container').innerHTML = '<p class="text-xs font-bold text-gray-400 py-10">此分類真實評分資料仍在累積中，敬請期待！</p>';
+        document.getElementById('battle-radar-container').innerHTML = '<p class="text-xs font-bold text-gray-400 py-10">這個分類的評分商品不足 2 款，無法比較</p>';
         ['left', 'right'].forEach(side => {
             const panel = document.getElementById(`sentiment-${side}`);
-            if (panel) panel.innerHTML = '<p class="text-xs font-bold text-gray-400 text-center py-10">資料累積中</p>';
+            if (panel) panel.innerHTML = '<p class="text-xs font-bold text-gray-400 text-center py-10">沒有可比較的資料</p>';
         });
         return;
     }
@@ -1868,16 +1868,18 @@ async function updateBattleRadarChart(subcategory, leftItem, rightItem) {
     `;
 }
 
-// 「精選評比」是評分導向的下拉選單，子分類底下如果一個有真實綜合分的品項都沒有，
-// 選了也是死路，所以在選單層級就先隱藏（型/分類/子分類三層都是空的就整層拿掉）。
-// 「專櫃美妝」則維持完整商品目錄，不受評分進度影響。
+// 子分類底下如果一個有真實綜合分的品項都沒有，選了也是死路，所以「專櫃美妝」「精選評比」
+// 兩個選單和站內搜尋都先隱藏它（型/分類/子分類三層都是空的就整層拿掉）。
+// 由 scores-data.json 判斷：該分類一有評分，下次載入就會自動出現，不用改程式。
+// 評分檔載入失敗時回 null，代表「無從判斷」，選單維持完整清單，不要整個變空白。
 async function getScoredSubcats() {
     const scores = await getScoresData();
-    if (!scores) return new Set();
+    if (!scores) return null;
     return new Set(Object.values(scores).filter(e => e.composite != null).map(e => e.subcat));
 }
 
 function filterTypesByScoredSubcats(types, scoredSubcats) {
+    if (!scoredSubcats) return types;
     return types
         .map(type => {
             const categories = type.categories
@@ -2064,9 +2066,7 @@ async function initNav() {
                 if (target.name === '專櫃美妝') fromContext = 'board';
                 else if (target.name === '精選評比') fromContext = 'review';
 
-                const menuTypes = fromContext === 'review'
-                    ? filterTypesByScoredSubcats(target.types, scoredSubcats)
-                    : target.types;
+                const menuTypes = filterTypesByScoredSubcats(target.types, scoredSubcats);
 
                 menuTypes.forEach((type, index) => {
                     const typeEl = document.createElement('div');
@@ -2156,9 +2156,7 @@ function renderMobileNav(data, scoredSubcats) {
             `;
         } else {
             let fromContext = target.name === '精選評比' ? 'review' : 'board';
-            const menuTypes = fromContext === 'review'
-                ? filterTypesByScoredSubcats(target.types, scoredSubcats)
-                : target.types;
+            const menuTypes = filterTypesByScoredSubcats(target.types, scoredSubcats);
 
             // 桌機版點父層連結會進首頁（專櫃＝board-landing、精選評比＝review-landing），手機版父層只負責展開，
             // 所以要在子選單最上面補一個「全部」連結，不然手機完全進不了這兩個頁面
@@ -2295,10 +2293,11 @@ function normalizeSearchText(s) {
 
 async function buildSearchIndex() {
     if (searchIndexCache) return searchIndexCache;
-    const [siteData, articles] = await Promise.all([getSiteData(), getArticles()]);
+    const [siteData, articles, scoredSubcats] = await Promise.all([getSiteData(), getArticles(), getScoredSubcats()]);
     const items = [];
     if (siteData && siteData.subcategoryDetails) {
         Object.entries(siteData.subcategoryDetails).forEach(([subcat, detail]) => {
+            if (scoredSubcats && !scoredSubcats.has(subcat)) return;   // 還沒有評分的分類不列入搜尋
             (detail.items || []).forEach(it => {
                 items.push({
                     type: 'item',

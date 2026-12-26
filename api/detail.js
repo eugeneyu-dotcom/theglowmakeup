@@ -44,6 +44,24 @@ function readSiteData() {
     return siteDataCache;
 }
 
+// 這個分類是否至少有一款商品有綜合分。評分檔讀不到時回 true（無從判斷就照常顯示）。
+let scoresCache = null;
+function hasScoredItem(details) {
+    try {
+        if (!scoresCache) {
+            scoresCache = JSON.parse(
+                fs.readFileSync(path.join(process.cwd(), 'scores-data.json'), 'utf-8')
+            );
+        }
+    } catch (err) {
+        return true;
+    }
+    return ((details && details.items) || []).some((it) => {
+        const entry = scoresCache[`${it.brand}||${it.name}`];
+        return Boolean(entry) && entry.composite != null;
+    });
+}
+
 function firstImage(details) {
     const item = ((details && details.items) || []).find((it) => it.image || it.img);
     if (!item) return '';
@@ -141,6 +159,15 @@ module.exports = async (req, res) => {
             // 畫面仍由前端補上「未指定分類」，使用者看到的東西不變。
             res.setHeader('Cache-Control', 'public, max-age=0, s-maxage=60, stale-while-revalidate=600');
             res.status(404).send(template);
+            return;
+        }
+
+        if (!hasScoredItem(details)) {
+            // 整個分類都還沒有評分（2026-12-26 AdSense 改善）：選單與搜尋已經不連過來，舊網址
+            // 用暫時轉址帶到專櫃美妝。用 302 不用 301，因為有評分後這個網址會自動恢復。
+            res.setHeader('Cache-Control', 'public, max-age=0, s-maxage=60, stale-while-revalidate=600');
+            res.setHeader('Location', '/board-landing.html');
+            res.status(302).end();
             return;
         }
 
