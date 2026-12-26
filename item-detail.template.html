@@ -32,7 +32,7 @@
     <link rel="icon" href="/favicon.ico" sizes="48x48">
     <link rel="icon" type="image/png" href="/favicon-192.png" sizes="192x192">
     <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.tailwindcss.com/3.4.17"></script>
     <link rel="stylesheet" href="styles.css?v=70">
     <style>
         .custom-scrollbar::-webkit-scrollbar {
@@ -206,7 +206,7 @@
     </footer>
 
     <!-- Scripts -->
-    <script src="script.js?v=386"></script>
+    <script src="script.js?v=387"></script>
     <script>
         // Global State & Setup
         // 成分資訊：ingredients-data.json 存各品項查證過的真實 INCI 成分表，
@@ -364,7 +364,7 @@
 
             try {
                 await Promise.all([loadScoresData(), loadIngredientsData()]);
-                const response = await fetch('site-data.json?v=53');
+                const response = await fetch('site-data.json?v=54');
                 const data = await response.json();
 
                 let targetItem = null;
