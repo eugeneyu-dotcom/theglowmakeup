@@ -210,7 +210,7 @@
     </footer>
 
     <!-- Scripts -->
-    <script src="script.js?v=388"></script>
+    <script src="script.js?v=389"></script>
     <script>
         // Global State & Setup
         // 成分資訊：ingredients-data.json 存各品項查證過的真實 INCI 成分表，
@@ -222,7 +222,7 @@
         async function loadIngredientsData() {
             try {
                 const [dataRes, warningsRes] = await Promise.all([
-                    fetch('ingredients-data.json?v=2'),
+                    fetch('ingredients-data.json?v=3'),
                     fetch('ingredient_warnings.json?v=1'),
                 ]);
                 const data = await dataRes.json();
@@ -368,7 +368,7 @@
 
             try {
                 await Promise.all([loadScoresData(), loadIngredientsData()]);
-                const response = await fetch('site-data.json?v=55');
+                const response = await fetch('site-data.json?v=56');
                 const data = await response.json();
 
                 let targetItem = null;

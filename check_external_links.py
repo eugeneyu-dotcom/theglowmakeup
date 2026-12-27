@@ -29,6 +29,12 @@ def walk(o, name):
 for f in ("new-products.json", "articles.json"):
     walk(json.load(open(f, encoding="utf-8")), f)
 
+for key, it in json.load(open("ingredients-data.json", encoding="utf-8"))["items"].items():
+    add((it.get("source_url") or "").strip(), f"成分來源 {key}")
+for p in json.load(open("drugstore-products.json", encoding="utf-8"))["products"]:
+    for key in ("official_url", "source_url"):
+        add((p.get(key) or "").strip(), f"開架／Olive Young {p['brand']} {p['name']}")
+
 def check(url):
     safe = quote(url.split("#")[0], safe="%/:?=&,;+!*'()@~$-._")
     r = subprocess.run(["curl", "-sSL", "-A", UA, "-m", "30", "-o", "/dev/null", "-w", "%{http_code} %{url_effective}", safe],
@@ -37,14 +43,15 @@ def check(url):
     note = []
     if code in ("404", "410"): note.append("壞掉")
     elif code != "200": note.append("要用瀏覽器確認")
-    if urlsplit(final).path.rstrip("/") in ("", "/zh_tw", "/tw"): note.append("被轉到首頁")
+    if urlsplit(url).path.rstrip("/") not in ("", "/zh_tw", "/tw") and urlsplit(final).path.rstrip("/") in ("", "/zh_tw", "/tw"): note.append("被轉到首頁")
     elif final.rstrip("/") != safe.rstrip("/"): note.append("有轉址")
+    if urlsplit(final).path.rstrip("/").endswith("/password"): note.append("網店關閉（轉到密碼頁）")
     if re.search(r"\.htmll", url): note.append("網址多一個 l")
     if re.search(r"#[^/]*\.html", url): note.append("# 要寫成 %23")
     return url, code, final, "、".join(note)
 
 if __name__ == "__main__":
-    with ThreadPoolExecutor(6) as ex:
+    with ThreadPoolExecutor(12) as ex:
         rows = list(ex.map(check, found))
     for url, code, final, note in sorted(rows, key=lambda r: (r[3] == "", r[1])):
         if note: print(f"[{code}] {note}\n  位置：{'；'.join(found[url])}\n  網址：{url}\n  最後：{final}")
