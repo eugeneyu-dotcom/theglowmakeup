@@ -180,10 +180,26 @@ const AUTHOR = { name: 'Maggie', url: 'editorial-team.html#maggie' };
 // 揭露放在 #article-root 外面，瀏覽器重畫文章時才不會消失
 const AFFILIATE_NOTE = `<p class="mb-4 text-xs text-gray-500 leading-relaxed">本頁部分連結是聯盟行銷連結，透過連結購買時，本站可能獲得佣金，不會增加你的購買價格，也不影響推薦。<a href="terms.html#affiliate" class="underline hover:text-[#f2a7b5]">詳細說明</a></p>\n\n        `;
 
+// 聯盟網優惠版位（300x250 輪播，只輪播 Olive Young 優惠；後台名稱「GlowMakeup Olive Young 300x250」，2026-12-28 建立）。
+// 只放在下列文章的文末、延伸閱讀之前。必須放在 #article-root 外面：script.js 會在瀏覽器重畫
+// #article-root 的內容，放在裡面會被洗掉。代碼會在 script 標籤前插入一個 iframe。
+const OFFER_SLOT_ARTICLE_IDS = new Set([
+    'olive-young-sale-calendar-2026',
+    'olive-young-sale-calendar-2027',
+]);
+const OFFER_SLOT_HTML = `<div id="offer-slot" class="mt-12 flex justify-center">
+            <script text="text/javascript" src="https://cdn.adotone.com/production/adslots/a03bbc9b7ca6cc271d447edbab377bf9660730b16232df2d0abda4341da2301f.js"></script>
+        </div>
+
+        `;
+
 function renderArticleHtml(template, article) {
     if (ADLINK_ARTICLE_IDS.has(article.id)) {
         template = template.replace('<div id="article-root">', (m) => AFFILIATE_NOTE + m);
         template = template.replace('</body>', () => `${ADLINK_SNIPPET}</body>`);
+    }
+    if (OFFER_SLOT_ARTICLE_IDS.has(article.id)) {
+        template = template.replace('<section id="more-section"', () => `${OFFER_SLOT_HTML}<section id="more-section"`);
     }
     const title = `${article.title} | Glow Makeup`;
     const desc = article.excerpt || '';
