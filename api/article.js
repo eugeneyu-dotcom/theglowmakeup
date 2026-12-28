@@ -180,15 +180,29 @@ const AUTHOR = { name: 'Maggie', url: 'editorial-team.html#maggie' };
 // 揭露放在 #article-root 外面，瀏覽器重畫文章時才不會消失
 const AFFILIATE_NOTE = `<p class="mb-4 text-xs text-gray-500 leading-relaxed">本頁部分連結是聯盟行銷連結，透過連結購買時，本站可能獲得佣金，不會增加你的購買價格，也不影響推薦。<a href="terms.html#affiliate" class="underline hover:text-[#f2a7b5]">詳細說明</a></p>\n\n        `;
 
-// 聯盟網優惠版位（300x250 輪播，只輪播 Olive Young 優惠；後台名稱「GlowMakeup Olive Young 300x250」，2026-12-28 建立）。
-// 只放在下列文章的文末、延伸閱讀之前。必須放在 #article-root 外面：script.js 會在瀏覽器重畫
-// #article-root 的內容，放在裡面會被洗掉。代碼會在 script 標籤前插入一個 iframe。
+// Olive Young 首購優惠橫幅（2026-12-28 改版）：原本用聯盟網優惠版位 iframe，但 Olive Young 只有 1 個優惠，
+// 空格會被聯盟網自家廣告（Make Money Online / AFFILIATESONE）補上，所以改成自己排版的橫幅。
+// 圖片用聯盟網後台 Olive Young「圖片素材」300x250（ID 214989）；連到 Olive Young Global 官網，
+// 這兩篇已載入 Ad Link，讀者點擊時會換成推廣連結。GA4 由 script.js 兜底外連事件記錄（區塊 offer-slot）。
+// 必須放在 #article-root 外面：script.js 會在瀏覽器重畫 #article-root 的內容，放在裡面會被洗掉。
 const OFFER_SLOT_ARTICLE_IDS = new Set([
     'olive-young-sale-calendar-2026',
     'olive-young-sale-calendar-2027',
 ]);
-const OFFER_SLOT_HTML = `<div id="offer-slot" class="mt-12 flex justify-center">
-            <script text="text/javascript" src="https://cdn.adotone.com/production/adslots/a03bbc9b7ca6cc271d447edbab377bf9660730b16232df2d0abda4341da2301f.js"></script>
+const OFFER_SLOT_HTML = `<div id="offer-slot" class="mt-12">
+            <a href="https://global.oliveyoung.com/" target="_blank" rel="sponsored noopener" class="group flex flex-col sm:flex-row items-center gap-5 sm:gap-8 rounded-2xl border border-[#d9ecc4] bg-[#f4faec] p-5 sm:p-6 no-underline hover:shadow-md transition-shadow">
+                <img src="https://cdn.affiliates.one/production/dotone/image_creative/network/169/48597593-a720-4467-b3be-6b30f3549028.jpg" width="300" height="250" loading="lazy" alt="Olive Young Global 新會員首購 25% OFF 優惠券" class="w-full max-w-[300px] h-auto rounded-xl shrink-0">
+                <div class="flex-1 text-center sm:text-left">
+                    <span class="inline-block mb-2 rounded-full bg-white px-3 py-1 text-xs text-gray-500 border border-gray-200">合作優惠</span>
+                    <p class="text-lg sm:text-xl font-bold text-gray-800 leading-snug">Olive Young Global 新會員首購優惠</p>
+                    <ul class="mt-3 space-y-1 text-sm text-gray-600 leading-relaxed">
+                        <li>・第一筆訂單 25% OFF 優惠券（最高折 US$30）</li>
+                        <li>・單筆滿 US$89 送 Welcome Kit</li>
+                    </ul>
+                    <span class="mt-4 inline-block rounded-full bg-[#9bce5f] px-5 py-2 text-sm font-semibold text-white group-hover:bg-[#86b94c] transition-colors">前往 Olive Young Global →</span>
+                    <p class="mt-3 text-xs text-gray-400">優惠內容以 Olive Young Global 官網公告為準</p>
+                </div>
+            </a>
         </div>
 
         `;
