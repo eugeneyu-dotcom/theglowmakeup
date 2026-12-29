@@ -938,7 +938,8 @@
     "蘭蔻",
     "Bobbi Brown",
     "NARS",
-    "肌膚之鑰"
+    "肌膚之鑰",
+    "倩碧"
    ],
    "items": [
     {
@@ -1068,6 +1069,18 @@
       "喜歡高顯色、想快速提氣色的彩妝愛好者",
       "追求好暈染、不容易手殘畫失敗的新手",
       "想收藏經典必買色號777 Orgasm的人"
+     ]
+    },
+    {
+     "name": "花漾腮紅",
+     "brand": "倩碧",
+     "image": "assets/products/clinique-01.webp",
+     "url": "https://www.momoshop.com.tw/product/9334639",
+     "hot_shades": [],
+     "suitable_audience": [],
+     "aka": [
+      "小花腮紅",
+      "小雛菊腮紅"
      ]
     }
    ],
