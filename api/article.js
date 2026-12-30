@@ -249,28 +249,186 @@ function affSlotHtml(layout) {
     return `<div id="aff-slot" data-aff-slot="incontent" class="my-10">${label}<a ${a} class="block rounded-2xl overflow-hidden border border-[#d9ecc4] bg-[#f4faec] no-underline hover:shadow-md transition-shadow"><img src="${OY_IMG_WIDE}" alt="Olive Young Global" loading="lazy" class="block w-full h-auto"><span class="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 px-4 py-3"><span class="flex-1 text-sm sm:text-base font-bold text-gray-800">Olive Young Global 新會員首購 25% OFF（最高折 US$30），單筆滿 US$89 送 Welcome Kit</span><span class="self-start sm:self-auto rounded-full bg-[#9bce5f] px-4 py-1.5 text-xs font-bold text-white whitespace-nowrap">前往 Olive Young Global</span></span></a></div>`;
 }
 
-// 插入（排行榜／內容中）＋點擊事件。
+// 專櫃品牌商品卡（一般版位，不屬於上面的版面測試；2026-12-30 使用者決定）：同樣 7 篇，內文最後放一排
+// M.A.C／芭比波朗／雅詩蘭黛各 1 個與文章主題相關的商品。三個品牌沒有優惠活動、M.A.C 沒有圖片素材，
+// 所以用站上專櫃商品頁的圖和名稱（取自 site-data.json，不放價格），連到品牌官網商品頁，Ad Link 點擊時換成推廣連結。
+// 7 篇都放在同一個位置，不影響版面測試的比較。點擊事件 aff_brand_click，merchant＝品牌。
+const BRAND_CARD_PAGES = {
+    "facial-cleanser-tightness-guide": [
+        {
+            "brand": "M.A.C",
+            "name": "超奇肌高保濕花瓣潔顏乳",
+            "img": "assets/products/mac-18.png",
+            "url": "https://www.maccosmetics.com.tw/product/13826/122831/hyper-real-fresh-canvas-cream-to-foam-cleanser"
+        },
+        {
+            "brand": "Bobbi Brown",
+            "name": "潔膚洗顏乳",
+            "img": "assets/products/bobbibrown-16.png",
+            "url": "https://www.bobbibrown.com.tw/product/14013/7748/skincare/cleansers-toners/lathering-tube-soap"
+        },
+        {
+            "brand": "雅詩蘭黛",
+            "name": "Advanced Night 特潤超導醒膚潔顏蜜",
+            "img": "assets/products/esteelauder-14.jpg",
+            "url": "https://www.esteelauder.com.tw/product/681/110714/product-catalog/skin-care/advanced-night?size=100ml"
+        }
+    ],
+    "eyebrow-pencil-review-2026": [
+        {
+            "brand": "Bobbi Brown",
+            "name": "超防水斜角眉筆",
+            "img": "assets/products/bobbibrown-09.png",
+            "url": "https://www.bobbibrown.com.tw/product/2327/116034/makeup/eyes/brows/long-wear-brow-pencil#/shade/Grey_Blonde_%28%E9%BB%91%E9%AB%AE%E9%81%A9%E7%94%A8"
+        },
+        {
+            "brand": "M.A.C",
+            "name": "時尚焦點小眼影",
+            "img": "assets/products/mac-13.png",
+            "url": "https://www.maccosmetics.com.tw/product/13840/363/eye-shadow"
+        },
+        {
+            "brand": "雅詩蘭黛",
+            "name": "Little Black Liner 粉持久極黑雙效眼線液筆",
+            "img": "assets/products/esteelauder-09.jpg",
+            "url": "https://www.esteelauder.com.tw/product/631/35578/product-catalog/makeup/little-black-liner/thick-thin-ultra-fine#/shade/Black"
+        }
+    ],
+    "exchange-gift-counter-beauty-2026": [
+        {
+            "brand": "M.A.C",
+            "name": "超水感持色水唇膏",
+            "img": "assets/products/mac-14.png",
+            "url": "https://www.maccosmetics.com.tw/product/13854/88565?shade=543_Posh_Pit_%E7%83%A4%E6%A0%97%E5%A5%B6%E8%8C%B6"
+        },
+        {
+            "brand": "Bobbi Brown",
+            "name": "晶鑽桂馥修護潤唇精華",
+            "img": "assets/products/bobbibrown-15.png",
+            "url": "https://www.bobbibrown.com.tw/product/2342/105136/makeup/lips/lip-colors/extra-plump-lip-serum"
+        },
+        {
+            "brand": "雅詩蘭黛",
+            "name": "Advanced Night Repair 特潤超導全方位修護露（小棕瓶）",
+            "img": "assets/products/esteelauder-19.jpg",
+            "url": "https://www.esteelauder.com.tw/product/681/77491/product-catalog/skin-care/advanced-night-repair"
+        }
+    ],
+    "cosmetics-shelf-life-guide": [
+        {
+            "brand": "雅詩蘭黛",
+            "name": "Advanced Night Repair 特潤超導全方位修護露（小棕瓶）",
+            "img": "assets/products/esteelauder-19.jpg",
+            "url": "https://www.esteelauder.com.tw/product/681/77491/product-catalog/skin-care/advanced-night-repair"
+        },
+        {
+            "brand": "M.A.C",
+            "name": "FIX+超持妝零暗沉定妝噴霧",
+            "img": "assets/products/mac-09.png",
+            "url": "https://www.maccosmetics.com.tw/product/31845/106956/makeup-setting-sprays/fix-stay-over/fix"
+        },
+        {
+            "brand": "Bobbi Brown",
+            "name": "維他命完美乳霜",
+            "img": "assets/products/bobbibrown-21.png",
+            "url": "https://www.bobbibrown.com.tw/product/14006/7485/skincare/vitamin-enriched-face-base"
+        }
+    ],
+    "cream-lotion-texture-guide": [
+        {
+            "brand": "雅詩蘭黛",
+            "name": "Revitalizing Supreme+ 年輕無敵膠原霜",
+            "img": "assets/products/esteelauder-17.jpg",
+            "url": "https://www.esteelauder.com.tw/product/681/101138/product-catalog/skin-care/revitalizing-supreme"
+        },
+        {
+            "brand": "Bobbi Brown",
+            "name": "維他命完美乳霜",
+            "img": "assets/products/bobbibrown-21.png",
+            "url": "https://www.bobbibrown.com.tw/product/14006/7485/skincare/vitamin-enriched-face-base"
+        },
+        {
+            "brand": "M.A.C",
+            "name": "超奇肌修護花瓣精萃",
+            "img": "assets/products/mac-24.png",
+            "url": "https://www.maccosmetics.com.tw/product/13822/105333/mac-hyper-real-serumizer"
+        }
+    ],
+    "cleansing-balm-emulsify-guide": [
+        {
+            "brand": "雅詩蘭黛",
+            "name": "Advanced Night 特潤超導三效卸妝精萃膏",
+            "img": "assets/products/esteelauder-15.jpg",
+            "url": "https://www.esteelauder.com.tw/product/681/117065/product-catalog/skin-care/advanced-night?size=70ml"
+        },
+        {
+            "brand": "Bobbi Brown",
+            "name": "晶鑽桂馥潔膚霜",
+            "img": "assets/products/bobbibrown-18.png",
+            "url": "https://www.bobbibrown.com.tw/product/14006/93887/skincare/extra-cleansing-balm"
+        },
+        {
+            "brand": "M.A.C",
+            "name": "超奇肌清爽花瓣淨妝油",
+            "img": "assets/products/mac-19.png",
+            "url": "https://www.maccosmetics.com.tw/product/13826/108905/hyper-real-fresh-canvas-cleansing-oil"
+        }
+    ],
+    "highlighter-stick-review-2026": [
+        {
+            "brand": "M.A.C",
+            "name": "口袋雙色修容打亮盤（小金盒）",
+            "img": "assets/products/mac-08.png",
+            "url": "https://www.maccosmetics.com.tw/product/20158/96335/sculpt-glow-duo?shade=Double_Gleam_%E7%94%9F%E8%96%91%E9%AB%98%E5%85%89_%2F_Omega_%E6%9F%94%E4%BA%AE%E7%B1%B3%E8%A4%90%E8%89%B2"
+        },
+        {
+            "brand": "Bobbi Brown",
+            "name": "金緻美肌粉",
+            "img": "assets/products/bobbibrown-08.png",
+            "url": "https://www.bobbibrown.com.tw/product/23824/55765/makeup/face-cheek/cheek/highlighting-powder#/shade/%E5%A4%95%E9%99%BD_Sunset_Glow"
+        },
+        {
+            "brand": "雅詩蘭黛",
+            "name": "Pure Color Envy 絕對慾望持色柔焦腮紅",
+            "img": "assets/products/esteelauder-05.jpg",
+            "url": "https://www.esteelauder.com.tw/product/639/131375/product-catalog/makeup/face/blush-bronzer-highlighter/pure-color-envy#/shade/PEACH-PASSION-%E8%9C%9C%E6%A1%83%E7%86%B1%E6%88%80"
+        }
+    ]
+};
+
+function brandCardsHtml(items) {
+    const btn = '<span class="inline-block rounded-full bg-[#e8738a] px-4 py-1.5 text-xs font-bold text-white whitespace-nowrap">到品牌官網看看</span>';
+    const cards = items.map((it) => `<a href="${escapeHtml(it.url)}" target="_blank" rel="sponsored noopener" data-aff-layout="brands" data-aff-brand="${escapeHtml(it.brand)}" class="flex flex-row sm:flex-col items-center gap-3 sm:gap-0 rounded-2xl bg-white border border-gray-100 p-3 sm:p-4 text-left sm:text-center no-underline hover:shadow-md transition-shadow"><img src="${escapeHtml(it.img)}" alt="${escapeHtml(it.brand)} ${escapeHtml(it.name)}" loading="lazy" class="w-16 h-16 sm:w-28 sm:h-28 object-contain shrink-0"><span class="min-w-0 flex-1 sm:flex-none"><span class="sm:mt-2 block text-xs text-gray-400">${escapeHtml(it.brand)}</span><span class="block text-sm font-bold text-gray-800 leading-snug line-clamp-2">${escapeHtml(it.name)}</span><span class="block sm:hidden text-xs font-bold text-[#e8738a]">到品牌官網看看 ›</span><span class="mt-2 hidden sm:inline-block">${btn}</span></span></a>`).join('');
+    return `<div id="aff-brands" class="mt-10 rounded-2xl bg-[#fff7f9] border border-[#f2a7b5]/30 p-4 sm:p-5"><span class="block mb-2 text-[11px] text-gray-400">品牌推薦</span><p class="text-base font-black text-[#2d2d2d] mb-3">專櫃人氣單品</p><div class="grid grid-cols-1 sm:grid-cols-3 gap-2 sm:gap-4">${cards}</div></div>`;
+}
+
+// 插入（排行榜／內容中／專櫃品牌商品卡）＋點擊事件。
 const AFF_RUNTIME = `<script>
 (function () {
     var tpl = document.getElementById('aff-slot-tpl');
+    var btpl = document.getElementById('aff-brand-tpl');
     function place() {
-        if (!tpl || document.getElementById('aff-slot')) return;
         var body = document.querySelector('#article-root .article-body');
         if (!body) return;
-        var el = tpl.content.firstElementChild.cloneNode(true);
-        if (el.dataset.affSlot === 'leaderboard') {
-            body.parentNode.insertBefore(el, body);
-        } else {
-            var hs = body.querySelectorAll('h2');
-            var target = hs[1] || hs[0];
-            if (target) target.parentNode.insertBefore(el, target); else body.appendChild(el);
+        if (btpl && !document.getElementById('aff-brands')) {
+            body.appendChild(btpl.content.firstElementChild.cloneNode(true));
+        }
+        if (tpl && !document.getElementById('aff-slot')) {
+            var el = tpl.content.firstElementChild.cloneNode(true);
+            if (el.dataset.affSlot === 'leaderboard') {
+                body.parentNode.insertBefore(el, body);
+            } else {
+                var hs = body.querySelectorAll('h2');
+                var target = hs[1] || hs[0];
+                if (target) target.parentNode.insertBefore(el, target); else body.appendChild(el);
+            }
         }
     }
     var root = document.getElementById('article-root');
-    if (tpl && root && window.MutationObserver) new MutationObserver(place).observe(root, { childList: true, subtree: true });
+    if ((tpl || btpl) && root && window.MutationObserver) new MutationObserver(place).observe(root, { childList: true, subtree: true });
     document.addEventListener('DOMContentLoaded', place);
     place();
-    var EV = {"card": "aff_card_click", "leaderboard": "aff_leaderboard_click", "incontent": "aff_incontent_click", "box": "aff_box_click"};
+    var EV = {"card": "aff_card_click", "leaderboard": "aff_leaderboard_click", "incontent": "aff_incontent_click", "box": "aff_box_click", "brands": "aff_brand_click"};
     document.addEventListener('click', function (e) {
         var a = e.target.closest && e.target.closest('a[data-aff-layout]');
         if (!a || typeof gtag !== 'function') return;
@@ -297,7 +455,11 @@ function renderArticleHtml(template, article) {
             template = template.replace('</body>', () => `<template id="aff-slot-tpl">${slot}</template>\n</body>`);
         }
     }
-    if (affLayout || OFFER_SLOT_ARTICLE_IDS.has(article.id)) {
+    const brandItems = BRAND_CARD_PAGES[article.id];
+    if (brandItems) {
+        template = template.replace('</body>', () => `<template id="aff-brand-tpl">${brandCardsHtml(brandItems)}</template>\n</body>`);
+    }
+    if (affLayout || brandItems || OFFER_SLOT_ARTICLE_IDS.has(article.id)) {
         template = template.replace('</body>', () => `${AFF_RUNTIME}</body>`);
     }
     const title = `${article.title} | Glow Makeup`;
