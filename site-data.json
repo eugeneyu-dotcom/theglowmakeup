@@ -3265,7 +3265,8 @@
     "Bobbi Brown",
     "NARS",
     "肌膚之鑰",
-    "倩碧"
+    "倩碧",
+    "SK-II"
    ],
    "items": [
     {
@@ -3385,6 +3386,17 @@
       "三步驟潔膚水",
       "倩碧2號水",
       "倩碧3號水"
+     ]
+    },
+    {
+     "name": "青春露",
+     "brand": "SK-II",
+     "image": "assets/products/skii-01.webp",
+     "url": "https://www.momoshop.com.tw/product/10566860",
+     "hot_shades": [],
+     "suitable_audience": [],
+     "aka": [
+      "神仙水"
      ]
     }
    ],
@@ -3527,7 +3539,8 @@
     "蘭蔻",
     "Bobbi Brown",
     "NARS",
-    "肌膚之鑰"
+    "肌膚之鑰",
+    "SK-II"
    ],
    "items": [
     {
@@ -3651,6 +3664,19 @@
      "url": "https://www.cledepeau-beaute.com.tw/塑妍逆引再生乳霜-A22802_tw.html",
      "hot_shades": [],
      "suitable_audience": []
+    },
+    {
+     "name": "肌源賦能煥顏活膚霜",
+     "brand": "SK-II",
+     "image": "assets/products/skii-03.webp",
+     "url": "https://www.momoshop.com.tw/product/14247314",
+     "hot_shades": [],
+     "suitable_audience": [],
+     "aka": [
+      "大紅瓶",
+      "大紅球",
+      "活膚霜"
+     ]
     }
    ],
    "indicators": [
@@ -3677,7 +3703,8 @@
     "蘭蔻",
     "Bobbi Brown",
     "NARS",
-    "肌膚之鑰"
+    "肌膚之鑰",
+    "SK-II"
    ],
    "items": [
     {
@@ -3805,6 +3832,18 @@
      ],
      "aka": [
       "鐳射瓶"
+     ]
+    },
+    {
+     "name": "光蘊恆璨煥亮精華",
+     "brand": "SK-II",
+     "image": "assets/products/skii-02.webp",
+     "url": "https://www.momoshop.com.tw/product/13676286",
+     "hot_shades": [],
+     "suitable_audience": [],
+     "aka": [
+      "小燈泡",
+      "小燈泡精華"
      ]
     }
    ],
@@ -3946,7 +3985,8 @@
     "蘭蔻",
     "Bobbi Brown",
     "NARS",
-    "肌膚之鑰"
+    "肌膚之鑰",
+    "SK-II"
    ],
    "items": [
     {
@@ -4013,6 +4053,17 @@
      "suitable_audience": [],
      "aka": [
       "小黑瓶面膜"
+     ]
+    },
+    {
+     "name": "青春敷面膜",
+     "brand": "SK-II",
+     "image": "assets/products/skii-04.webp",
+     "url": "https://www.momoshop.com.tw/product/10415077",
+     "hot_shades": [],
+     "suitable_audience": [],
+     "aka": [
+      "前男友面膜"
      ]
     }
    ],

@@ -1039,40 +1039,40 @@
   },
   "化妝水": {
     "吸收滲透力": {
-      "importance": 0.0193,
-      "raw_importance_last_run": 0.0,
-      "mentions_last_run": 0,
-      "last_updated": "2026-12-30 16:44:03"
+      "importance": 0.0296,
+      "raw_importance_last_run": 0.0536,
+      "mentions_last_run": 3,
+      "last_updated": "2026-12-30 18:09:55"
     },
     "保濕鎖水度": {
-      "importance": 0.0546,
-      "raw_importance_last_run": 0.0,
-      "mentions_last_run": 0,
-      "last_updated": "2026-12-30 16:44:03"
+      "importance": 0.0436,
+      "raw_importance_last_run": 0.0179,
+      "mentions_last_run": 1,
+      "last_updated": "2026-12-30 18:09:55"
     },
     "清爽度": {
-      "importance": 0.0691,
-      "raw_importance_last_run": 0.0588,
+      "importance": 0.0591,
+      "raw_importance_last_run": 0.0357,
       "mentions_last_run": 2,
-      "last_updated": "2026-12-30 16:44:03"
+      "last_updated": "2026-12-30 18:09:55"
     },
     "膚況穩定度": {
-      "importance": 0.1849,
-      "raw_importance_last_run": 0.3088,
-      "mentions_last_run": 2,
-      "last_updated": "2026-12-30 16:44:03"
+      "importance": 0.2098,
+      "raw_importance_last_run": 0.2679,
+      "mentions_last_run": 7,
+      "last_updated": "2026-12-30 18:09:55"
     },
     "成分安全性": {
-      "importance": 0.1761,
-      "raw_importance_last_run": 0.2978,
-      "mentions_last_run": 8,
-      "last_updated": "2026-12-30 16:44:03"
+      "importance": 0.134,
+      "raw_importance_last_run": 0.0357,
+      "mentions_last_run": 2,
+      "last_updated": "2026-12-30 18:09:55"
     },
     "功效顯著度": {
-      "importance": 0.2849,
-      "raw_importance_last_run": 0.3946,
-      "mentions_last_run": 12,
-      "last_updated": "2026-12-30 16:44:03"
+      "importance": 0.268,
+      "raw_importance_last_run": 0.2286,
+      "mentions_last_run": 10,
+      "last_updated": "2026-12-30 18:09:55"
     }
   },
   "乳液": {
@@ -1121,96 +1121,96 @@
   },
   "面霜": {
     "吸收滲透力": {
-      "importance": 0.0832,
-      "raw_importance_last_run": 0.0714,
-      "mentions_last_run": 1,
-      "last_updated": "2026-12-29 17:53:21"
+      "importance": 0.0843,
+      "raw_importance_last_run": 0.087,
+      "mentions_last_run": 4,
+      "last_updated": "2026-12-30 18:09:55"
     },
     "保濕鎖水度": {
-      "importance": 0.2123,
-      "raw_importance_last_run": 0.4107,
+      "importance": 0.1747,
+      "raw_importance_last_run": 0.087,
       "mentions_last_run": 4,
-      "last_updated": "2026-12-29 17:53:21"
+      "last_updated": "2026-12-30 18:09:55"
     },
     "清爽度": {
-      "importance": 0.1624,
-      "raw_importance_last_run": 0.2857,
+      "importance": 0.1398,
+      "raw_importance_last_run": 0.087,
       "mentions_last_run": 4,
-      "last_updated": "2026-12-29 17:53:21"
+      "last_updated": "2026-12-30 18:09:55"
     },
     "膚況穩定度": {
-      "importance": 0.0827,
-      "raw_importance_last_run": 0.0,
-      "mentions_last_run": 0,
-      "last_updated": "2026-12-29 17:53:21"
+      "importance": 0.0905,
+      "raw_importance_last_run": 0.1087,
+      "mentions_last_run": 5,
+      "last_updated": "2026-12-30 18:09:55"
     },
     "致痘風險": {
-      "importance": 0.0195,
-      "raw_importance_last_run": 0.0,
-      "mentions_last_run": 0,
-      "last_updated": "2026-12-29 17:53:21"
+      "importance": 0.1522,
+      "raw_importance_last_run": 0.462,
+      "mentions_last_run": 4,
+      "last_updated": "2026-12-30 18:09:55"
     },
     "成分配方": {
-      "importance": 0.016,
-      "raw_importance_last_run": 0.0,
-      "mentions_last_run": 0,
-      "last_updated": "2026-12-29 17:53:21"
+      "importance": 0.0177,
+      "raw_importance_last_run": 0.0217,
+      "mentions_last_run": 1,
+      "last_updated": "2026-12-30 18:09:55"
     },
     "功效顯著度": {
-      "importance": 0.0653,
-      "raw_importance_last_run": 0.0,
-      "mentions_last_run": 0,
-      "last_updated": "2026-12-29 17:53:21"
+      "importance": 0.1098,
+      "raw_importance_last_run": 0.2138,
+      "mentions_last_run": 6,
+      "last_updated": "2026-12-30 18:09:55"
     },
     "修復改善": {
-      "importance": 0.0715,
+      "importance": 0.05,
       "raw_importance_last_run": 0.0,
       "mentions_last_run": 0,
-      "last_updated": "2026-12-29 17:53:21"
+      "last_updated": "2026-12-30 18:09:55"
     }
   },
   "精華液": {
     "吸收滲透力": {
-      "importance": 0.2761,
-      "raw_importance_last_run": 0.625,
-      "mentions_last_run": 1,
-      "last_updated": "2026-12-29 17:53:21"
+      "importance": 0.2293,
+      "raw_importance_last_run": 0.12,
+      "mentions_last_run": 6,
+      "last_updated": "2026-12-30 18:09:55"
     },
     "清爽度": {
-      "importance": 0.1123,
-      "raw_importance_last_run": 0.125,
-      "mentions_last_run": 1,
-      "last_updated": "2026-12-29 17:53:21"
+      "importance": 0.1206,
+      "raw_importance_last_run": 0.14,
+      "mentions_last_run": 7,
+      "last_updated": "2026-12-30 18:09:55"
     },
     "膚況穩定度": {
-      "importance": 0.005,
-      "raw_importance_last_run": 0.0,
-      "mentions_last_run": 0,
-      "last_updated": "2026-12-29 17:53:21"
+      "importance": 0.0215,
+      "raw_importance_last_run": 0.06,
+      "mentions_last_run": 3,
+      "last_updated": "2026-12-30 18:09:55"
     },
     "致痘風險": {
-      "importance": 0.001,
-      "raw_importance_last_run": 0.0,
-      "mentions_last_run": 0,
-      "last_updated": "2026-12-29 17:53:21"
+      "importance": 0.0067,
+      "raw_importance_last_run": 0.02,
+      "mentions_last_run": 1,
+      "last_updated": "2026-12-30 18:09:55"
     },
     "成分配方": {
-      "importance": 0.0351,
-      "raw_importance_last_run": 0.0,
-      "mentions_last_run": 0,
-      "last_updated": "2026-12-29 17:53:21"
+      "importance": 0.0306,
+      "raw_importance_last_run": 0.02,
+      "mentions_last_run": 1,
+      "last_updated": "2026-12-30 18:09:55"
     },
     "功效顯著度": {
-      "importance": 0.1286,
-      "raw_importance_last_run": 0.125,
-      "mentions_last_run": 1,
-      "last_updated": "2026-12-29 17:53:21"
+      "importance": 0.1745,
+      "raw_importance_last_run": 0.2817,
+      "mentions_last_run": 12,
+      "last_updated": "2026-12-30 18:09:55"
     },
     "修復改善": {
-      "importance": 0.0111,
+      "importance": 0.0078,
       "raw_importance_last_run": 0.0,
       "mentions_last_run": 0,
-      "last_updated": "2026-12-29 17:53:21"
+      "last_updated": "2026-12-30 18:09:55"
     }
   },
   "眼霜": {
@@ -1247,46 +1247,46 @@
   },
   "面膜": {
     "面膜材質": {
-      "importance": 0.0277,
-      "raw_importance_last_run": 0.0455,
-      "mentions_last_run": 1,
-      "last_updated": "2026-11-26 14:02:37"
+      "importance": 0.0904,
+      "raw_importance_last_run": 0.2368,
+      "mentions_last_run": 9,
+      "last_updated": "2026-12-30 18:09:55"
     },
     "服貼度": {
-      "importance": 0.0414,
-      "raw_importance_last_run": 0.0909,
-      "mentions_last_run": 2,
-      "last_updated": "2026-11-26 14:02:37"
+      "importance": 0.0606,
+      "raw_importance_last_run": 0.1053,
+      "mentions_last_run": 4,
+      "last_updated": "2026-12-30 18:09:55"
     },
     "功效顯著度": {
-      "importance": 0.1318,
-      "raw_importance_last_run": 0.1818,
-      "mentions_last_run": 4,
-      "last_updated": "2026-11-26 14:02:37"
+      "importance": 0.1791,
+      "raw_importance_last_run": 0.2895,
+      "mentions_last_run": 11,
+      "last_updated": "2026-12-30 18:09:55"
     },
     "吸收滲透力": {
-      "importance": 0.0343,
-      "raw_importance_last_run": 0.0909,
-      "mentions_last_run": 2,
-      "last_updated": "2026-11-26 14:02:37"
+      "importance": 0.0319,
+      "raw_importance_last_run": 0.0263,
+      "mentions_last_run": 1,
+      "last_updated": "2026-12-30 18:09:55"
     },
     "修復改善": {
-      "importance": 0.0596,
+      "importance": 0.0417,
       "raw_importance_last_run": 0.0,
       "mentions_last_run": 0,
-      "last_updated": "2026-11-26 14:02:37"
+      "last_updated": "2026-12-30 18:09:55"
     },
     "成分配方": {
-      "importance": 0.0001,
-      "raw_importance_last_run": 0.0,
-      "mentions_last_run": 0,
-      "last_updated": "2026-11-26 14:02:37"
+      "importance": 0.008,
+      "raw_importance_last_run": 0.0263,
+      "mentions_last_run": 1,
+      "last_updated": "2026-12-30 18:09:55"
     },
     "成分安全性": {
-      "importance": 0.0273,
-      "raw_importance_last_run": 0.0909,
-      "mentions_last_run": 2,
-      "last_updated": "2026-11-26 14:02:37"
+      "importance": 0.0191,
+      "raw_importance_last_run": 0.0,
+      "mentions_last_run": 0,
+      "last_updated": "2026-12-30 18:09:55"
     }
   },
   "粉底刷": {
