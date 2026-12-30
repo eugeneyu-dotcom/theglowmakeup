@@ -165,13 +165,13 @@
         <p class="text-gray-400 text-sm">© 2026 Glow Makeup - 妳的最美應援團</p>
     </footer>
 
-    <script src="script.js?v=404"></script>
+    <script src="script.js?v=405"></script>
     <script>
         // 真實評分資料（來自 AI_Scores.csv → scores-data.json）
         window.SCORES_DATA = {};
         async function loadScoresData() {
             try {
-                const res = await fetch('scores-data.json?v=55');
+                const res = await fetch('scores-data.json?v=56');
                 window.SCORES_DATA = await res.json();
             } catch (e) {
                 console.error('scores-data.json 載入失敗', e);
@@ -281,7 +281,7 @@
 
             try {
                 await loadScoresData();
-                const response = await fetch('site-data.json?v=57');
+                const response = await fetch('site-data.json?v=58');
                 const data = await response.json();
 
                 const details = data.subcategoryDetails?.[sub];

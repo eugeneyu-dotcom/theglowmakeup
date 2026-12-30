@@ -2967,7 +2967,8 @@
     "蘭蔻",
     "Bobbi Brown",
     "NARS",
-    "肌膚之鑰"
+    "肌膚之鑰",
+    "倩碧"
    ],
    "items": [
     {
@@ -3034,6 +3035,17 @@
      "suitable_audience": [],
      "aka": [
       "橘子卸妝膏"
+     ]
+    },
+    {
+     "name": "紫晶卸妝膏",
+     "brand": "倩碧",
+     "image": "assets/products/clinique-03.webp",
+     "url": "https://www.momoshop.com.tw/product/10438304",
+     "hot_shades": [],
+     "suitable_audience": [],
+     "aka": [
+      "紫胖子"
      ]
     }
    ],
@@ -3252,7 +3264,8 @@
     "蘭蔻",
     "Bobbi Brown",
     "NARS",
-    "肌膚之鑰"
+    "肌膚之鑰",
+    "倩碧"
    ],
    "items": [
     {
@@ -3359,6 +3372,19 @@
      ],
      "aka": [
       "鐳射修護露"
+     ]
+    },
+    {
+     "name": "三步驟溫和潔膚水",
+     "brand": "倩碧",
+     "image": "assets/products/clinique-02.webp",
+     "url": "https://www.momoshop.com.tw/product/15040734",
+     "hot_shades": [],
+     "suitable_audience": [],
+     "aka": [
+      "三步驟潔膚水",
+      "倩碧2號水",
+      "倩碧3號水"
      ]
     }
    ],

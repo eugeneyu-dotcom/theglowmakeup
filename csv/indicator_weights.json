@@ -875,46 +875,46 @@
   },
   "卸妝膏": {
     "卸妝力": {
-      "importance": 0.0501,
-      "raw_importance_last_run": 0.1667,
-      "mentions_last_run": 1,
-      "last_updated": "2026-12-29 17:53:21"
+      "importance": 0.1662,
+      "raw_importance_last_run": 0.2778,
+      "mentions_last_run": 5,
+      "last_updated": "2026-12-30 16:44:03"
     },
     "乳化速度": {
-      "importance": 0.0001,
-      "raw_importance_last_run": 0.0,
-      "mentions_last_run": 0,
-      "last_updated": "2026-12-29 17:53:21"
+      "importance": 0.0851,
+      "raw_importance_last_run": 0.1667,
+      "mentions_last_run": 3,
+      "last_updated": "2026-12-30 16:44:03"
     },
     "毛孔清潔度": {
       "importance": 0.0001,
       "raw_importance_last_run": 0.0,
       "mentions_last_run": 0,
-      "last_updated": "2026-12-29 17:53:21"
+      "last_updated": "2026-12-30 16:44:03"
     },
     "殘妝溶解力": {
-      "importance": 0.0001,
-      "raw_importance_last_run": 0.0,
-      "mentions_last_run": 0,
-      "last_updated": "2026-12-29 17:53:21"
+      "importance": 0.0567,
+      "raw_importance_last_run": 0.1111,
+      "mentions_last_run": 2,
+      "last_updated": "2026-12-30 16:44:03"
     },
     "溫和不熏眼": {
-      "importance": 0.0501,
+      "importance": 0.1096,
       "raw_importance_last_run": 0.1667,
-      "mentions_last_run": 1,
-      "last_updated": "2026-12-29 17:53:21"
+      "mentions_last_run": 3,
+      "last_updated": "2026-12-30 16:44:03"
     },
     "致痘風險": {
-      "importance": 0.0501,
-      "raw_importance_last_run": 0.1667,
-      "mentions_last_run": 1,
-      "last_updated": "2026-12-29 17:53:21"
-    },
-    "挖勺便利性": {
-      "importance": 0.0001,
+      "importance": 0.0246,
       "raw_importance_last_run": 0.0,
       "mentions_last_run": 0,
-      "last_updated": "2026-12-29 17:53:21"
+      "last_updated": "2026-12-30 16:44:03"
+    },
+    "挖勺便利性": {
+      "importance": 0.0284,
+      "raw_importance_last_run": 0.0556,
+      "mentions_last_run": 1,
+      "last_updated": "2026-12-30 16:44:03"
     }
   },
   "卸妝水": {
@@ -1039,40 +1039,40 @@
   },
   "化妝水": {
     "吸收滲透力": {
-      "importance": 0.0395,
+      "importance": 0.0193,
       "raw_importance_last_run": 0.0,
       "mentions_last_run": 0,
-      "last_updated": "2026-12-29 17:53:21"
+      "last_updated": "2026-12-30 16:44:03"
     },
     "保濕鎖水度": {
-      "importance": 0.1115,
-      "raw_importance_last_run": 0.0556,
-      "mentions_last_run": 1,
-      "last_updated": "2026-12-29 17:53:21"
+      "importance": 0.0546,
+      "raw_importance_last_run": 0.0,
+      "mentions_last_run": 0,
+      "last_updated": "2026-12-30 16:44:03"
     },
     "清爽度": {
-      "importance": 0.0798,
-      "raw_importance_last_run": 0.0,
-      "mentions_last_run": 0,
-      "last_updated": "2026-12-29 17:53:21"
+      "importance": 0.0691,
+      "raw_importance_last_run": 0.0588,
+      "mentions_last_run": 2,
+      "last_updated": "2026-12-30 16:44:03"
     },
     "膚況穩定度": {
-      "importance": 0.0559,
-      "raw_importance_last_run": 0.0,
-      "mentions_last_run": 0,
-      "last_updated": "2026-12-29 17:53:21"
+      "importance": 0.1849,
+      "raw_importance_last_run": 0.3088,
+      "mentions_last_run": 2,
+      "last_updated": "2026-12-30 16:44:03"
     },
     "成分安全性": {
-      "importance": 0.0494,
-      "raw_importance_last_run": 0.0556,
-      "mentions_last_run": 1,
-      "last_updated": "2026-12-29 17:53:21"
+      "importance": 0.1761,
+      "raw_importance_last_run": 0.2978,
+      "mentions_last_run": 8,
+      "last_updated": "2026-12-30 16:44:03"
     },
     "功效顯著度": {
-      "importance": 0.1707,
-      "raw_importance_last_run": 0.1667,
-      "mentions_last_run": 3,
-      "last_updated": "2026-12-29 17:53:21"
+      "importance": 0.2849,
+      "raw_importance_last_run": 0.3946,
+      "mentions_last_run": 12,
+      "last_updated": "2026-12-30 16:44:03"
     }
   },
   "乳液": {
