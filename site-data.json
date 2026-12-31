@@ -3422,7 +3422,8 @@
     "蘭蔻",
     "Bobbi Brown",
     "NARS",
-    "肌膚之鑰"
+    "肌膚之鑰",
+    "倩碧"
    ],
    "items": [
     {
@@ -3513,6 +3514,18 @@
      "suitable_audience": [],
      "aka": [
       "極光乳液"
+     ]
+    },
+    {
+     "name": "平衡修護奇蹟乳",
+     "brand": "倩碧",
+     "image": "assets/products/clinique-04.webp",
+     "url": "https://www.momoshop.com.tw/product/13513519",
+     "hot_shades": [],
+     "suitable_audience": [],
+     "aka": [
+      "小黃油",
+      "天才黃油"
      ]
     }
    ],
@@ -3704,7 +3717,8 @@
     "Bobbi Brown",
     "NARS",
     "肌膚之鑰",
-    "SK-II"
+    "SK-II",
+    "倩碧"
    ],
    "items": [
     {
@@ -3844,6 +3858,18 @@
      "aka": [
       "小燈泡",
       "小燈泡精華"
+     ]
+    },
+    {
+     "name": "超激光勻淨白淡斑精華PRO",
+     "brand": "倩碧",
+     "image": "assets/products/clinique-05.webp",
+     "url": "https://www.momoshop.com.tw/product/13702858",
+     "hot_shades": [],
+     "suitable_audience": [],
+     "aka": [
+      "鐳射瓶",
+      "302鐳射瓶"
      ]
     }
    ],
