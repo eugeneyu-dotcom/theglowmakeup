@@ -339,7 +339,7 @@ const BRAND_CARD_PAGES = {
             "brand": "雅詩蘭黛",
             "name": "Revitalizing Supreme+ 年輕無敵膠原霜",
             "img": "assets/products/esteelauder-17.jpg",
-            "url": "https://www.esteelauder.com.tw/product/681/101138/product-catalog/skin-care/revitalizing-supreme"
+            "url": "https://www.esteelauder.com.tw/product/681/127822/product-catalog/skin-care/revitalizing-supreme/night-power-bounce-creme"
         },
         {
             "brand": "Bobbi Brown",
