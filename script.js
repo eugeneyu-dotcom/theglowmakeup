@@ -2421,7 +2421,7 @@ function initSearch() {
 //   ranking_tab_click / ranking_item_click                              熱門榜單
 //   tab_scroll                                                           分頁籤左右箭頭
 //   product_outbound_click                                               商品頁的官網／通路連結
-//   related_article_click / article_link_click / article_share_click    文章頁
+//   related_article_click / article_link_click / article_share_click    文章頁（article_share_click 的 platform：LINE／Facebook／Threads 取連結網域（如 social-plugins.line.me），instagram／xiaohongshu 為私訊按鈕）
 //   new_product_click                                                    首頁新品快報（在 fillNewProductsRow）
 //   latest_article_click                                                 首頁最新文章輪播（單篇卡片；參數 block／position／label／destination／page）
 //   card_click                                                           內容頁卡片（最新情報／活動快訊／文章專欄／專櫃美妝／開架美妝／精選評比；單張卡片，參數 block／page／item_type／label／position／destination）
@@ -2678,6 +2678,11 @@ document.addEventListener('click', (ev) => {
         if ((el = t.closest('#more-grid a'))) {
             const cards = Array.from(document.querySelectorAll('#more-grid a'));
             trackEvent('related_article_click', { position: cards.indexOf(el) + 1, destination: el.getAttribute('href'), from_article: location.search || location.pathname });
+            return;
+        }
+        if ((el = t.closest('button[data-dm-share]'))) {
+            // Instagram／小紅書私訊分享（手機走系統分享選單，電腦是複製連結＋開私訊頁）
+            trackEvent('article_share_click', { platform: el.dataset.dmShare === 'xhs' ? 'xiaohongshu' : 'instagram' });
             return;
         }
         if ((el = t.closest('a[aria-label^="分享"]'))) {
